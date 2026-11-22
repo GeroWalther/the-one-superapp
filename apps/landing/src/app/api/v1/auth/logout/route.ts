@@ -12,7 +12,7 @@ import {
  * want when a phone is lost.
  */
 export async function POST(request: Request) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
 
   let body: { refreshToken?: string; allDevices?: boolean } = {};

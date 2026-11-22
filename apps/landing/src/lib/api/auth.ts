@@ -143,6 +143,8 @@ export function apiError(
  */
 export async function authenticateRequest(
   request: Request,
+  /** TheONE CALL routes let free TheONE CALL accounts in; every other route keeps them out. */
+  options: { allowCaller?: boolean } = {},
 ): Promise<
   { ok: true; account: PublicAccount } | { ok: false; response: NextResponse }
 > {
@@ -173,6 +175,11 @@ export async function authenticateRequest(
         403,
       ),
     };
+  }
+
+  // A free TheONE CALL account may only call and write messages.
+  if (account.role === "caller" && !options.allowCaller) {
+    return { ok: false, response: apiError("call_only", 403) };
   }
 
   return { ok: true, account };

@@ -5,7 +5,7 @@ import { endCall } from "@/lib/calls/service";
 
 /** Hang up, or turn down a call that is ringing. */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
   const { id } = await params;
   const call = await endCall(new ObjectId(auth.account.id), id);

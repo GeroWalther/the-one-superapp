@@ -5,7 +5,7 @@ import { MemberProfileSchema } from "@/lib/domain";
 import { getMemberProfile, updateMemberProfile } from "@/lib/profile/service";
 
 export async function GET(request: Request) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
 
   const account = accountPayload(auth.account);
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
 
   if (auth.account.role !== "member") {

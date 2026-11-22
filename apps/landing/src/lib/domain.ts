@@ -28,7 +28,11 @@ export const ACCOUNT_STATUSES = [
 ] as const;
 export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
 
-export const ROLES = ["member", "partner", "admin"] as const;
+/**
+ * `caller`: someone without a membership who signed up for free for TheONE
+ * CALL only. They can call and write messages, nothing else.
+ */
+export const ROLES = ["member", "partner", "admin", "caller"] as const;
 export type Role = (typeof ROLES)[number];
 
 /** Assigned by an administrator at approval time — never self-reported. */

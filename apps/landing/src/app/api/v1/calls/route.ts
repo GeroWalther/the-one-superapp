@@ -5,7 +5,7 @@ import { startCall } from "@/lib/calls/service";
 
 /** Starts a TheONE CALL in a conversation: `{ conversationId }`. */
 export async function POST(request: Request) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
   let body: { conversationId?: unknown };
   try {

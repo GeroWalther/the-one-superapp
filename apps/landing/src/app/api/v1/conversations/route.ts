@@ -4,7 +4,7 @@ import { apiError, authenticateRequest } from "@/lib/api/auth";
 import { listConversations, openConversation } from "@/lib/api/chat";
 
 export async function GET(request: Request) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
 
   const conversations = await listConversations(new ObjectId(auth.account.id));
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
 
 /** Opens (or reuses) a conversation with another account. */
 export async function POST(request: Request) {
-  const auth = await authenticateRequest(request);
+  const auth = await authenticateRequest(request, { allowCaller: true });
   if (!auth.ok) return auth.response;
 
   let body: { counterpartId?: string };
