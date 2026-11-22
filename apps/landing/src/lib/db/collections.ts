@@ -74,6 +74,9 @@ export type AccountDoc = {
   email: string;
   emailHash: string;
   phone: string | null;
+  /** keyedHash of the E.164 number, once confirmed by SMS (TheONE CALL). */
+  phoneHash?: string;
+  phoneVerifiedAt?: Date;
   displayName: string;
   locale: Locale;
   passwordHash: string;
@@ -606,6 +609,7 @@ async function ensureIndexes(): Promise<void> {
 
     db.collection<AccountDoc>("accounts").createIndexes([
       { key: { username: 1 }, unique: true },
+      { key: { phoneHash: 1 }, unique: true, partialFilterExpression: { phoneHash: { $type: "string" } } },
       { key: { email: 1 }, unique: true },
       { key: { status: 1 } },
       { key: { invitedByAccountId: 1 } },
