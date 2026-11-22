@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A1000000000000000000AA03 /* LiveKit in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000AA02 /* LiveKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		A100000000000000000000A1 /* TheONE.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TheONE.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A100000000000000000000A2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -22,6 +26,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1000000000000000000AA03 /* LiveKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -73,6 +78,9 @@
 				A100000000000000000000B1 /* TheONE */,
 			);
 			name = TheONE;
+			packageProductDependencies = (
+				A1000000000000000000AA02 /* LiveKit */,
+			);
 			productName = TheONE;
 			productReference = A100000000000000000000A1 /* TheONE.app */;
 			productType = "com.apple.product-type.application";
@@ -152,6 +160,9 @@
 				tr,
 			);
 			mainGroup = A100000000000000000000D1;
+			packageReferences = (
+				A1000000000000000000AA01 /* XCRemoteSwiftPackageReference "client-sdk-swift" */,
+			);
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A100000000000000000000D2 /* Products */;
@@ -366,6 +377,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1000000000000000000AA01 /* XCRemoteSwiftPackageReference "client-sdk-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/livekit/client-sdk-swift";
+			requirement = {
+				kind = exactVersion;
+				version = 2.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1000000000000000000AA02 /* LiveKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1000000000000000000AA01 /* XCRemoteSwiftPackageReference "client-sdk-swift" */;
+			productName = LiveKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A100000000000000000000E2 /* Project object */;
 }

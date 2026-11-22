@@ -76,7 +76,7 @@ export async function openConversation(input: {
   return doc?._id.toHexString() ?? null;
 }
 
-async function displayNamesFor(ids: ObjectId[]): Promise<Map<string, string>> {
+export async function displayNamesFor(ids: ObjectId[]): Promise<Map<string, string>> {
   const [accountDocs, profileDocs] = await Promise.all([
     (await accounts())
       .find({ _id: { $in: ids } }, { projection: { displayName: 1, role: 1 } })

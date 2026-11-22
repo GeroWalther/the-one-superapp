@@ -453,6 +453,22 @@ export type PlanDoc = {
   sentAt: Date | null;
 };
 
+/**
+ * One TheONE CALL: a voice call between the two people of a conversation,
+ * carried by LiveKit in a room named after the call.
+ */
+export type CallDoc = {
+  _id: ObjectId;
+  conversationId: ObjectId;
+  callerId: ObjectId;
+  calleeId: ObjectId;
+  room: string;
+  status: "ringing" | "active" | "declined" | "missed" | "ended";
+  createdAt: Date;
+  answeredAt: Date | null;
+  endedAt: Date | null;
+};
+
 /** How far a member is in TheONE LONGEVITY COURSE: lesson keys done. */
 export type LongevityCourseDoc = {
   _id: ObjectId;
@@ -673,6 +689,7 @@ async function ensureIndexes(): Promise<void> {
 
     db.collection<TheoneAgeDoc>("theoneAge").createIndex({ accountId: 1 }, { unique: true }),
     db.collection<PlanDoc>("plans").createIndex({ accountId: 1, createdAt: -1 }),
+    db.collection<CallDoc>("calls").createIndexes([{ key: { calleeId: 1, status: 1, createdAt: -1 } }, { key: { callerId: 1, createdAt: -1 } }]),
 
     db.collection<PropertySaleDoc>("propertySales").createIndex({ accountId: 1, createdAt: -1 }),
     db.collection<PropertySearchDoc>("propertySearches").createIndex({ accountId: 1, createdAt: -1 }),
@@ -720,6 +737,7 @@ export const longevityChecks = () => collection<LongevityCheckDoc>("longevityChe
 export const longevityCourse = () => collection<LongevityCourseDoc>("longevityCourse");
 export const theoneAge = () => collection<TheoneAgeDoc>("theoneAge");
 export const plans = () => collection<PlanDoc>("plans");
+export const calls = () => collection<CallDoc>("calls");
 export const propertySales = () => collection<PropertySaleDoc>("propertySales");
 export const propertySearches = () => collection<PropertySearchDoc>("propertySearches");
 export const matchProfiles = () => collection<MatchProfileDoc>("matchProfiles");
