@@ -33,7 +33,7 @@ struct CallSignInView: View {
                     Text(verbatim: "TheONE CALL")
                         .font(.theone(20, weight: .semibold))
                         .tracking(MemberLanguage.spacing(3))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(.white)
                         .padding(.top, 30)
                     Text(title)
                         .font(.theoneHeading(26))
@@ -41,7 +41,7 @@ struct CallSignInView: View {
                         .multilineTextAlignment(.center)
                     Text(subtitle)
                         .font(.theone(15))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .padding(.bottom, 8)
 

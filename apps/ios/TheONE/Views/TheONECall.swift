@@ -157,7 +157,7 @@ struct CallScreen: View {
                 Text(verbatim: "TheONE CALL")
                     .font(.theone(20, weight: .semibold))
                     .tracking(MemberLanguage.spacing(3))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white)
                     .padding(.top, 40)
                 Circle()
                     .fill(.white.opacity(0.14))
@@ -176,7 +176,7 @@ struct CallScreen: View {
                 status
                     .font(.theone(24, weight: .medium))
                     .monospacedDigit()
-                    .foregroundStyle(.white.opacity(0.9))
+                    .foregroundStyle(.white)
                     .accessibilityIdentifier("call.status")
                 Spacer()
                 HStack(spacing: 40) {
@@ -300,7 +300,7 @@ struct IncomingCallScreen: View {
                 Text(verbatim: "TheONE CALL")
                     .font(.theone(20, weight: .semibold))
                     .tracking(MemberLanguage.spacing(3))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.white)
                     .padding(.top, 60)
                 Circle()
                     .fill(.white.opacity(0.14))
@@ -318,7 +318,7 @@ struct IncomingCallScreen: View {
                     .foregroundStyle(.white)
                 Text(tr("is calling you"))
                     .font(.theone(22, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.9))
+                    .foregroundStyle(.white)
                 Spacer()
                 HStack(spacing: 80) {
                     Button(action: onDecline) {

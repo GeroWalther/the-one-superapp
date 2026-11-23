@@ -218,10 +218,10 @@ export function CallApp({ locale }: { locale: Lang }) {
   };
 
   return (
-    <div className="call-ground relative min-h-[100dvh] w-full overflow-hidden text-white">
+    <div className="call-ground relative min-h-[100dvh] w-full overflow-hidden text-white [text-shadow:0_1px_2px_rgba(0,37,42,0.3)]">
       <Waves />
       <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[480px] flex-col px-4 pb-8 pt-8">
-        <h1 className="text-center text-[20px] font-semibold tracking-[0.18em] text-white/90">TheONE CALL</h1>
+        <h1 className="text-center text-[20px] font-semibold tracking-[0.18em] text-white">TheONE CALL</h1>
         {!ready ? null : session ? (
           <Signed t={t} api={api} session={session} signOut={signOut} locale={locale} />
         ) : (
@@ -333,7 +333,7 @@ function SignIn({ t, api, onSignedIn, locale }: { t: T; api: Api; onSignedIn: (s
   return (
     <div className="mt-10 flex flex-col gap-4 text-center">
       <h2 className="text-[26px] font-normal">{step === "phone" ? t.phoneTitle : step === "code" ? t.codeTitle : t.nameTitle}</h2>
-      <p className="text-[15px] text-white/85">{step === "phone" ? t.phoneSub : step === "code" ? t.codeSub : t.nameSub}</p>
+      <p className="text-[15px] text-white">{step === "phone" ? t.phoneSub : step === "code" ? t.codeSub : t.nameSub}</p>
       {step === "phone" && (
         <div className="flex gap-2">
           <select
@@ -484,11 +484,11 @@ function Signed({ t, api, session, signOut, locale }: { t: T; api: Api; session:
     <div className="mt-6 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <h2 className="text-[22px]">{t.chats}</h2>
-        <button className="text-[14px] text-white/80 underline" onClick={signOut}>
+        <button className="text-[14px] text-white underline" onClick={signOut}>
           {t.signOut}
         </button>
       </div>
-      <p className="text-[14px] text-white/80">{session.account.displayName}</p>
+      <p className="text-[14px] text-white">{session.account.displayName}</p>
       <button className="call-btn rounded-full py-3 text-[16px] font-medium" onClick={() => setNewChat(true)}>
         {t.newChat}
       </button>
@@ -502,7 +502,7 @@ function Signed({ t, api, session, signOut, locale }: { t: T; api: Api; session:
           }}
         />
       )}
-      {conversations.length === 0 && <p className="mt-6 text-center text-[15px] text-white/85">{t.noChats}</p>}
+      {conversations.length === 0 && <p className="mt-6 text-center text-[15px] text-white">{t.noChats}</p>}
       <div className="flex flex-col gap-2">
         {conversations.map((c) => (
           <button
@@ -546,7 +546,7 @@ function NewChat({ t, api, onOpen }: { t: T; api: Api; onOpen: (c: Conversation)
 
   return (
     <div className="rounded-2xl bg-white/15 p-3">
-      <p className="mb-2 text-[14px] text-white/85">{t.newChatSub}</p>
+      <p className="mb-2 text-[14px] text-white">{t.newChatSub}</p>
       <div className="flex gap-2">
         <select value={country} onChange={(e) => setCountry(e.target.value)} className="call-field rounded-xl px-2 py-2.5" aria-label="Country">
           {COUNTRIES.map(([c, dial]) => (
@@ -623,7 +623,7 @@ function Chat({
   return (
     <div className="mt-4 flex flex-1 flex-col">
       <div className="flex items-center justify-between gap-2">
-        <button className="text-[15px] text-white/85" onClick={onBack}>
+        <button className="text-[15px] text-white" onClick={onBack}>
           ‹ {t.back}
         </button>
         <span className="truncate text-[17px] font-medium">{conversation.counterpartName}</span>
@@ -726,7 +726,7 @@ function Incoming({ t, call, onAccept, onDecline }: { t: T; call: CallInfo; onAc
     <div className="mt-6 flex flex-1 flex-col items-center text-center">
       <Avatar name={call.counterpartName} />
       <p className="mt-5 text-[30px]">{call.counterpartName}</p>
-      <p className="mt-1 text-[22px] font-medium text-white/90">{t.callingYou}</p>
+      <p className="mt-1 text-[22px] font-medium text-white">{t.callingYou}</p>
       <div className="mt-auto flex gap-20 pb-10">
         <button aria-label={t.decline} onClick={onDecline} className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-[#dc4040] text-[28px] shadow-lg">
           ✕
@@ -844,7 +844,7 @@ function CallScreen({
     <div className="mt-6 flex flex-1 flex-col items-center text-center">
       <Avatar name={name} />
       <p className="mt-5 text-[28px]">{name}</p>
-      <p className="mt-1 text-[24px] font-medium tabular-nums text-white/90">{status || timer}</p>
+      <p className="mt-1 text-[24px] font-medium tabular-nums text-white">{status || timer}</p>
       <div ref={audio} className="hidden" />
       <div className="mt-auto flex flex-col items-center gap-8 pb-10">
         <button

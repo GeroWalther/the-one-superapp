@@ -108,7 +108,7 @@ struct LoginView: View {
                             .font(.theone(19, weight: .semibold))
                             .tracking(MemberLanguage.spacing(2.6))
                         Text(tr("Free calls and messages, with your mobile number"))
-                            .font(.theone(15, weight: .medium))
+                            .font(.theone(16, weight: .semibold))
                             .multilineTextAlignment(.center)
                     }
                     .foregroundStyle(.white)
@@ -117,7 +117,7 @@ struct LoginView: View {
                     .padding(.horizontal, 12)
                     .background(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(LinearGradient(colors: [CallPetrol.bright, CallPetrol.dark], startPoint: .leading, endPoint: .trailing))
+                            .fill(LinearGradient(colors: [CallPetrol.base, CallPetrol.deep], startPoint: .topLeading, endPoint: .bottomTrailing))
                     )
                 }
                 .accessibilityIdentifier("login.call")
