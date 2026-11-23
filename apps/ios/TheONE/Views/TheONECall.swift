@@ -142,16 +142,16 @@ struct CallScreen: View {
 
     var body: some View {
         ZStack {
-            // TheONE's own ground, as on the start screen.
-            HomeBackground()
+            CallBackground()
             VStack(spacing: 18) {
                 Text(verbatim: "TheONE CALL")
                     .font(.theone(13, weight: .semibold))
                     .tracking(MemberLanguage.spacing(2.4))
-                    .foregroundStyle(Theme.accentText)
+                    .foregroundStyle(.white.opacity(0.85))
                     .padding(.top, 40)
                 Circle()
-                    .fill(LinearGradient(colors: [Vortex.aqua700, Vortex.abyss], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .fill(.white.opacity(0.14))
+                    .overlay(Circle().stroke(.white.opacity(0.35), lineWidth: 1))
                     .frame(width: 120, height: 120)
                     .shadow(color: Vortex.abyss.opacity(0.3), radius: 12, y: 6)
                     .overlay(
@@ -162,10 +162,10 @@ struct CallScreen: View {
                     .padding(.top, 30)
                 Text(session.name)
                     .font(.theoneHeading(28))
-                    .foregroundStyle(Theme.heading)
+                    .foregroundStyle(.white)
                 status
                     .font(.theone(16))
-                    .foregroundStyle(Theme.inkSoft)
+                    .foregroundStyle(.white.opacity(0.85))
                     .accessibilityIdentifier("call.status")
                 Spacer()
                 HStack(spacing: 40) {
@@ -223,11 +223,11 @@ struct CallScreen: View {
             VStack(spacing: 8) {
                 Image(systemName: symbol)
                     .font(.system(size: 24))
-                    .foregroundStyle(on ? .white : Theme.heading)
+                    .foregroundStyle(on ? .white : Vortex.aqua700)
                     .frame(width: 66, height: 66)
                     .background(
                         Circle()
-                            .fill(on ? AnyShapeStyle(Theme.aqua) : AnyShapeStyle(Color.white.opacity(0.85)))
+                            .fill(on ? AnyShapeStyle(Vortex.aqua700) : AnyShapeStyle(Color.white.opacity(0.85)))
                             .overlay(Circle().stroke(Vortex.aqua700.opacity(0.15), lineWidth: 1))
                     )
                 Text(label)
@@ -284,16 +284,16 @@ struct IncomingCallScreen: View {
 
     var body: some View {
         ZStack {
-            // TheONE's own ground, as on the start screen.
-            HomeBackground()
+            CallBackground()
             VStack(spacing: 16) {
                 Text(verbatim: "TheONE CALL")
                     .font(.theone(13, weight: .semibold))
                     .tracking(MemberLanguage.spacing(2.4))
-                    .foregroundStyle(Theme.accentText)
+                    .foregroundStyle(.white.opacity(0.85))
                     .padding(.top, 60)
                 Circle()
-                    .fill(LinearGradient(colors: [Vortex.aqua700, Vortex.abyss], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .fill(.white.opacity(0.14))
+                    .overlay(Circle().stroke(.white.opacity(0.35), lineWidth: 1))
                     .frame(width: 120, height: 120)
                     .shadow(color: Vortex.abyss.opacity(0.3), radius: 12, y: 6)
                     .overlay(
@@ -304,10 +304,10 @@ struct IncomingCallScreen: View {
                     .padding(.top, 30)
                 Text(call.counterpartName)
                     .font(.theoneHeading(30))
-                    .foregroundStyle(Theme.heading)
+                    .foregroundStyle(.white)
                 Text(tr("is calling you"))
                     .font(.theone(16))
-                    .foregroundStyle(Theme.inkSoft)
+                    .foregroundStyle(.white.opacity(0.85))
                 Spacer()
                 HStack(spacing: 80) {
                     Button(action: onDecline) {
@@ -449,5 +449,73 @@ struct CallContactsView: View {
             lastMessagePreview: "", lastMessageAt: "", unread: false
         ))
         dismiss()
+    }
+}
+
+// MARK: - TheONE CALL's ground
+
+/// TheONE CALL's own background: deep petrol at the top that lightens to the
+/// pale TheONE ground below, with soft flowing waves across it.
+struct CallBackground: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                stops: [
+                    .init(color: Vortex.petrol900, location: 0),
+                    .init(color: Vortex.petrol500, location: 0.22),
+                    .init(color: Vortex.aqua700, location: 0.42),
+                    .init(color: Color(red: 0.42, green: 0.62, blue: 0.63), location: 0.62),
+                    .init(color: Color(red: 0.80, green: 0.88, blue: 0.88), location: 0.84),
+                    .init(color: Color(red: 0.933, green: 0.953, blue: 0.953), location: 1),
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            // A soft glow from the upper right, so the petrol has depth.
+            RadialGradient(
+                colors: [Color.white.opacity(0.16), .clear],
+                center: UnitPoint(x: 0.85, y: 0.08),
+                startRadius: 0,
+                endRadius: 320
+            )
+            Canvas { context, size in
+                let w = size.width, h = size.height
+                // Five waves, each a filled band with a fine bright edge.
+                let waves: [(y: CGFloat, amp: CGFloat, phase: CGFloat, alpha: Double)] = [
+                    (0.30, 0.040, 0.0, 0.10),
+                    (0.40, 0.050, 0.9, 0.12),
+                    (0.52, 0.045, 1.8, 0.14),
+                    (0.64, 0.055, 2.6, 0.16),
+                    (0.78, 0.040, 3.4, 0.18),
+                ]
+                for wave in waves {
+                    var path = Path()
+                    let base = wave.y * h
+                    path.move(to: CGPoint(x: 0, y: base))
+                    let steps = 48
+                    for i in 0...steps {
+                        let x = w * CGFloat(i) / CGFloat(steps)
+                        let t = CGFloat(i) / CGFloat(steps) * .pi * 2
+                        let y = base + sin(t + wave.phase) * wave.amp * h + sin(t * 0.5 + wave.phase) * wave.amp * 0.6 * h
+                        path.addLine(to: CGPoint(x: x, y: y))
+                    }
+                    var band = path
+                    band.addLine(to: CGPoint(x: w, y: h))
+                    band.addLine(to: CGPoint(x: 0, y: h))
+                    band.closeSubpath()
+                    context.fill(band, with: .color(.white.opacity(wave.alpha * 0.35)))
+                    context.stroke(
+                        path,
+                        with: .linearGradient(
+                            Gradient(colors: [.white.opacity(0), .white.opacity(wave.alpha * 2.4), .white.opacity(0)]),
+                            startPoint: .zero,
+                            endPoint: CGPoint(x: w, y: 0)
+                        ),
+                        lineWidth: 1.2
+                    )
+                }
+            }
+        }
+        .ignoresSafeArea()
     }
 }

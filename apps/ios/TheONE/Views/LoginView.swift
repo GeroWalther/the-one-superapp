@@ -110,13 +110,12 @@ struct LoginView: View {
                         Text(tr("Free calls and messages, with your mobile number"))
                             .font(.theone(13))
                     }
-                    .foregroundStyle(Theme.heading)
+                    .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
                     .background(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(.white.opacity(0.8))
-                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1))
+                            .fill(LinearGradient(colors: [Vortex.aqua700, Vortex.petrol500], startPoint: .leading, endPoint: .trailing))
                     )
                 }
                 .accessibilityIdentifier("login.call")

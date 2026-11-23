@@ -33,16 +33,17 @@ struct CallSignInView: View {
                     Text(verbatim: "TheONE CALL")
                         .font(.theone(13, weight: .semibold))
                         .tracking(MemberLanguage.spacing(2.4))
-                        .foregroundStyle(Theme.accentText)
+                        .foregroundStyle(.white.opacity(0.85))
                         .padding(.top, 30)
                     Text(title)
-                        .font(.theoneHeading(24))
-                        .foregroundStyle(Theme.heading)
+                        .font(.theoneHeading(26))
+                        .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                     Text(subtitle)
                         .font(.theone(14))
-                        .foregroundStyle(Theme.inkSoft)
+                        .foregroundStyle(.white.opacity(0.85))
                         .multilineTextAlignment(.center)
+                        .padding(.bottom, 8)
 
                     Group {
                         switch step {
@@ -53,7 +54,7 @@ struct CallSignInView: View {
                                     .foregroundStyle(Theme.ink)
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 13)
-                                    .background(RoundedRectangle(cornerRadius: 12).fill(Theme.paperSoft))
+                                    .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.95)))
                                 field(tr("Mobile number"), text: $phone, type: .telephoneNumber, keyboard: .phonePad)
                                     .accessibilityIdentifier("call.phone")
                             }
@@ -82,28 +83,33 @@ struct CallSignInView: View {
                         .foregroundStyle(Theme.onAccent)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 15)
-                        .background(Capsule().fill(Theme.aqua))
+                        .background(
+                            Capsule()
+                                .fill(LinearGradient(colors: [Theme.aqua, Vortex.aqua700], startPoint: .top, endPoint: .bottom))
+                                .overlay(Capsule().stroke(.white.opacity(0.45), lineWidth: 1))
+                                .shadow(color: Vortex.abyss.opacity(0.35), radius: 10, y: 5)
+                        )
                     }
                     .disabled(working || !canContinue)
-                    .opacity(canContinue ? 1 : 0.6)
+                    .opacity(canContinue ? 1 : 0.75)
                     .accessibilityIdentifier("call.continue")
 
                     Text(tr("Free. Calls and messages with everyone on TheONE CALL."))
                         .font(.theone(12))
-                        .foregroundStyle(Theme.inkFaint)
+                        .foregroundStyle(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 26)
             }
-            .background(HomeBackground())
+            .background(CallBackground())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark") }
+                    Button { dismiss() } label: { Image(systemName: "xmark").foregroundStyle(Vortex.petrol900) }
                         .accessibilityLabel(tr("Close"))
                 }
             }
         }
-        .tint(Theme.aqua)
+        .tint(Vortex.aqua700)
     }
 
     private var title: String {
@@ -192,8 +198,8 @@ struct CallSignInView: View {
             .padding(.vertical, 13)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Theme.paperSoft)
-                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Theme.line, lineWidth: 1))
+                    .fill(.white.opacity(0.95))
+                    .shadow(color: Vortex.abyss.opacity(0.12), radius: 8, y: 3)
             )
     }
 
