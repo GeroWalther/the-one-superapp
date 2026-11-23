@@ -6,6 +6,7 @@ struct LoginView: View {
     @State private var identifier = ""
     @State private var password = ""
     @State private var showPassword = false
+    @State private var showCall = false
 
     private let enrolURL = URL(string: "https://www.theone-superapp.com/en/enroll")!
 
@@ -100,6 +101,27 @@ struct LoginView: View {
                 }
                 .padding(.top, 26)
 
+                // TheONE CALL: free, with the mobile number, for everyone.
+                Button { showCall = true } label: {
+                    VStack(spacing: 4) {
+                        Text(verbatim: "TheONE CALL")
+                            .font(.theone(13, weight: .semibold))
+                            .tracking(MemberLanguage.spacing(2))
+                        Text(tr("Free calls and messages, with your mobile number"))
+                            .font(.theone(13))
+                    }
+                    .foregroundStyle(Theme.heading)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(.white.opacity(0.8))
+                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1))
+                    )
+                }
+                .accessibilityIdentifier("login.call")
+                .padding(.top, 22)
+
                 Spacer(minLength: 40)
             }
             .padding(.horizontal, 24)
@@ -107,6 +129,7 @@ struct LoginView: View {
         }
         .paperBackground()
         .scrollDismissesKeyboard(.interactively)
+        .sheet(isPresented: $showCall) { CallSignInView() }
     }
 
     private func field<Content: View>(

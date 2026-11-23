@@ -73,6 +73,15 @@ final class SessionStore {
         }
     }
 
+    /// Signed in by TheONE CALL's SMS code.
+    func adopt(_ account: Account) {
+        signInError = nil
+        state = .signedIn(account)
+    }
+
+    /// A free TheONE CALL account: calls and messages, nothing else.
+    var isCallOnly: Bool { account?.role == "caller" }
+
     func signOut() async {
         await APIClient.shared.logout()
         state = .signedOut

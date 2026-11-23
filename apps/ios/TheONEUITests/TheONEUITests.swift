@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
+        if name.contains("testMatchFlow") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testCallSignIn") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -402,6 +402,32 @@ final class TheONEUITests: XCTestCase {
         app.buttons["assistant.send"].tap()
         sleep(40)
         capture("j02-answer")
+    }
+
+    /// TheONE CALL sign-in with the mobile number: the code step and the
+    /// name step (the local server takes 000000). Stops before an account is made.
+    func testCallSignIn() throws {
+        assertOnLoginScreen()
+        let call = app.buttons["login.call"]
+        XCTAssertTrue(call.waitForExistence(timeout: 10))
+        capture("c01-login")
+        call.tap()
+
+        let phone = app.textFields["call.phone"]
+        XCTAssertTrue(phone.waitForExistence(timeout: 10))
+        type("15123456789", into: phone)
+        capture("c02-phone")
+        app.buttons["call.continue"].tap()
+
+        let code = app.textFields["call.code"]
+        XCTAssertTrue(code.waitForExistence(timeout: 15), "no code step")
+        type("000000", into: code)
+        capture("c03-code")
+        app.buttons["call.continue"].tap()
+
+        let name = app.textFields["call.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 15), "no name step")
+        capture("c04-name")
     }
 
     /// The live interpreter: a Japanese member reads the clinic's German

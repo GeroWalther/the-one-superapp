@@ -1,12 +1,18 @@
 import SwiftUI
 
 struct MessagesView: View {
+    /// TheONE CALL for a free account: the same chats, with contacts and calls.
+    var callMode = false
+
+    @Environment(SessionStore.self) private var session
     @State private var conversations: [ConversationSummary] = []
     @State private var isLoading = true
     @State private var error: String?
+    @State private var path: [ConversationSummary] = []
+    @State private var showContacts = false
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if isLoading && conversations.isEmpty {
                     ProgressView().tint(Theme.aqua)
@@ -38,9 +44,32 @@ struct MessagesView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .paperBackground()
-            .navigationTitle("Messages")
+            .navigationTitle(callMode ? Text(verbatim: "TheONE CALL") : Text("Messages"))
             .homeButton()
             .brandedNavigationBar()
+            .toolbar {
+                // Everyone in the address book who is on TheONE CALL.
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showContacts = true } label: { Image(systemName: "person.crop.circle.badge.plus") }
+                        .accessibilityLabel(tr("Contacts"))
+                        .accessibilityIdentifier("call.contacts")
+                }
+                if callMode {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Menu {
+                            Button(tr("Sign out"), role: .destructive) { Task { await session.signOut() } }
+                        } label: { Image(systemName: "person") }
+                    }
+                }
+            }
+            .sheet(isPresented: $showContacts) {
+                CallContactsView { conversation in
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(400))
+                        path.append(conversation)
+                    }
+                }
+            }
             .navigationDestination(for: ConversationSummary.self) { conversation in
                 ConversationView(
                     conversationId: conversation.id,
@@ -50,11 +79,10 @@ struct MessagesView: View {
             .refreshable { await load() }
         }
         .task {
-            // Live: replies appear while the conversation is open, already
-            // in the member's language.
+            // Fresh conversations and messages appear without pulling down.
             while !Task.isCancelled {
                 await load()
-                try? await Task.sleep(for: .seconds(6))
+                try? await Task.sleep(for: .seconds(8))
             }
         }
     }
@@ -116,6 +144,8 @@ struct ConversationView: View {
     @State private var isSending = false
     /// Translated messages the member chose to see in the original.
     @State private var showingOriginal: Set<String> = []
+    /// A TheONE CALL started from this conversation.
+    @State private var call: ActiveCall?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -172,7 +202,28 @@ struct ConversationView: View {
         .paperBackground()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .task { await load() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    let session = CallSession(name: title)
+                    call = ActiveCall(session: session)
+                    Task { await session.call(conversationId: conversationId) }
+                } label: { Image(systemName: "phone") }
+                .accessibilityLabel(tr("Call"))
+                .accessibilityIdentifier("chat.call")
+            }
+        }
+        .fullScreenCover(item: $call) { active in
+            CallScreen(session: active.session) { call = nil }
+        }
+        .task {
+            // Live: replies appear while the conversation is open, already
+            // in the member's language.
+            while !Task.isCancelled {
+                await load()
+                try? await Task.sleep(for: .seconds(6))
+            }
+        }
     }
 
     private func bubble(_ message: ChatMessage) -> some View {

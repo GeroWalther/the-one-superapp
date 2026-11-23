@@ -59,6 +59,11 @@ actor APIClient {
         clear()
     }
 
+    /// Takes over a session that was opened elsewhere (TheONE CALL's sign-in by SMS).
+    func adopt(_ response: AuthResponse) {
+        store(response)
+    }
+
     private func store(_ response: AuthResponse) {
         accessToken = response.accessToken
         KeychainStore.save(response.accessToken, for: "access")
