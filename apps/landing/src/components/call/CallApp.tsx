@@ -283,7 +283,9 @@ type T = (typeof TEXT)[Lang];
 
 function SignIn({ t, api, onSignedIn, locale }: { t: T; api: Api; onSignedIn: (s: Session) => void; locale: Lang }) {
   const guess = (typeof navigator !== "undefined" && navigator.language.split("-")[1]?.toUpperCase()) || (locale === "de" ? "DE" : "GB");
-  const [country, setCountry] = useState(COUNTRIES.some(([c]) => c === guess) ? guess : "DE");
+  // On the German page, Germany unless the browser says Austria or Switzerland.
+  const start = locale === "de" && !["AT", "CH"].includes(guess) ? "DE" : guess;
+  const [country, setCountry] = useState(COUNTRIES.some(([c]) => c === start) ? start : "DE");
   const [step, setStep] = useState<"phone" | "code" | "name">("phone");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
@@ -384,7 +386,7 @@ function SignIn({ t, api, onSignedIn, locale }: { t: T; api: Api; onSignedIn: (s
       >
         {busy ? "…" : t.next}
       </button>
-      <p className="text-[15px] font-medium text-white/80">{t.free}</p>
+      <p className="text-[15px] font-semibold text-white drop-shadow-[0_1px_2px_rgba(0,37,42,0.35)]">{t.free}</p>
     </div>
   );
 }

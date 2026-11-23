@@ -95,8 +95,9 @@ struct CallSignInView: View {
                     .accessibilityIdentifier("call.continue")
 
                     Text(tr("Free. Calls and messages with everyone on TheONE CALL."))
-                        .font(.theone(15, weight: .medium))
-                        .foregroundStyle(.white.opacity(0.8))
+                        .font(.theone(15, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .shadow(color: CallPetrol.deep.opacity(0.35), radius: 2, y: 1)
                         .multilineTextAlignment(.center)
                 }
                 .padding(.horizontal, 26)
