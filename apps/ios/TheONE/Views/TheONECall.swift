@@ -174,8 +174,9 @@ struct CallScreen: View {
                     .font(.theoneHeading(28))
                     .foregroundStyle(.white)
                 status
-                    .font(.theone(16))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .font(.theone(24, weight: .medium))
+                    .monospacedDigit()
+                    .foregroundStyle(.white.opacity(0.9))
                     .accessibilityIdentifier("call.status")
                 Spacer()
                 HStack(spacing: 40) {
@@ -316,8 +317,8 @@ struct IncomingCallScreen: View {
                     .font(.theoneHeading(30))
                     .foregroundStyle(.white)
                 Text(tr("is calling you"))
-                    .font(.theone(16))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .font(.theone(22, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.9))
                 Spacer()
                 HStack(spacing: 80) {
                     Button(action: onDecline) {
