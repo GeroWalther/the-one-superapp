@@ -39,6 +39,19 @@ struct RootView: View {
         .fullScreenCover(item: $activeCall) { active in
             CallScreen(session: active.session) { activeCall = nil }
         }
+        #if DEBUG
+        // Screenshots of TheONE CALL's screens without a real call.
+        .task {
+            let args = ProcessInfo.processInfo.arguments
+            if args.contains("-demoCallScreen") {
+                activeCall = ActiveCall(session: .preview(name: "Alexandra Reinhardt"))
+            } else if args.contains("-demoIncomingCall") {
+                incoming.ringing = CallInfo(id: "demo", conversationId: "demo", status: "ringing",
+                                            counterpartName: "Alpine Longevity Clinic", incoming: true,
+                                            createdAt: "", answeredAt: nil)
+            }
+        }
+        #endif
         // Every launch, as soon as the member is known to be signed in; and
         // again for whoever signs in next, after a sign-out.
         .task(id: session.account?.id) {

@@ -105,17 +105,19 @@ struct LoginView: View {
                 Button { showCall = true } label: {
                     VStack(spacing: 4) {
                         Text(verbatim: "TheONE CALL")
-                            .font(.theone(13, weight: .semibold))
-                            .tracking(MemberLanguage.spacing(2))
+                            .font(.theone(19, weight: .semibold))
+                            .tracking(MemberLanguage.spacing(2.6))
                         Text(tr("Free calls and messages, with your mobile number"))
-                            .font(.theone(13))
+                            .font(.theone(15, weight: .medium))
+                            .multilineTextAlignment(.center)
                     }
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
+                    .padding(.vertical, 18)
+                    .padding(.horizontal, 12)
                     .background(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(LinearGradient(colors: [Vortex.aqua700, Vortex.petrol500], startPoint: .leading, endPoint: .trailing))
+                            .fill(LinearGradient(colors: [CallPetrol.bright, CallPetrol.dark], startPoint: .leading, endPoint: .trailing))
                     )
                 }
                 .accessibilityIdentifier("login.call")

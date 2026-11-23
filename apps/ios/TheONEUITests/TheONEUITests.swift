@@ -415,7 +415,8 @@ final class TheONEUITests: XCTestCase {
 
         let phone = app.textFields["call.phone"]
         XCTAssertTrue(phone.waitForExistence(timeout: 10))
-        type("15123456789", into: phone)
+        // A fresh number each run: the server allows five codes per number an hour.
+        type("151" + String(Int.random(in: 10_000_000...99_999_999)), into: phone)
         capture("c02-phone")
         app.buttons["call.continue"].tap()
 

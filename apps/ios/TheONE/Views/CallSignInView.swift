@@ -31,8 +31,8 @@ struct CallSignInView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     Text(verbatim: "TheONE CALL")
-                        .font(.theone(13, weight: .semibold))
-                        .tracking(MemberLanguage.spacing(2.4))
+                        .font(.theone(20, weight: .semibold))
+                        .tracking(MemberLanguage.spacing(3))
                         .foregroundStyle(.white.opacity(0.85))
                         .padding(.top, 30)
                     Text(title)
@@ -40,7 +40,7 @@ struct CallSignInView: View {
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                     Text(subtitle)
-                        .font(.theone(14))
+                        .font(.theone(15))
                         .foregroundStyle(.white.opacity(0.85))
                         .multilineTextAlignment(.center)
                         .padding(.bottom, 8)
@@ -85,7 +85,7 @@ struct CallSignInView: View {
                         .padding(.vertical, 15)
                         .background(
                             Capsule()
-                                .fill(LinearGradient(colors: [Theme.aqua, Vortex.aqua700], startPoint: .top, endPoint: .bottom))
+                                .fill(LinearGradient(colors: [CallPetrol.bright, CallPetrol.base], startPoint: .top, endPoint: .bottom))
                                 .overlay(Capsule().stroke(.white.opacity(0.45), lineWidth: 1))
                                 .shadow(color: Vortex.abyss.opacity(0.35), radius: 10, y: 5)
                         )
@@ -95,7 +95,7 @@ struct CallSignInView: View {
                     .accessibilityIdentifier("call.continue")
 
                     Text(tr("Free. Calls and messages with everyone on TheONE CALL."))
-                        .font(.theone(12))
+                        .font(.theone(15, weight: .medium))
                         .foregroundStyle(.white.opacity(0.8))
                         .multilineTextAlignment(.center)
                 }
@@ -104,12 +104,12 @@ struct CallSignInView: View {
             .background(CallBackground())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Image(systemName: "xmark").foregroundStyle(Vortex.petrol900) }
+                    Button { dismiss() } label: { Image(systemName: "xmark").foregroundStyle(CallPetrol.deep) }
                         .accessibilityLabel(tr("Close"))
                 }
             }
         }
-        .tint(Vortex.aqua700)
+        .tint(CallPetrol.base)
     }
 
     private var title: String {

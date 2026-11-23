@@ -46,6 +46,16 @@ final class CallSession {
         self.name = name
     }
 
+    #if DEBUG
+    /// For screenshots only: a call shown as connected, without any audio.
+    static func preview(name: String) -> CallSession {
+        let session = CallSession(name: name)
+        session.phase = .connected
+        session.connectedAt = Date(timeIntervalSinceNow: -83)
+        return session
+    }
+    #endif
+
     private struct StartResponse: Decodable { let call: CallInfo; let pass: CallPass }
     private struct CallResponse: Decodable { let call: CallInfo }
 
@@ -145,8 +155,8 @@ struct CallScreen: View {
             CallBackground()
             VStack(spacing: 18) {
                 Text(verbatim: "TheONE CALL")
-                    .font(.theone(13, weight: .semibold))
-                    .tracking(MemberLanguage.spacing(2.4))
+                    .font(.theone(20, weight: .semibold))
+                    .tracking(MemberLanguage.spacing(3))
                     .foregroundStyle(.white.opacity(0.85))
                     .padding(.top, 40)
                 Circle()
@@ -223,11 +233,11 @@ struct CallScreen: View {
             VStack(spacing: 8) {
                 Image(systemName: symbol)
                     .font(.system(size: 24))
-                    .foregroundStyle(on ? .white : Vortex.aqua700)
+                    .foregroundStyle(on ? .white : CallPetrol.base)
                     .frame(width: 66, height: 66)
                     .background(
                         Circle()
-                            .fill(on ? AnyShapeStyle(Vortex.aqua700) : AnyShapeStyle(Color.white.opacity(0.85)))
+                            .fill(on ? AnyShapeStyle(CallPetrol.bright) : AnyShapeStyle(Color.white.opacity(0.85)))
                             .overlay(Circle().stroke(Vortex.aqua700.opacity(0.15), lineWidth: 1))
                     )
                 Text(label)
@@ -287,8 +297,8 @@ struct IncomingCallScreen: View {
             CallBackground()
             VStack(spacing: 16) {
                 Text(verbatim: "TheONE CALL")
-                    .font(.theone(13, weight: .semibold))
-                    .tracking(MemberLanguage.spacing(2.4))
+                    .font(.theone(20, weight: .semibold))
+                    .tracking(MemberLanguage.spacing(3))
                     .foregroundStyle(.white.opacity(0.85))
                     .padding(.top, 60)
                 Circle()
@@ -452,6 +462,18 @@ struct CallContactsView: View {
     }
 }
 
+// MARK: - TheONE CALL's colours
+
+/// Petrol for TheONE CALL: blue petrol, never green.
+enum CallPetrol {
+    static let deep = Color(red: 0.035, green: 0.196, blue: 0.251)    // #09324A-ish, top
+    static let dark = Color(red: 0.055, green: 0.278, blue: 0.341)    // #0E4757
+    static let base = Color(red: 0.086, green: 0.365, blue: 0.435)    // #165D6F
+    static let mid = Color(red: 0.302, green: 0.537, blue: 0.604)     // #4D899A
+    static let light = Color(red: 0.690, green: 0.796, blue: 0.827)   // #B0CBD3
+    static let bright = Color(red: 0.137, green: 0.459, blue: 0.545)  // #23758B, buttons
+}
+
 // MARK: - TheONE CALL's ground
 
 /// TheONE CALL's own background: deep petrol at the top that lightens to the
@@ -461,12 +483,12 @@ struct CallBackground: View {
         ZStack {
             LinearGradient(
                 stops: [
-                    .init(color: Vortex.petrol900, location: 0),
-                    .init(color: Vortex.petrol500, location: 0.22),
-                    .init(color: Vortex.aqua700, location: 0.42),
-                    .init(color: Color(red: 0.42, green: 0.62, blue: 0.63), location: 0.62),
-                    .init(color: Color(red: 0.80, green: 0.88, blue: 0.88), location: 0.84),
-                    .init(color: Color(red: 0.933, green: 0.953, blue: 0.953), location: 1),
+                    .init(color: CallPetrol.deep, location: 0),
+                    .init(color: CallPetrol.dark, location: 0.2),
+                    .init(color: CallPetrol.base, location: 0.4),
+                    .init(color: CallPetrol.mid, location: 0.6),
+                    .init(color: CallPetrol.light, location: 0.82),
+                    .init(color: Color(red: 0.93, green: 0.95, blue: 0.96), location: 1),
                 ],
                 startPoint: .top,
                 endPoint: .bottom
