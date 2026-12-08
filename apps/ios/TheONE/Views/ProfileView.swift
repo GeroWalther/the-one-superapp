@@ -6,8 +6,13 @@ struct ProfileView: View {
     @State private var loadingTip = false
     @State private var profile: MemberProfile?
     @State private var editing = false
+    @State private var confirmDelete = false
+    @State private var deleteError: String?
 
-    private let accountURL = URL(string: "https://theone-superapp.vercel.app/en/account")!
+    /// The website's legal pages, in German on a German phone, else English.
+    private func legalURL(_ page: String) -> URL {
+        URL(string: "https://www.theone-superapp.com/\(MemberLanguage.isGerman ? "de" : "en")/\(page)")!
+    }
 
     var body: some View {
         NavigationStack {
@@ -98,14 +103,26 @@ struct ProfileView: View {
                             .glassCard()
                         }
 
-                        // Billing and Stripe's own flows stay on the web, where
-                        // they already exist.
-                        Link(destination: accountURL) {
-                            Text(tr(account.role == "partner"
-                                 ? "Manage listing & billing"
-                                 : "Manage account & billing"))
+                        // No link to billing on the website: the App Store does
+                        // not allow pointing members to payment outside the app.
+                        VStack(spacing: 0) {
+                            NavigationLink {
+                                BlockedMembersView()
+                            } label: {
+                                linkRow(tr("Blocked members"), systemImage: "hand.raised")
+                            }
+                            Divider().overlay(Theme.line)
+                            Link(destination: legalURL("privacy")) {
+                                linkRow(tr("Privacy policy"), systemImage: "lock.shield")
+                            }
+                            .accessibilityIdentifier("profile.privacy")
+                            Divider().overlay(Theme.line)
+                            Link(destination: legalURL("imprint")) {
+                                linkRow(tr("Imprint"), systemImage: "doc.text")
+                            }
+                            .accessibilityIdentifier("profile.imprint")
                         }
-                        .buttonStyle(GhostButtonStyle())
+                        .glassCard(padding: 0)
 
                         Button {
                             Task { await session.signOut() }
@@ -113,6 +130,28 @@ struct ProfileView: View {
                             Text("Sign out")
                         }
                         .buttonStyle(GhostButtonStyle())
+
+                        if account.role == "member" {
+                            Button(role: .destructive) {
+                                confirmDelete = true
+                            } label: {
+                                if session.isWorking {
+                                    ProgressView()
+                                } else {
+                                    Text(tr("Delete account"))
+                                        .font(.theone(14))
+                                        .foregroundStyle(.red)
+                                }
+                            }
+                            .disabled(session.isWorking)
+                            .padding(.top, 6)
+                            .accessibilityIdentifier("profile.deleteAccount")
+                        } else {
+                            Text(tr("To close a partner account, please write to info@theone-superapp.com."))
+                                .font(.theone(12.5))
+                                .foregroundStyle(Theme.inkFaint)
+                                .multilineTextAlignment(.center)
+                        }
                     }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 30)
@@ -127,6 +166,20 @@ struct ProfileView: View {
             await loadTip()
             await loadProfile()
         }
+        .alert(tr("Delete your account?"), isPresented: $confirmDelete) {
+            Button(tr("Delete permanently"), role: .destructive) {
+                Task { deleteError = await session.deleteAccount() }
+            }
+            Button(tr("Cancel"), role: .cancel) {}
+        } message: {
+            Text(tr("Your account and all your data will be deleted for good: your profile, your TheONE POWER AI conversations, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH and your messages. Your membership ends. This cannot be undone."))
+        }
+        .background(Color.clear.alert(
+            deleteError ?? "",
+            isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })
+        ) {
+            Button(tr("OK")) {}
+        })
         .sheet(isPresented: $editing) {
             if let profile {
                 EditProfileView(initial: profile) { updated in
@@ -137,6 +190,25 @@ struct ProfileView: View {
                 }
             }
         }
+    }
+
+    private func linkRow(_ label: String, systemImage: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.system(size: 15))
+                .foregroundStyle(Theme.accentText)
+                .frame(width: 22)
+            Text(label)
+                .font(.theone(14.5))
+                .foregroundStyle(Theme.ink)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(Theme.inkFaint)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 13)
+        .contentShape(Rectangle())
     }
 
     private func detailRow(_ label: String, _ value: String) -> some View {

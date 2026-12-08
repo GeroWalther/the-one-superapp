@@ -33,7 +33,7 @@ const COMPANY = {
   email: "info@theone-superapp.com",
 };
 
-const UPDATED = { de: "Stand: November 2026", en: "Last updated: November 2026" };
+const UPDATED = { de: "Stand: Dezember 2026", en: "Last updated: December 2026" };
 
 /* ------------------------------------------------------------------------ */
 /* Imprint                                                                   */
@@ -217,20 +217,43 @@ const privacy: Record<Locale, LegalDocument> = {
         ],
       },
       {
-        heading: "11. Weihnachtsverlosung",
+        heading: "11. TheONE SUPER APP",
+        blocks: [
+          "In der App TheONE SUPER APP für iPhone verarbeiten wir zusätzlich die folgenden Daten. Die App verwendet keine Werbung, kein Tracking und keine Analysedienste Dritter.",
+          {
+            list: [
+              "Anmeldung: Ihre Kontodaten (Name, Benutzername, E-Mail-Adresse, Telefonnummer) und ein Anmeldeschlüssel, der nur verschlüsselt im Schlüsselbund Ihres iPhones gespeichert wird.",
+              "Profil: Stadt, Land, Interessen, Ziele und was Sie TheONE POWER AI über sich mitteilen, damit die Empfehlungen zu Ihnen passen.",
+              "Gespräche mit TheONE POWER AI und gesprochene Antworten: Ihre Nachrichten werden zur Beantwortung an Anthropic übermittelt (siehe Abschnitt 10) und in Ihrem Konto gespeichert. Ihre Spracheingabe wird von der Spracherkennung Ihres iPhones in Text umgewandelt, nach Möglichkeit direkt auf dem Gerät. Für gesprochene Antworten übermitteln wir den Antworttext an ElevenLabs, Inc., USA; Ihre Stimme wird dabei nicht übermittelt.",
+              "Kamera und Fotos (TheONE SKIN SCAN): Ihr Gesichtsfoto wird nur für die Analyse an Anthropic übermittelt und von TheONE nicht gespeichert. Gespeichert werden nur die Ergebnisse (Bewertungen, Pflegeempfehlungen, Hinweise). Fotos für einen Vorher und Nachher Vergleich bleiben auf Ihrem iPhone, wenn Sie das wünschen.",
+              "Gesundheits- und Lebensstildaten (TheONE LONGEVITY, TheONE AGE, TheONE SKIN SCAN): Ihre Antworten und Ergebnisse speichern wir in Ihrem Konto, um Ihnen Ihren Plan, Ihren Verlauf und passende Partner zu zeigen. Diese Funktionen geben eine Orientierung für Ihren Lebensstil und ersetzen keine ärztliche Beratung, Diagnose oder Behandlung.",
+              "TheONE MATCH: Ihr MATCH Profil (Vorname, Geburtsjahr, Geschlecht und gesuchtes Geschlecht, Größe, Aussehen, Beruf, Stadt, Hobbys, Absicht, Ihr Text, Ihre Wünsche) und Ihre Fotos. Die Fotos speichern wir bei Vercel (Vercel Blob). Andere Mitglieder, die zu Ihnen passen, sehen Vornamen, Alter, Stadt, Beruf, Ihre Angaben, Ihren Text und Ihre Fotos, nie Ihren Nachnamen oder Ihre Kontaktdaten. Gespeichert werden auch Ihre Antworten auf Vorschläge. MATCH ist nur für Personen ab 18 Jahren.",
+              "Nachrichten: Nachrichten an andere Mitglieder und an Geschäftspartner werden gespeichert und dem Empfänger angezeigt. Ist eine Nachricht in einer anderen Sprache geschrieben, wird sie zur Übersetzung an Anthropic übermittelt.",
+              "Anfragen an Geschäftspartner: Wenn Sie über die App einen Termin oder ein Angebot anfragen, erhält der jeweilige Geschäftspartner Ihren Namen und Ihre Anfrage, damit er Ihnen antworten kann.",
+              "Melden und Blockieren: Wenn Sie ein Mitglied melden oder blockieren, speichern wir dies mit dem Grund und Ihrem Hinweis. Meldungen prüft das TheONE Team innerhalb von 24 Stunden.",
+              "Standort: Nur wenn Sie es erlauben, nutzt die App Ihren ungefähren Standort für das Wetter. Die auf etwa einen Kilometer gerundeten Koordinaten übermitteln wir ohne Bezug zu Ihrem Konto an das Norwegische Meteorologische Institut (MET Norway) und speichern sie nicht.",
+              "Kontakte: Nur wenn Sie TheONE POWER AI bitten, eine E-Mail an eine Person zu schreiben, sucht die App deren E-Mail-Adresse in den Kontakten auf Ihrem iPhone. Ihre Kontakte werden nicht an uns übermittelt.",
+            ],
+          },
+          "Rechtsgrundlage ist die Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO). Soweit Gesundheitsdaten oder Angaben verarbeitet werden, aus denen sich Ihre sexuelle Orientierung ergeben kann (TheONE SKIN SCAN, TheONE LONGEVITY, TheONE AGE, TheONE MATCH), ist Rechtsgrundlage Ihre ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die Sie mit dem Start der jeweiligen Funktion erteilen und jederzeit mit Wirkung für die Zukunft widerrufen können. Für Melden und Blockieren ist es unser berechtigtes Interesse an der Sicherheit unserer Mitglieder (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Konto löschen: Sie können Ihr Konto jederzeit selbst in der App löschen (Profil, Konto löschen). Dabei werden Ihr Konto und alle zugehörigen Daten gelöscht, auch Gespräche, Ergebnisse, Ihr MATCH Profil mit Fotos und Ihre Nachrichten, und eine laufende Mitgliedschaft wird beendet. Rechnungsdaten bewahrt unser Zahlungsdienstleister so lange auf, wie es gesetzlich vorgeschrieben ist.",
+        ],
+      },
+      {
+        heading: "12. Weihnachtsverlosung",
         blocks: [
           "Für die Teilnahme an der Weihnachtsverlosung verwenden wir die Daten Ihrer Bewerbung, um die Verlosung durchzuführen und die Gewinner per E-Mail zu benachrichtigen. Eine Weitergabe an Dritte zu Werbezwecken erfolgt nicht.",
           { link: { path: "giveaway-terms", label: "Teilnahmebedingungen der Weihnachtsverlosung" } },
         ],
       },
       {
-        heading: "12. Speicherdauer",
+        heading: "13. Speicherdauer",
         blocks: [
           "Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen, etwa steuerrechtliche Pflichten für Rechnungsdaten. Danach werden die Daten gelöscht.",
         ],
       },
       {
-        heading: "13. Ihre Rechte",
+        heading: "14. Ihre Rechte",
         blocks: [
           "Sie haben jederzeit das Recht auf:",
           {
@@ -248,7 +271,7 @@ const privacy: Record<Locale, LegalDocument> = {
         ],
       },
       {
-        heading: "14. Änderungen",
+        heading: "15. Änderungen",
         blocks: [
           "Wir passen diese Datenschutzerklärung an, wenn sich unser Angebot oder die rechtlichen Anforderungen ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.",
         ],
@@ -343,20 +366,43 @@ const privacy: Record<Locale, LegalDocument> = {
         ],
       },
       {
-        heading: "11. Christmas prize draw",
+        heading: "11. TheONE SUPER APP",
+        blocks: [
+          "In the TheONE SUPER APP for iPhone we also process the following data. The app uses no advertising, no tracking and no third party analytics.",
+          {
+            list: [
+              "Sign in: your account data (name, username, email address, phone number) and a sign in key that is stored only in encrypted form in your iPhone's keychain.",
+              "Profile: city, country, interests, goals and what you tell TheONE POWER AI about yourself, so that its recommendations suit you.",
+              "Conversations with TheONE POWER AI and spoken replies: your messages are sent to Anthropic to answer them (see section 10) and stored in your account. Your speech is turned into text by your iPhone's speech recognition, on the device wherever possible. For spoken replies we send the text of the reply to ElevenLabs, Inc., USA; your voice is not sent.",
+              "Camera and photos (TheONE SKIN SCAN): your face photo is sent to Anthropic only for the analysis and is not stored by TheONE. Only the results (scores, care recommendations, notes) are stored. Photos for a before and after comparison stay on your iPhone if you wish.",
+              "Health and lifestyle data (TheONE LONGEVITY, TheONE AGE, TheONE SKIN SCAN): we store your answers and results in your account to show you your plan, your progress and suitable partners. These features give lifestyle guidance and do not replace medical advice, diagnosis or treatment.",
+              "TheONE MATCH: your MATCH profile (first name, year of birth, gender and the gender you are looking for, height, appearance, profession, city, hobbies, intention, your text, your wishes) and your photos. Photos are stored with Vercel (Vercel Blob). Other members who fit you see your first name, age, city, profession, your details, your text and your photos, never your surname or contact details. Your answers to suggestions are stored as well. MATCH is only for people aged 18 and over.",
+              "Messages: messages to other members and to business partners are stored and shown to the recipient. If a message is written in another language, it is sent to Anthropic for translation.",
+              "Requests to business partners: when you request an appointment or an offer through the app, the business partner concerned receives your name and your request so that they can reply to you.",
+              "Reporting and blocking: when you report or block a member, we store this with the reason and your note. The TheONE team reviews reports within 24 hours.",
+              "Location: only if you allow it, the app uses your approximate location for the weather. We send the coordinates, rounded to about one kilometre and without any link to your account, to the Norwegian Meteorological Institute (MET Norway) and do not store them.",
+              "Contacts: only when you ask TheONE POWER AI to write an email to someone does the app look up their email address in the contacts on your iPhone. Your contacts are not sent to us.",
+            ],
+          },
+          "The legal basis is the performance of a contract (Art. 6(1)(b) GDPR). Where health data or details that may reveal your sexual orientation are processed (TheONE SKIN SCAN, TheONE LONGEVITY, TheONE AGE, TheONE MATCH), the legal basis is your explicit consent (Art. 9(2)(a) GDPR), which you give by starting the feature concerned and may withdraw at any time with effect for the future. For reporting and blocking it is our legitimate interest in keeping our members safe (Art. 6(1)(f) GDPR).",
+          "Deleting your account: you can delete your account yourself in the app at any time (Profile, Delete account). This deletes your account and all data that belongs to it, including conversations, results, your MATCH profile with photos and your messages, and ends any running membership. Our payment provider keeps invoice data for as long as the law requires.",
+        ],
+      },
+      {
+        heading: "12. Christmas prize draw",
         blocks: [
           "For the Christmas prize draw we use the data from your application to run the draw and to notify winners by email. It is not passed to third parties for marketing.",
           { link: { path: "giveaway-terms", label: "Terms and conditions of the Christmas prize draw" } },
         ],
       },
       {
-        heading: "12. Retention",
+        heading: "13. Retention",
         blocks: [
           "We keep personal data only for as long as it is needed for the purpose concerned or as long as statutory retention obligations apply, for example tax obligations for invoice data. After that, the data is deleted.",
         ],
       },
       {
-        heading: "13. Your rights",
+        heading: "14. Your rights",
         blocks: [
           "You have the right at any time to:",
           {
@@ -374,7 +420,7 @@ const privacy: Record<Locale, LegalDocument> = {
         ],
       },
       {
-        heading: "14. Changes",
+        heading: "15. Changes",
         blocks: [
           "We update this privacy policy when our service or the legal requirements change. The version published on this page applies.",
         ],

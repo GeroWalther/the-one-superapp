@@ -213,6 +213,13 @@ struct SelectionView: View {
                         .background(Capsule().stroke(Theme.aqua, lineWidth: 1.2))
                 }
                 .accessibilityIdentifier("health.talk")
+
+                Text(tr("TheONE HEALTH does not replace advice or treatment from a doctor. In an emergency, call your local emergency number."))
+                    .font(.theone(12.5))
+                    .foregroundStyle(Theme.inkFaint)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 10)
+                    .accessibilityIdentifier("health.disclaimer")
             }
         } else {
             PowerAIOpener(line: area.opener)

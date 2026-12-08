@@ -44,7 +44,8 @@ struct MatchView: View {
                             count: (position + 1, suggestions.count),
                             deciding: deciding,
                             words: words,
-                            onAnswer: answer
+                            onAnswer: answer,
+                            onBlocked: { [id = suggestions[position].id] in removeSuggestion(id: id) }
                         )
                         .id(suggestions[position].id)
                         .transition(.opacity)
@@ -88,7 +89,7 @@ struct MatchView: View {
             }
             .navigationDestination(item: $chat) { match in
                 if let id = match.conversationId {
-                    ConversationView(conversationId: id, title: match.firstName)
+                    ConversationView(conversationId: id, title: match.firstName, counterpartId: match.id, context: "match")
                 }
             }
         }
@@ -278,6 +279,12 @@ struct MatchView: View {
         }
     }
 
+    /// A blocked or reported member leaves the introductions at once.
+    private func removeSuggestion(id: String) {
+        suggestions.removeAll { $0.id == id }
+        position = min(position, suggestions.count)
+    }
+
     private func answer(_ yes: Bool) {
         guard suggestions.indices.contains(position), !deciding else { return }
         let card = suggestions[position]
@@ -316,6 +323,7 @@ private struct Introduction: View {
     let deciding: Bool
     let words: MatchWords
     let onAnswer: (Bool) -> Void
+    let onBlocked: () -> Void
 
     private var he: Bool { seeking == "man" }
 
@@ -406,6 +414,15 @@ private struct Introduction: View {
                             .padding(.vertical, 12)
                     }
                     .accessibilityIdentifier("match.no")
+
+                    SafetyMenu(
+                        accountId: card.id,
+                        name: card.firstName,
+                        context: "match",
+                        onBlocked: onBlocked,
+                        showsText: true
+                    )
+                    .padding(.top, 10)
                 }
                 .disabled(deciding)
                 .opacity(deciding ? 0.6 : 1)
@@ -600,7 +617,7 @@ private struct ConnectionsView: View {
                 List(matches) { match in
                     NavigationLink {
                         if let id = match.conversationId {
-                            ConversationView(conversationId: id, title: match.firstName)
+                            ConversationView(conversationId: id, title: match.firstName, counterpartId: match.id, context: "match")
                         }
                     } label: {
                         HStack(spacing: 14) {

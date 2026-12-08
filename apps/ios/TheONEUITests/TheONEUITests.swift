@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -377,6 +377,100 @@ final class TheONEUITests: XCTestCase {
         app.buttons["Nachricht schreiben"].tap()
         sleep(3)
         capture("m10-chat")
+    }
+
+    /// App Store essentials: report and block in TheONE MATCH and in a chat,
+    /// the legal links in the profile, and deleting the account. Needs the
+    /// test members anna_test, ben_test and carla_test on the local API.
+    func testSafetyAndDeleteAccount() throws {
+        assertOnLoginScreen()
+        type("anna_test", into: app.textFields.firstMatch)
+        type("Testpass-2026", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+
+        func reveal(_ element: XCUIElement) {
+            for _ in 0..<14 where !(element.exists && element.isHittable) {
+                let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+                start.press(forDuration: 0.05, thenDragTo: end)
+            }
+        }
+
+        // --- MATCH: report Ben --------------------------------------------
+        var opened = false
+        for candidate in [app.tabBars.buttons["TheONE MATCH"], app.buttons["person.2"], app.tabBars.buttons.element(boundBy: 2)] where !opened && candidate.exists {
+            candidate.tap()
+            opened = app.staticTexts["match.name"].waitForExistence(timeout: 15)
+        }
+        XCTAssertTrue(opened, "no introduction for Anna")
+        let menu = app.buttons["safety.menu"]
+        reveal(menu)
+        capture("s01-match-card")
+        menu.tap()
+        XCTAssertTrue(app.buttons["Ben melden"].waitForExistence(timeout: 5))
+        capture("s02-match-menu")
+        app.buttons["Ben melden"].tap()
+        let reason = app.buttons["Belästigung oder Beleidigung"]
+        XCTAssertTrue(reason.waitForExistence(timeout: 5), "no report reasons")
+        capture("s03-report-reasons")
+        reason.tap()
+        let ok = app.buttons["OK"]
+        XCTAssertTrue(ok.waitForExistence(timeout: 15), "no confirmation after reporting")
+        capture("s04-report-thanks")
+        ok.tap()
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.staticTexts["match.name"])
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 10), .completed, "Ben is still shown")
+        capture("s05-match-after-report")
+
+        // --- chat: block Carla --------------------------------------------
+        XCTAssertTrue(tapTab("Nachrichten", symbol: "bubble.left.and.bubble.right"), "could not open messages")
+        let carla = app.staticTexts["Carla Test"]
+        XCTAssertTrue(carla.waitForExistence(timeout: 15), "Carla's chat is missing")
+        XCTAssertFalse(app.staticTexts["Ben Test"].exists, "Ben's chat is still listed")
+        carla.tap()
+        let chatMenu = app.buttons["safety.menu"]
+        XCTAssertTrue(chatMenu.waitForExistence(timeout: 10))
+        chatMenu.tap()
+        app.buttons["Carla Test blockieren"].tap()
+        let confirm = app.buttons["Blockieren"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        capture("s06-block-confirm")
+        confirm.tap()
+        XCTAssertTrue(ok.waitForExistence(timeout: 15), "no confirmation after blocking")
+        ok.tap()
+        XCTAssertTrue(app.staticTexts["chat.blocked"].waitForExistence(timeout: 10), "the chat does not say blocked")
+        capture("s07a-chat-blocked")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(7)
+        XCTAssertFalse(app.staticTexts["Carla Test"].exists, "Carla's chat is still listed")
+        capture("s07-messages-after-block")
+
+        // --- profile: legal links, blocked members ------------------------
+        XCTAssertTrue(tapTab("Profil", symbol: "person"), "could not open the profile")
+        let privacy = app.links["profile.privacy"].exists ? app.links["profile.privacy"] : app.buttons["profile.privacy"]
+        reveal(privacy)
+        XCTAssertTrue(privacy.exists, "no privacy link")
+        XCTAssertTrue(app.links["profile.imprint"].exists || app.buttons["profile.imprint"].exists, "no imprint link")
+        capture("s08-profile")
+        app.buttons["Blockierte Mitglieder"].tap()
+        XCTAssertTrue(app.staticTexts["Carla"].waitForExistence(timeout: 10), "Carla not in the blocked list")
+        XCTAssertTrue(app.staticTexts["Ben"].exists, "Ben not in the blocked list")
+        capture("s09-blocked")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // --- delete the account -------------------------------------------
+        let delete = app.buttons["profile.deleteAccount"]
+        reveal(delete)
+        delete.tap()
+        let forever = app.buttons["Endgültig löschen"]
+        XCTAssertTrue(forever.waitForExistence(timeout: 5), "no delete confirmation")
+        capture("s10-delete-confirm")
+        forever.tap()
+        XCTAssertTrue(app.buttons["home.avatar"].waitForExistence(timeout: 25), "not signed out after deleting")
+        capture("s11-after-delete")
     }
 
     /// A Japanese member who speaks no English: the greeting, the question

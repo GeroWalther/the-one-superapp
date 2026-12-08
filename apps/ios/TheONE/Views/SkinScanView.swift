@@ -89,7 +89,7 @@ struct SkinScanView: View {
                     point("sparkles", tr("A precise reading of seven skin qualities, your personal routine and the business partners who can help."))
                     point("lock", tr("Your photo is only used for the analysis and is not stored by TheONE. Only the results are kept."))
                     point("iphone", tr("If you like, you can keep your photos on this iPhone for a before and after."))
-                    point("heart.text.square", tr("A cosmetic assessment, not a medical diagnosis."))
+                    point("heart.text.square", tr("A cosmetic assessment, not a medical diagnosis. It does not replace advice from a doctor."))
                 }
                 .padding(20)
                 .background(
@@ -421,7 +421,7 @@ struct SkinResultView: View {
                     .accessibilityIdentifier("skin.discuss")
                 }
 
-                Text(tr("A cosmetic assessment, not a medical diagnosis."))
+                Text(tr("A cosmetic assessment, not a medical diagnosis. It does not replace advice from a doctor."))
                     .font(.theone(11.5))
                     .foregroundStyle(Theme.inkFaint)
                     .padding(.bottom, 30)

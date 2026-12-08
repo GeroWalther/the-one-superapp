@@ -1358,61 +1358,61 @@
         }
       }
     },
-    "A cosmetic assessment, not a medical diagnosis.": {
+    "A cosmetic assessment, not a medical diagnosis. It does not replace advice from a doctor.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine kosmetische Einschätzung, keine medizinische Diagnose."
+            "value": "Eine kosmetische Einschätzung, keine medizinische Diagnose. Ersetzt keine ärztliche Beratung."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une évaluation cosmétique, pas un diagnostic médical."
+            "value": "Une évaluation cosmétique, pas un diagnostic médical. Ne remplace pas l'avis d'un médecin."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una valutazione cosmetica, non una diagnosi medica."
+            "value": "Una valutazione cosmetica, non una diagnosi medica. Non sostituisce il parere di un medico."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تقييم تجميلي، وليس تشخيصاً طبياً."
+            "value": "تقييم تجميلي، وليس تشخيصاً طبياً. لا يغني عن استشارة الطبيب."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这是美容评估，并非医学诊断。"
+            "value": "这是美容评估，并非医学诊断。不能替代医生的建议。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una valoración cosmética, no un diagnóstico médico."
+            "value": "Una valoración cosmética, no un diagnóstico médico. No sustituye el consejo de un médico."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kozmetička procjena, ne medicinska dijagnoza."
+            "value": "Kozmetička procjena, ne medicinska dijagnoza. Ne zamjenjuje savjet liječnika."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Косметическая оценка, а не медицинский диагноз."
+            "value": "Косметическая оценка, а не медицинский диагноз. Не заменяет консультацию врача."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kozmetik bir değerlendirmedir, tıbbi teşhis değildir."
+            "value": "Kozmetik bir değerlendirmedir, tıbbi teşhis değildir. Doktor tavsiyesinin yerini tutmaz."
           }
         }
       }
@@ -12804,120 +12804,120 @@
         }
       }
     },
-    "Lifestyle and prevention, not a medical diagnosis.": {
+    "Lifestyle and prevention, not a medical diagnosis. It does not replace advice from a doctor.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lebensstil und Prävention, keine medizinische Diagnose."
+            "value": "Lebensstil und Prävention, keine medizinische Diagnose. Ersetzt keine ärztliche Beratung."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mode de vie et prévention, pas un diagnostic médical."
+            "value": "Mode de vie et prévention, pas un diagnostic médical. Ne remplace pas l'avis d'un médecin."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stile di vita e prevenzione, non una diagnosi medica."
+            "value": "Stile di vita e prevenzione, non una diagnosi medica. Non sostituisce il parere di un medico."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نمط الحياة والوقاية، وليس تشخيصاً طبياً."
+            "value": "نمط الحياة والوقاية، وليس تشخيصاً طبياً. لا يغني عن استشارة الطبيب."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "关注生活方式与预防，并非医学诊断。"
+            "value": "关注生活方式与预防，并非医学诊断。不能替代医生的建议。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estilo de vida y prevención, no un diagnóstico médico."
+            "value": "Estilo de vida y prevención, no un diagnóstico médico. No sustituye el consejo de un médico."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stil života i prevencija, ne medicinska dijagnoza."
+            "value": "Stil života i prevencija, ne medicinska dijagnoza. Ne zamjenjuje savjet liječnika."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Образ жизни и профилактика, а не медицинский диагноз."
+            "value": "Образ жизни и профилактика, а не медицинский диагноз. Не заменяет консультацию врача."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yaşam tarzı ve önleme odaklıdır, tıbbi teşhis değildir."
+            "value": "Yaşam tarzı ve önleme odaklıdır, tıbbi teşhis değildir. Doktor tavsiyesinin yerini tutmaz."
           }
         }
       }
     },
-    "Lifestyle orientation, not a medical finding.": {
+    "Lifestyle orientation, not a medical finding. It does not replace advice from a doctor.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Orientierung für deinen Lebensstil, kein medizinischer Befund."
+            "value": "Orientierung für deinen Lebensstil, kein medizinischer Befund. Ersetzt keine ärztliche Beratung."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une orientation pour ton mode de vie, pas un avis médical."
+            "value": "Une orientation pour ton mode de vie, pas un avis médical. Ne remplace pas l'avis d'un médecin."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un orientamento per il tuo stile di vita, non un referto medico."
+            "value": "Un orientamento per il tuo stile di vita, non un referto medico. Non sostituisce il parere di un medico."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una orientación para tu estilo de vida, no un diagnóstico médico."
+            "value": "Una orientación para tu estilo de vida, no un diagnóstico médico. No sustituye el consejo de un médico."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smjernica za tvoj način života, ne medicinski nalaz."
+            "value": "Smjernica za tvoj način života, ne medicinski nalaz. Ne zamjenjuje savjet liječnika."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ориентир для образа жизни, не медицинское заключение."
+            "value": "Ориентир для образа жизни, не медицинское заключение. Не заменяет консультацию врача."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yaşam tarzın için bir yön, tıbbi bulgu değil."
+            "value": "Yaşam tarzın için bir yön, tıbbi bulgu değil. Doktor tavsiyesinin yerini tutmaz."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "توجيه لنمط حياتك، وليس تشخيصًا طبيًا."
+            "value": "توجيه لنمط حياتك، وليس تشخيصًا طبيًا. لا يغني عن استشارة الطبيب."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "生活方式参考，并非医学诊断。"
+            "value": "生活方式参考，并非医学诊断。不能替代医生的建议。"
           }
         }
       }
@@ -13626,124 +13626,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erkek"
-          }
-        }
-      }
-    },
-    "Manage account & billing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Konto & Abrechnung verwalten"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gérer le compte & la facturation"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestisci account e fatturazione"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إدارة الحساب والفواتير"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理账户与账单"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestionar cuenta y facturación"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Upravljaj računom i naplatom"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Аккаунт и оплата"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hesabı & faturalandırmayı yönet"
-          }
-        }
-      }
-    },
-    "Manage listing & billing": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eintrag & Abrechnung verwalten"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gérer la fiche & la facturation"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestisci scheda e fatturazione"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إدارة الإدراج والفواتير"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理展示页与账单"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gestionar ficha y facturación"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Upravljaj unosom i naplatom"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Размещение и оплата"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İlanı & faturalandırmayı yönet"
           }
         }
       }
@@ -30854,6 +30736,1658 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@”"
+          }
+        }
+      }
+    },
+    "Report %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ melden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإبلاغ عن %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "举报 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar a %@"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijavi: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожаловаться на %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ adlı kişiyi bildir"
+          }
+        }
+      }
+    },
+    "Block %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ blockieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocca %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حظر %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏蔽 %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear a %@"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokiraj: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблокировать %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ adlı kişiyi engelle"
+          }
+        }
+      }
+    },
+    "Report or block": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melden oder blockieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler ou bloquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnala o blocca"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إبلاغ أو حظر"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "举报或屏蔽"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denunciar o bloquear"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijavi ili blokiraj"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожаловаться или заблокировать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildir veya engelle"
+          }
+        }
+      }
+    },
+    "Block %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ blockieren?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer %@ ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloccare %@?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حظر %@؟"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要屏蔽 %@ 吗？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Bloquear a %@?"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokirati: %@?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблокировать %@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ engellensin mi?"
+          }
+        }
+      }
+    },
+    "Block": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blockieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocca"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حظر"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏蔽"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquear"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokiraj"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблокировать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engelle"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسنًا"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U redu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
+        }
+      }
+    },
+    "You will no longer be shown to each other in TheONE MATCH and can no longer write to each other.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr werdet euch in TheONE MATCH nicht mehr angezeigt und könnt euch nicht mehr schreiben."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous ne vous verrez plus dans TheONE MATCH et ne pourrez plus vous écrire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non vi vedrete più in TheONE MATCH e non potrete più scrivervi."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يظهر أحدكما للآخر في TheONE MATCH بعد الآن، ولن تتمكنا من مراسلة بعضكما."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你们将不会再在 TheONE MATCH 中看到彼此，也无法再互相发消息。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya no os veréis en TheONE MATCH ni podréis escribiros."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Više se nećete prikazivati jedno drugome u TheONE MATCH i nećete si moći pisati."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы больше не будете видеть друг друга в TheONE MATCH и не сможете переписываться."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE MATCH'te artık birbirinize gösterilmeyeceksiniz ve birbirinize yazamayacaksınız."
+          }
+        }
+      }
+    },
+    "Why are you reporting %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warum meldest du %@?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourquoi signales-tu %@ ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perché segnali %@?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لماذا تبلغ عن %@؟"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你为什么举报 %@？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Por qué denuncias a %@?"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zašto prijavljuješ: %@?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почему ты жалуешься на %@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ adlı kişiyi neden bildiriyorsun?"
+          }
+        }
+      }
+    },
+    "The TheONE team reviews every report within 24 hours. %@ will also be blocked for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das TheONE Team prüft jede Meldung innerhalb von 24 Stunden. %@ wird für dich außerdem blockiert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'équipe TheONE examine chaque signalement sous 24 heures. %@ sera aussi bloqué pour toi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il team TheONE esamina ogni segnalazione entro 24 ore. %@ verrà anche bloccato per te."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يراجع فريق TheONE كل بلاغ خلال 24 ساعة. وسيتم أيضًا حظر %@ لديك."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 团队会在 24 小时内审核每一条举报。%@ 也会被你屏蔽。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El equipo de TheONE revisa cada denuncia en 24 horas. Además, %@ quedará bloqueado para ti."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE tim pregledava svaku prijavu u roku od 24 sata. %@ će za tebe također biti blokiran."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Команда TheONE проверяет каждую жалобу в течение 24 часов. %@ также будет для тебя заблокирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE ekibi her bildirimi 24 saat içinde inceler. %@ ayrıca senin için engellenecek."
+          }
+        }
+      }
+    },
+    "%@ is blocked.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist blockiert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est bloqué."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è bloccato."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم حظر %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已被屏蔽。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está bloqueado."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ je blokiran."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ заблокирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ engellendi."
+          }
+        }
+      }
+    },
+    "Thank you. The TheONE team will review your report within 24 hours. %@ is blocked for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke. Das TheONE Team prüft deine Meldung innerhalb von 24 Stunden. %@ ist für dich blockiert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci. L'équipe TheONE examinera ton signalement sous 24 heures. %@ est bloqué pour toi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie. Il team TheONE esaminerà la tua segnalazione entro 24 ore. %@ è bloccato per te."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا. سيراجع فريق TheONE بلاغك خلال 24 ساعة. تم حظر %@ لديك."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢。TheONE 团队会在 24 小时内审核你的举报。%@ 已被你屏蔽。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias. El equipo de TheONE revisará tu denuncia en 24 horas. %@ está bloqueado para ti."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvala. TheONE tim pregledat će tvoju prijavu u roku od 24 sata. %@ je za tebe blokiran."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спасибо. Команда TheONE проверит твою жалобу в течение 24 часов. %@ для тебя заблокирован."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler. TheONE ekibi bildirimini 24 saat içinde inceleyecek. %@ senin için engellendi."
+          }
+        }
+      }
+    },
+    "Harassment or insults": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belästigung oder Beleidigung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcèlement ou insultes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molestie o insulti"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مضايقة أو إهانات"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "骚扰或辱骂"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acoso o insultos"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uznemiravanje ili uvrede"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Домогательства или оскорбления"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taciz veya hakaret"
+          }
+        }
+      }
+    },
+    "Inappropriate content or photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unangemessene Inhalte oder Fotos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenu ou photos inappropriés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenuti o foto inappropriati"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محتوى أو صور غير لائقة"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不当内容或照片"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenido o fotos inapropiados"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neprimjeren sadržaj ili fotografije"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неприемлемый контент или фото"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygunsuz içerik veya fotoğraflar"
+          }
+        }
+      }
+    },
+    "Fake profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsches Profil"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faux profil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilo falso"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف شخصي مزيف"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "虚假资料"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfil falso"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lažni profil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фальшивый профиль"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sahte profil"
+          }
+        }
+      }
+    },
+    "Spam or advertising": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam oder Werbung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam ou publicité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam o pubblicità"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رسائل مزعجة أو إعلانات"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "垃圾信息或广告"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam o publicidad"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam ili oglašavanje"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спам или реклама"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam veya reklam"
+          }
+        }
+      }
+    },
+    "Possibly under 18": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vermutlich unter 18"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probablement moins de 18 ans"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probabilmente minorenne"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ربما دون 18 عامًا"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能未满 18 岁"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posiblemente menor de 18"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vjerojatno mlađi od 18"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Возможно, младше 18 лет"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muhtemelen 18 yaşından küçük"
+          }
+        }
+      }
+    },
+    "Another reason": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderer Grund"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre raison"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altro motivo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سبب آخر"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他原因"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro motivo"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drugi razlog"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другая причина"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir neden"
+          }
+        }
+      }
+    },
+    "You have not blocked anyone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast niemanden blockiert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu n'as bloqué personne."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non hai bloccato nessuno."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم تحظر أي شخص."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你没有屏蔽任何人。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No has bloqueado a nadie."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nisi nikoga blokirao."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ты никого не заблокировал."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimseyi engellemedin."
+          }
+        }
+      }
+    },
+    "Unblock": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigeben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloquer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء الحظر"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消屏蔽"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquear"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokiraj"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокировать"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engeli kaldır"
+          }
+        }
+      }
+    },
+    "Blocked members": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blockierte Mitglieder"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membres bloqués"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membri bloccati"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأعضاء المحظورون"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已屏蔽的会员"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miembros bloqueados"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokirani članovi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблокированные участники"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engellenen üyeler"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informativa sulla privacy"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الخصوصية"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私政策"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pravila privatnosti"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Политика конфиденциальности"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik politikası"
+          }
+        }
+      }
+    },
+    "Imprint": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressum"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentions légales"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note legali"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات الناشر"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "法律信息"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviso legal"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impresum"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выходные данные"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Künye"
+          }
+        }
+      }
+    },
+    "Delete account": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto löschen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer le compte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina account"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف الحساب"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除账户"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar cuenta"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izbriši račun"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить аккаунт"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabı sil"
+          }
+        }
+      }
+    },
+    "To close a partner account, please write to info@theone-superapp.com.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um ein Partnerkonto zu schließen, schreib bitte an info@theone-superapp.com."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour fermer un compte partenaire, écris à info@theone-superapp.com."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per chiudere un account partner, scrivi a info@theone-superapp.com."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لإغلاق حساب شريك، يرجى الكتابة إلى info@theone-superapp.com."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如需关闭合作伙伴账户，请写信至 info@theone-superapp.com。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para cerrar una cuenta de socio, escribe a info@theone-superapp.com."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Za zatvaranje partnerskog računa piši na info@theone-superapp.com."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы закрыть партнёрский аккаунт, напиши на info@theone-superapp.com."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir iş ortağı hesabını kapatmak için info@theone-superapp.com adresine yaz."
+          }
+        }
+      }
+    },
+    "Delete your account?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Konto löschen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ton compte ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminare il tuo account?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد حذف حسابك؟"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要删除你的账户吗？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Eliminar tu cuenta?"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izbrisati tvoj račun?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить твой аккаунт?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabın silinsin mi?"
+          }
+        }
+      }
+    },
+    "Delete permanently": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endgültig löschen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer définitivement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina definitivamente"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف نهائي"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "永久删除"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar definitivamente"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trajno izbriši"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить навсегда"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalıcı olarak sil"
+          }
+        }
+      }
+    },
+    "Your account and all your data will be deleted for good: your profile, your TheONE POWER AI conversations, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH and your messages. Your membership ends. This cannot be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Konto und alle deine Daten werden endgültig gelöscht: dein Profil, deine Gespräche mit TheONE POWER AI, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH und deine Nachrichten. Deine Mitgliedschaft endet. Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton compte et toutes tes données seront supprimés définitivement : ton profil, tes conversations avec TheONE POWER AI, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH et tes messages. Ton adhésion prend fin. Cette action est irréversible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo account e tutti i tuoi dati verranno eliminati definitivamente: il tuo profilo, le conversazioni con TheONE POWER AI, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH e i tuoi messaggi. La tua iscrizione termina. L'operazione non può essere annullata."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيتم حذف حسابك وجميع بياناتك نهائيًا: ملفك الشخصي، ومحادثاتك مع TheONE POWER AI، وTheONE SKIN SCAN، وTheONE LONGEVITY، وTheONE MATCH ورسائلك. تنتهي عضويتك. لا يمكن التراجع عن ذلك."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的账户和所有数据将被永久删除：你的资料、与 TheONE POWER AI 的对话、TheONE SKIN SCAN、TheONE LONGEVITY、TheONE MATCH 以及你的消息。你的会员资格将终止。此操作无法撤销。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta y todos tus datos se eliminarán definitivamente: tu perfil, tus conversaciones con TheONE POWER AI, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH y tus mensajes. Tu membresía termina. No se puede deshacer."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj račun i svi tvoji podaci bit će trajno izbrisani: tvoj profil, razgovori s TheONE POWER AI, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH i tvoje poruke. Tvoje članstvo prestaje. To se ne može poništiti."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твой аккаунт и все твои данные будут удалены навсегда: профиль, беседы с TheONE POWER AI, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH и твои сообщения. Твоё членство закончится. Это нельзя отменить."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabın ve tüm verilerin kalıcı olarak silinecek: profilin, TheONE POWER AI ile sohbetlerin, TheONE SKIN SCAN, TheONE LONGEVITY, TheONE MATCH ve mesajların. Üyeliğin sona erer. Bu işlem geri alınamaz."
+          }
+        }
+      }
+    },
+    "TheONE HEALTH does not replace advice or treatment from a doctor. In an emergency, call your local emergency number.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH ersetzt keine ärztliche Beratung oder Behandlung. Im Notfall wähle bitte die örtliche Notrufnummer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH ne remplace pas les conseils ou le traitement d'un médecin. En cas d'urgence, appelle le numéro d'urgence local."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH non sostituisce il consiglio o la cura di un medico. In caso di emergenza, chiama il numero di emergenza locale."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يغني TheONE HEALTH عن استشارة الطبيب أو علاجه. في حالات الطوارئ، اتصل برقم الطوارئ المحلي."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH 不能替代医生的建议或治疗。如遇紧急情况，请拨打当地急救电话。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH no sustituye el consejo ni el tratamiento de un médico. En caso de emergencia, llama al número de emergencias local."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH ne zamjenjuje savjet ili liječenje liječnika. U hitnom slučaju nazovi lokalni broj za hitne slučajeve."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH не заменяет консультацию или лечение у врача. В экстренной ситуации звони по местному номеру экстренной помощи."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH bir doktorun tavsiyesinin veya tedavisinin yerini tutmaz. Acil bir durumda yerel acil durum numarasını ara."
           }
         }
       }
