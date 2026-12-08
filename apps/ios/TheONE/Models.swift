@@ -137,7 +137,7 @@ enum APIError: LocalizedError, Sendable {
         case .unauthorized:
             tr("Those details do not match an account.")
         case .paymentRequired:
-            tr("Your access is approved but not yet paid for. Finish checkout on theone-superapp.com to sign in.")
+            tr("Your access is not active yet. You will receive an email as soon as it is ready.")
         case .inactive:
             tr("This account is not active. Please contact us.")
         case .notConfigured:
