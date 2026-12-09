@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -475,6 +475,89 @@ final class TheONEUITests: XCTestCase {
 
     /// A Japanese member who speaks no English: the greeting, the question
     /// and the answer are all in Japanese. Screenshots for the owner.
+    /// Applying from the sign-in screen: both buttons, the member form sent to
+    /// the server, the thank-you screen, and the partner form refusing to send
+    /// while it is incomplete. No price or payment appears anywhere.
+    func testApplyInApp() throws {
+        assertOnLoginScreen()
+        let stamp = Int(Date().timeIntervalSince1970)
+
+        let applyMember = app.buttons["login.applyMember"]
+        XCTAssertTrue(applyMember.waitForExistence(timeout: 10), "member button missing")
+        XCTAssertTrue(app.buttons["login.applyPartner"].exists, "partner button missing")
+        capture("apply-01-login")
+
+        // --- member -------------------------------------------------------
+        applyMember.tap()
+        let fullName = app.textFields["apply.fullName"]
+        XCTAssertTrue(fullName.waitForExistence(timeout: 10), "member form did not open")
+        capture("apply-02-member-form")
+
+        // Sending an empty form names what is missing.
+        app.buttons["apply.submit"].tap()
+        XCTAssertTrue(app.staticTexts["apply.error"].waitForExistence(timeout: 5), "no hint for an empty form")
+
+        func type(_ id: String, _ text: String) {
+            let field = app.textFields[id]
+            XCTAssertTrue(field.waitForExistence(timeout: 5), "\(id) missing")
+            field.tap()
+            field.typeText(text)
+        }
+        type("apply.fullName", "App Bewerberin")
+        type("apply.email", "apptest.\(stamp)@example.com")
+        type("apply.phone", "+491701234567")
+
+        app.buttons["apply.dateOfBirth"].tap()
+        let wheels = app.pickerWheels
+        XCTAssertTrue(wheels.firstMatch.waitForExistence(timeout: 5), "date wheel did not open")
+        wheels.element(boundBy: 2).adjust(toPickerWheelValue: "1984")
+
+        type("apply.country", "Deutschland")
+        type("apply.city", "München")
+
+        app.buttons["apply.focus.health"].tap()
+        app.buttons["apply.focus.beauty"].tap()
+
+        for (menu, option) in [
+            ("apply.goal", "Zugang zu geprüften Spezialisten"),
+            ("apply.horizon", "In den nächsten Wochen"),
+            ("apply.referral", "Social Media"),
+        ] {
+            app.buttons[menu].tap()
+            let item = app.buttons[option]
+            XCTAssertTrue(item.waitForExistence(timeout: 5), "\(option) missing")
+            item.tap()
+        }
+        capture("apply-03-member-filled")
+
+        let consent = app.switches["apply.consent"]
+        XCTAssertTrue(consent.waitForExistence(timeout: 5))
+        consent.switches.firstMatch.tap()
+        XCTAssertEqual(consent.value as? String, "1", "consent did not switch on")
+
+        app.buttons["apply.submit"].tap()
+        XCTAssertTrue(app.staticTexts["Wir prüfen Ihre Bewerbung und melden uns per E-Mail."].waitForExistence(timeout: 30),
+                      "thank-you screen did not appear")
+        let done = app.buttons["Fertig"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        sleep(1)
+        capture("apply-04-member-thanks")
+        done.tap()
+
+        // --- partner ------------------------------------------------------
+        let applyPartner = app.buttons["login.applyPartner"]
+        XCTAssertTrue(applyPartner.waitForExistence(timeout: 10))
+        applyPartner.tap()
+        XCTAssertTrue(app.textFields["apply.companyName"].waitForExistence(timeout: 10), "partner form did not open")
+        capture("apply-05-partner-form")
+        type("apply.companyName", "Apptest Klinik GmbH")
+        app.buttons["apply.submit"].tap()
+        XCTAssertTrue(app.staticTexts["apply.error"].waitForExistence(timeout: 5), "incomplete partner form was not stopped")
+        capture("apply-06-partner-incomplete")
+        app.buttons["apply.close"].tap()
+        XCTAssertTrue(applyPartner.waitForExistence(timeout: 10), "did not return to sign-in")
+    }
+
     func testJapaneseMember() throws {
         assertOnLoginScreen()
         type("testmember", into: app.textFields.firstMatch)

@@ -6,6 +6,7 @@ struct LoginView: View {
     @State private var identifier = ""
     @State private var password = ""
     @State private var showPassword = false
+    @State private var applying: ApplicantKind?
 
 
     var body: some View {
@@ -85,18 +86,35 @@ struct LoginView: View {
                 .glassCard(padding: 22)
                 .padding(.top, 28)
 
-                VStack(spacing: 10) {
+                // Applying happens here in the app, with no link out and no word
+                // about prices: the App Store does not allow pointing members to
+                // an outside purchase. Terms follow by email after approval.
+                VStack(spacing: 12) {
                     Text("Not a member yet?")
                         .font(.theone(13))
                         .foregroundStyle(Theme.inkFaint)
 
-                    // No link out of the app: enrolment ends in a payment on the
-                    // web, and the App Store does not allow pointing members to
-                    // an outside purchase. Members are invited or apply elsewhere.
-                    Text("Access by application or invitation only.")
-                        .font(.theone(14, weight: .medium))
-                        .foregroundStyle(Theme.accentText)
+                    Button {
+                        applying = .member
+                    } label: {
+                        Text(tr("Apply as a member"))
+                    }
+                    .buttonStyle(GhostButtonStyle())
+                    .accessibilityIdentifier("login.applyMember")
+
+                    Button {
+                        applying = .partner
+                    } label: {
+                        Text(tr("Apply as a business partner"))
+                    }
+                    .buttonStyle(GhostButtonStyle())
+                    .accessibilityIdentifier("login.applyPartner")
+
+                    Text("Every application is reviewed personally. We reply by email.")
+                        .font(.theone(13))
+                        .foregroundStyle(Theme.inkFaint)
                         .multilineTextAlignment(.center)
+                        .padding(.top, 2)
                 }
                 .padding(.top, 26)
 
@@ -107,6 +125,9 @@ struct LoginView: View {
         }
         .paperBackground()
         .scrollDismissesKeyboard(.interactively)
+        .sheet(item: $applying) { kind in
+            ApplyView(kind: kind)
+        }
     }
 
     private func field<Content: View>(
