@@ -102,9 +102,14 @@ struct ApplyView: View {
 
     private var header: some View {
         VStack(spacing: 8) {
+            Text(tr(kind == .member ? "MEMBERSHIP APPLICATION" : "BUSINESS PARTNER APPLICATION"))
+                .font(.theone(10.5, weight: .semibold))
+                .tracking(MemberLanguage.spacing(2.6))
+                .foregroundStyle(Theme.petrolLight)
+                .multilineTextAlignment(.center)
             Text(tr(kind == .member ? "Apply as a member" : "Apply as a business partner"))
                 .font(.theoneHeading(26))
-                .foregroundStyle(Theme.heading)
+                .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
             Text(tr("Every application is read personally by our team. Your details stay confidential."))
                 .font(.theone(14))

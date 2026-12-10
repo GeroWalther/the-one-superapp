@@ -38,6 +38,11 @@ enum Theme {
     static let goldLine = Color(red: 0.788, green: 0.671, blue: 0.431)
     static let goldTint = Color(red: 0.969, green: 0.953, blue: 0.918)
 
+    /// The website's petrol button gradient (#2e8f99 to #1a626b) and its shadow (#004444).
+    static let petrolLight = Color(red: 0.180, green: 0.561, blue: 0.600)
+    static let petrolDeep = Color(red: 0.102, green: 0.384, blue: 0.420)
+    static let petrolShadow = Color(red: 0.0, green: 0.267, blue: 0.267)
+
     static let accentText = Color(red: 0.039, green: 0.208, blue: 0.231)
 }
 
@@ -92,64 +97,55 @@ extension View {
             )
     }
 
+    /// The website's ground: pale petrol with light ribbons sweeping across.
+    /// Every screen uses it, so the whole app reads as one material.
     func paperBackground() -> some View {
-        background(
-            ZStack {
-                Theme.paper
-                // A single soft wash rather than the web's animated silk: a
-                // continuously animating gradient behind a scroll view is a
-                // measurable battery cost for decoration nobody looks at.
-                RadialGradient(
-                    colors: [Theme.aquaTint.opacity(0.9), .clear],
-                    center: .topLeading,
-                    startRadius: 10,
-                    endRadius: 520
-                )
-                RadialGradient(
-                    colors: [Theme.aquaTint.opacity(0.7), .clear],
-                    center: .bottomTrailing,
-                    startRadius: 10,
-                    endRadius: 460
-                )
-            }
-            .ignoresSafeArea()
-        )
+        background(HomeBackground())
     }
 }
 
+/// The website's petrol button: a petrol gradient running top to bottom with softly
+/// squared corners and a deep shadow, so it reads as business, not as an app pill.
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.theone(16, weight: .semibold))
             .foregroundStyle(Theme.onAccent)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
+            .padding(.vertical, 15)
             .background(
-                Capsule().fill(
-                    LinearGradient(
-                        colors: [Theme.aquaSoft, Theme.aqua],
-                        startPoint: .leading,
-                        endPoint: .trailing
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Theme.petrolLight, Theme.petrolDeep],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
                     )
-                )
+                    .shadow(color: Theme.petrolShadow.opacity(0.45), radius: 12, y: 8)
             )
-            .opacity(configuration.isPressed ? 0.85 : 1)
+            .opacity(configuration.isPressed ? 0.88 : 1)
             .scaleEffect(configuration.isPressed ? 0.985 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 }
 
+/// The quieter action next to a petrol button: white with a petrol outline and
+/// petrol type, the same shape as the primary.
 struct GhostButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.theone(15, weight: .medium))
-            .foregroundStyle(Theme.ink)
+            .font(.theone(15, weight: .semibold))
+            .foregroundStyle(Theme.petrolDeep)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 13)
+            .padding(.vertical, 14)
             .background(
-                Capsule()
-                    .fill(configuration.isPressed ? Theme.paperTint : Theme.paper)
-                    .overlay(Capsule().stroke(Theme.line, lineWidth: 1))
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(configuration.isPressed ? Theme.aquaTint : Theme.paper)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .stroke(Theme.petrolDeep.opacity(0.55), lineWidth: 1.2)
+                    )
             )
     }
 }
@@ -197,5 +193,20 @@ extension View {
                 BrandMark(size: 38)
             }
         }
+    }
+}
+
+/// The petrol button surface on its own, for buttons that size themselves.
+struct PetrolFill: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .fill(
+                LinearGradient(
+                    colors: [Theme.petrolLight, Theme.petrolDeep],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .shadow(color: Theme.petrolShadow.opacity(0.4), radius: 10, y: 6)
     }
 }

@@ -146,7 +146,7 @@ struct LongevityCheckView: View {
                         .foregroundStyle(Theme.onAccent)
                         .padding(.horizontal, 30)
                         .padding(.vertical, 15)
-                        .background(Capsule().fill(Theme.aqua))
+                        .background(PetrolFill())
                 }
                 .accessibilityIdentifier("longevity.start")
                 .padding(.bottom, 30)
@@ -220,7 +220,7 @@ struct LongevityCheckView: View {
                     .foregroundStyle(Theme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
-                    .background(Capsule().fill(Theme.aqua))
+                    .background(PetrolFill())
             }
             .accessibilityIdentifier("longevity.submit")
             Spacer()
@@ -371,7 +371,7 @@ struct LongevityResultView: View {
                             .foregroundStyle(Theme.onAccent)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
-                            .background(Capsule().fill(Theme.aqua))
+                            .background(PetrolFill())
                     }
                     .accessibilityIdentifier("longevity.discuss")
                 }
