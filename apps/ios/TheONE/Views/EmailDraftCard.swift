@@ -52,7 +52,7 @@ struct EmailDraftCard: View {
                             .foregroundStyle(Theme.onAccent)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)
-                            .background(Capsule().fill(Theme.heading))
+                            .background(PetrolFill())
                     }
                     .accessibilityIdentifier("email.open")
                 }
@@ -183,7 +183,7 @@ struct MailFallbackSheet: View {
                             .foregroundStyle(Theme.onAccent)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 13)
-                            .background(Capsule().fill(Theme.heading))
+                            .background(PetrolFill())
                     }
                     .accessibilityIdentifier("email.copy")
                 }

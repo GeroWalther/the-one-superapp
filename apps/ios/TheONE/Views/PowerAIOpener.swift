@@ -50,7 +50,7 @@ struct PowerAIOpener<Extra: View>: View {
                     .foregroundStyle(Theme.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
-                    .background(Capsule().fill(Theme.aqua))
+                    .background(PetrolFill())
             }
             .accessibilityIdentifier("opener.answer")
             extra()

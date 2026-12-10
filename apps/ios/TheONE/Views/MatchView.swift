@@ -203,7 +203,7 @@ struct MatchView: View {
                         .foregroundStyle(Theme.onAccent)
                         .padding(.horizontal, 30)
                         .padding(.vertical, 15)
-                        .background(Capsule().fill(Theme.aqua))
+                        .background(PetrolFill())
                 }
                 .accessibilityIdentifier("match.create")
                 .padding(.top, 30)
@@ -402,7 +402,7 @@ private struct Introduction: View {
                             .foregroundStyle(Theme.onAccent)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
-                            .background(Capsule().fill(Theme.aqua))
+                            .background(PetrolFill())
                     }
                     .accessibilityIdentifier("match.yes")
 
@@ -568,7 +568,7 @@ private struct MatchMoment: View {
                     .foregroundStyle(Theme.onAccent)
                     .padding(.horizontal, 30)
                     .padding(.vertical, 15)
-                    .background(Capsule().fill(Theme.aqua))
+                    .background(PetrolFill())
             }
             .padding(.top, 28)
             .disabled(match.conversationId == nil)
