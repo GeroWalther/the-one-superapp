@@ -7,7 +7,6 @@ struct LoginView: View {
     @State private var password = ""
     @State private var showPassword = false
 
-    private let enrolURL = URL(string: "https://www.theone-superapp.com/en/enroll")!
 
     var body: some View {
         ScrollView {
@@ -91,12 +90,13 @@ struct LoginView: View {
                         .font(.theone(13))
                         .foregroundStyle(Theme.inkFaint)
 
-                    // Enrolment is a long, reviewed form with payment at the
-                    // end, so it lives on the web rather than being rebuilt
-                    // here where it would immediately drift.
-                    Link("Apply for access", destination: enrolURL)
+                    // No link out of the app: enrolment ends in a payment on the
+                    // web, and the App Store does not allow pointing members to
+                    // an outside purchase. Members are invited or apply elsewhere.
+                    Text("Access by application or invitation only.")
                         .font(.theone(14, weight: .medium))
                         .foregroundStyle(Theme.accentText)
+                        .multilineTextAlignment(.center)
                 }
                 .padding(.top, 26)
 

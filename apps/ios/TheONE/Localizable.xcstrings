@@ -2656,61 +2656,61 @@
         }
       }
     },
-    "Apply for access": {
+    "Access by application or invitation only.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zugang beantragen"
+            "value": "Zugang nur auf Bewerbung oder Einladung."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demander l'accès"
+            "value": "Accès uniquement sur candidature ou invitation."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Richiedi l'accesso"
+            "value": "Accesso solo su candidatura o invito."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "طلب الانضمام"
+            "value": "الدخول بطلب انضمام أو بدعوة فقط."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "申请加入"
+            "value": "仅限申请或受邀加入。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solicitar acceso"
+            "value": "Acceso solo por solicitud o invitación."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatraži pristup"
+            "value": "Pristup samo na prijavu ili pozivnicu."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запросить доступ"
+            "value": "Доступ только по заявке или приглашению."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erişim için başvur"
+            "value": "Erişim yalnızca başvuru veya davet ile."
           }
         }
       }
@@ -28852,61 +28852,61 @@
         }
       }
     },
-    "Your access is approved but not yet paid for. Finish checkout on theone-superapp.com to sign in.": {
+    "Your access is not active yet. You will receive an email as soon as it is ready.": {
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Zugang ist freigegeben, aber noch nicht bezahlt. Schließe die Bezahlung auf theone-superapp.com ab, um dich anzumelden."
+            "value": "Dein Zugang ist noch nicht aktiv. Du bekommst eine E-Mail, sobald er bereit ist."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ton accès est approuvé, mais pas encore réglé. Finalise le paiement sur theone-superapp.com pour te connecter."
+            "value": "Ton accès n'est pas encore actif. Tu recevras un e-mail dès qu'il sera prêt."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo accesso è approvato ma non ancora pagato. Completa il pagamento su theone-superapp.com per accedere."
+            "value": "Il tuo accesso non è ancora attivo. Riceverai un’e-mail appena sarà pronto."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تمت الموافقة على انضمامك، لكن الدفع لم يكتمل بعد. لتسجيل الدخول، يُرجى إتمام الدفع على theone-superapp.com."
+            "value": "لم يتم تفعيل وصولك بعد. ستصلك رسالة بريد إلكتروني فور جاهزيته."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的申请已获批准，但尚未付款。请在 theone-superapp.com 完成付款后登录。"
+            "value": "你的访问权限尚未激活。准备就绪后，你会收到一封电子邮件。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu acceso está aprobado, pero el pago aún está pendiente. Completa el pago en theone-superapp.com para iniciar sesión."
+            "value": "Tu acceso aún no está activo. Recibirás un correo electrónico en cuanto esté listo."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoj pristup je odobren, ali još nije plaćen. Dovrši plaćanje na theone-superapp.com za prijavu."
+            "value": "Tvoj pristup još nije aktivan. Dobit ćeš e-poruku čim bude spreman."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твой доступ одобрен, но ещё не оплачен. Заверши оплату на theone-superapp.com, чтобы войти."
+            "value": "Твой доступ ещё не активен. Ты получишь письмо, как только он будет готов."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erişimin onaylandı, ancak ödemesi henüz yapılmadı. Giriş yapmak için ödemeyi theone-superapp.com üzerinden tamamla."
+            "value": "Erişimin henüz aktif değil. Hazır olduğunda bir e-posta alacaksın."
           }
         }
       }
