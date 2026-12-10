@@ -107,7 +107,7 @@ struct OfficeView: View {
                 .font(.theone(11.5, weight: .semibold))
                 .tracking(1.6)
                 .foregroundStyle(Theme.petrolLight)
-            Text(tr("Your personal secretary keeps your diary, tasks and papers in order."))
+            Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
                 .font(.theone(16, weight: .medium))
                 .foregroundStyle(Theme.heading)
                 .fixedSize(horizontal: false, vertical: true)
@@ -118,7 +118,7 @@ struct OfficeView: View {
             Button { talking = true } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "person.crop.circle.badge.checkmark")
-                    Text(tr("Talk to your secretary"))
+                    Text(tr("Talk to Joana"))
                 }
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -141,7 +141,7 @@ struct OfficeView: View {
         let days = Dictionary(grouping: upcoming) { Calendar.current.startOfDay(for: $0.startsAt ?? Date()) }
         return VStack(alignment: .leading, spacing: 14) {
             if upcoming.isEmpty {
-                empty(tr("No appointments yet. Tap + or ask your secretary to put one in."))
+                empty(tr("No appointments yet. Tap + or ask Joana to put one in."))
             }
             ForEach(days.keys.sorted(), id: \.self) { day in
                 VStack(alignment: .leading, spacing: 8) {
@@ -207,7 +207,7 @@ struct OfficeView: View {
     private var tasks: some View {
         VStack(alignment: .leading, spacing: 10) {
             if store.tasks.isEmpty {
-                empty(tr("Nothing to do. Tap + or tell your secretary what you must not forget."))
+                empty(tr("Nothing to do. Tap + or tell Joana what you must not forget."))
             }
             ForEach(store.tasks) { item in
                 HStack(spacing: 12) {

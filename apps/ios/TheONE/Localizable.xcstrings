@@ -2774,65 +2774,6 @@
         }
       }
     },
-    "Ask me anything": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frag mich, was du möchtest"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demande-moi ce que tu veux"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chiedimi qualsiasi cosa"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أنا هنا لأي سؤال"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "尽管问我"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pregúntame lo que quieras"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pitaj me bilo što"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Спроси меня о чём угодно"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bana istediğini sor"
-          }
-        }
-      }
-    },
     "Assistant": {
       "extractionState": "manual",
       "localizations": {
@@ -40196,64 +40137,6 @@
         }
       }
     },
-    "Personal secretary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Persönliche Sekretärin"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Secrétaire personnelle"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segretaria personale"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السكرتيرة الشخصية"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "私人秘书"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Secretaria personal"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Osobna tajnica"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Личный секретарь"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kişisel sekreter"
-          }
-        }
-      }
-    },
     "Your personal secretary": {
       "localizations": {
         "de": {
@@ -40602,234 +40485,292 @@
         }
       }
     },
-    "Your personal secretary keeps your diary, tasks and papers in order.": {
+    "Your personal assistant": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine persönliche Sekretärin hält deinen Kalender, deine Aufgaben und Unterlagen in Ordnung."
+            "value": "Dein persönlicher Assistent"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta secrétaire personnelle tient ton agenda, tes tâches et tes papiers en ordre."
+            "value": "Ton assistant personnel"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua segretaria personale tiene in ordine agenda, attività e documenti."
+            "value": "Il tuo assistente personale"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سكرتيرتك الشخصية تنظّم مواعيدك ومهامك وأوراقك."
+            "value": "مساعدك الشخصي"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的私人秘书为你打理日程、待办和文件。"
+            "value": "你的私人助理"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu secretaria personal mantiene en orden tu agenda, tus tareas y tus papeles."
+            "value": "Tu asistente personal"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoja osobna tajnica drži u redu tvoj kalendar, zadatke i dokumente."
+            "value": "Tvoj osobni asistent"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твой личный секретарь держит в порядке календарь, задачи и документы."
+            "value": "Твой личный ассистент"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kişisel sekreterin ajandanı, görevlerini ve evraklarını düzenli tutar."
+            "value": "Kişisel asistanın"
           }
         }
       }
     },
-    "Talk to your secretary": {
+    "Joana, your personal secretary, keeps your diary, tasks and papers in order.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit deiner Sekretärin sprechen"
+            "value": "Joana, deine persönliche Sekretärin, hält deinen Kalender, deine Aufgaben und Unterlagen in Ordnung."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parler à ta secrétaire"
+            "value": "Joana, ta secrétaire personnelle, tient ton agenda, tes tâches et tes papiers en ordre."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parla con la tua segretaria"
+            "value": "Joana, la tua segretaria personale, tiene in ordine agenda, attività e documenti."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تحدّث مع سكرتيرتك"
+            "value": "جوانا، سكرتيرتك الشخصية، تنظّم مواعيدك ومهامك وأوراقك."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "和你的秘书说话"
+            "value": "Joana 是你的私人秘书，为你打理日程、待办和文件。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Habla con tu secretaria"
+            "value": "Joana, tu secretaria personal, mantiene en orden tu agenda, tus tareas y tus papeles."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Razgovaraj s tajnicom"
+            "value": "Joana, tvoja osobna tajnica, drži u redu tvoj kalendar, zadatke i dokumente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Поговорить с секретарём"
+            "value": "Жоана, твой личный секретарь, держит в порядке календарь, задачи и документы."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sekreterinle konuş"
+            "value": "Kişisel sekreterin Joana ajandanı, görevlerini ve evraklarını düzenli tutar."
           }
         }
       }
     },
-    "No appointments yet. Tap + or ask your secretary to put one in.": {
+    "Talk to Joana": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch keine Termine. Tippe auf + oder bitte deine Sekretärin, einen einzutragen."
+            "value": "Mit Joana sprechen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas encore de rendez-vous. Touche + ou demande à ta secrétaire d’en ajouter un."
+            "value": "Parler à Joana"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun appuntamento. Tocca + o chiedi alla tua segretaria di inserirne uno."
+            "value": "Parla con Joana"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا توجد مواعيد بعد. اضغط + أو اطلب من سكرتيرتك إضافة موعد."
+            "value": "تحدّث مع جوانا"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没有日程。点 + 或让你的秘书帮你添加。"
+            "value": "和 Joana 说话"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay citas. Toca + o pide a tu secretaria que añada una."
+            "value": "Habla con Joana"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Još nema termina. Dodirni + ili zamoli tajnicu da ga upiše."
+            "value": "Razgovaraj s Joanom"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Встреч пока нет. Нажми + или попроси секретаря добавить."
+            "value": "Поговорить с Жоаной"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz randevu yok. + simgesine dokun ya da sekreterinden eklemesini iste."
+            "value": "Joana ile konuş"
           }
         }
       }
     },
-    "Nothing to do. Tap + or tell your secretary what you must not forget.": {
+    "No appointments yet. Tap + or ask Joana to put one in.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nichts zu tun. Tippe auf + oder sag deiner Sekretärin, was du nicht vergessen darfst."
+            "value": "Noch keine Termine. Tippe auf + oder bitte Joana, einen einzutragen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rien à faire. Touche + ou dis à ta secrétaire ce que tu ne dois pas oublier."
+            "value": "Pas encore de rendez-vous. Touche + ou demande à Joana d’en ajouter un."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niente da fare. Tocca + o di’ alla tua segretaria cosa non devi dimenticare."
+            "value": "Nessun appuntamento. Tocca + o chiedi a Joana di inserirne uno."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا شيء للقيام به. اضغط + أو أخبر سكرتيرتك بما لا يجب أن تنساه."
+            "value": "لا توجد مواعيد بعد. اضغط + أو اطلب من جوانا إضافة موعد."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "暂无待办。点 + 或告诉你的秘书你不能忘记的事。"
+            "value": "还没有日程。点 + 或让 Joana 帮你添加。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada pendiente. Toca + o dile a tu secretaria lo que no debes olvidar."
+            "value": "Aún no hay citas. Toca + o pide a Joana que añada una."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ništa za obaviti. Dodirni + ili reci tajnici što ne smiješ zaboraviti."
+            "value": "Još nema termina. Dodirni + ili zamoli Joanu da ga upiše."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дел нет. Нажми + или скажи секретарю, о чём нельзя забыть."
+            "value": "Встреч пока нет. Нажми + или попроси Жоану добавить."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yapılacak bir şey yok. + simgesine dokun ya da unutmaman gerekeni sekreterine söyle."
+            "value": "Henüz randevu yok. + simgesine dokun ya da Joana'dan eklemesini iste."
+          }
+        }
+      }
+    },
+    "Nothing to do. Tap + or tell Joana what you must not forget.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts zu tun. Tippe auf + oder sag Joana, was du nicht vergessen darfst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à faire. Touche + ou dis à Joana ce que tu ne dois pas oublier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niente da fare. Tocca + o di’ a Joana cosa non devi dimenticare."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء للقيام به. اضغط + أو أخبر جوانا بما لا يجب أن تنساه."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无待办。点 + 或告诉 Joana 你不能忘记的事。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada pendiente. Toca + o dile a Joana lo que no debes olvidar."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ništa za obaviti. Dodirni + ili reci Joani što ne smiješ zaboraviti."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дел нет. Нажми + или скажи Жоане, о чём нельзя забыть."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapılacak bir şey yok. + simgesine dokun ya da unutmaman gerekeni Joana'ya söyle."
           }
         }
       }

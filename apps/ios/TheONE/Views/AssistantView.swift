@@ -246,7 +246,7 @@ struct AssistantView: View {
                     }
                     ToolbarItem(placement: .principal) {
                         VStack(spacing: 0) {
-                            Text(tr("Personal secretary"))
+                            Text(verbatim: "Joana")
                                 .font(.theone(15, weight: .semibold))
                                 .foregroundStyle(Theme.heading)
                             Text(verbatim: "TheONE OFFICE")
@@ -406,13 +406,7 @@ struct AssistantView: View {
     /// The secretary introduces herself, with what she does and a few things to say.
     private var secretaryIntro: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(tr("Your personal secretary"))
-                .font(.theoneHeading(22))
-                .foregroundStyle(Theme.heading)
-            Text(verbatim: "powered by TheONE POWER AI")
-                .font(.theone(11.5, weight: .semibold))
-                .tracking(1.2)
-                .foregroundStyle(Theme.petrolLight)
+            nameBlock("Joana", role: tr("Your personal secretary"))
             Text(tr("Appointments, reminders, letters and emails: just tell me what needs doing. Everything goes into TheONE OFFICE and your iPhone calendar."))
                 .font(.theone(14))
                 .foregroundStyle(Theme.inkSoft)
@@ -451,11 +445,28 @@ struct AssistantView: View {
         .padding(.bottom, 10)
     }
 
+    /// Who the member is talking to: the name, the role, and what powers it.
+    private func nameBlock(_ name: String, role: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: name)
+                .font(.theoneHeading(26))
+                .foregroundStyle(Theme.heading)
+            Text(role)
+                .font(.theone(15, weight: .medium))
+                .foregroundStyle(Theme.inkSoft)
+            Text(verbatim: "powered by TheONE POWER AI")
+                .font(.theone(11.5, weight: .semibold))
+                .tracking(1.2)
+                .foregroundStyle(Theme.petrolLight)
+                .padding(.top, 2)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("assistant.name")
+    }
+
     private var assistantIntro: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Ask me anything")
-                .font(.theoneHeading(22))
-                .foregroundStyle(Theme.heading)
+            nameBlock("James", role: tr("Your personal assistant"))
 
             if let words = greeter.text {
                 // The greeting from the start screen, as the assistant's
