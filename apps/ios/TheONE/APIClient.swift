@@ -272,6 +272,8 @@ actor APIClient {
         case "account_inactive": return .inactive
         case "invalid_credentials", "missing_token", "invalid_token": return .unauthorized
         case "assistant_not_configured": return .notConfigured
+        case "already_on_record": return .server(tr("We already have an application with these details. If this is a mistake, please write to info@theone-superapp.com."))
+        case "validation_failed": return .server(tr("Please check your details."))
         default: break
         }
 

@@ -50,7 +50,7 @@ In der App unter **Profil**: Blockierte Mitglieder, Datenschutz, Impressum, Abme
 ## 4. Hinweise für die App-Prüfung („Notes for Review“, auf Englisch einfügen)
 
 ```
-TheONE is a private membership service. Membership is by application or invitation on our website; accounts are created and paid for there. The app has no sign up and no purchases: members only sign in. The app does not link to or mention any payment outside the app.
+TheONE is a private membership service for members and for businesses (clinics, hotels, practices). Membership is by application or invitation only. On the sign in screen, "Apply as a member" and "Apply as a business partner" open an application form inside the app; it does not create an account. Every application is reviewed personally by our team, who reply by email. The app has no purchases and does not link to or mention any payment outside the app.
 
 Demo account: username ___________  password ___________
 
@@ -66,6 +66,6 @@ Age rating 18+: TheONE MATCH connects adults for relationships; members must be 
 ## 5. Was noch fehlt, bevor die App eingereicht werden kann
 
 - **Demo-Konto für Apple anlegen** (normales aktives Mitglied mit etwas Inhalt, ohne echte Daten) und oben eintragen.
-- Die Änderungen dieses Pull Requests auf der Webseite live schalten (Datenschutzerklärung Abschnitt 11, Melden und Blockieren, Konto löschen über die Schnittstelle).
+- Die Änderungen dieses Pull Requests auf der Webseite live schalten (Datenschutzerklärung Abschnitt 11, Melden und Blockieren, Konto löschen über die Schnittstelle, Bewerbungen aus der App).
 - Optional: in Vercel `REPORTS_EMAIL` setzen, falls Meldungen nicht an info@theone-superapp.com gehen sollen.
 - Screenshots und App-Beschreibung für den App Store.
