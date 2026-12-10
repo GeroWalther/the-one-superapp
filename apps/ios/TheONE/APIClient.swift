@@ -241,7 +241,12 @@ actor APIClient {
         request.timeoutInterval = 180
 
         // Replies follow the member's language, starting from the phone's.
-        var payload: [String: Any] = ["message": message, "language": MemberLanguage.tag]
+        var payload: [String: Any] = [
+            "message": message,
+            "language": MemberLanguage.tag,
+            // Times the member says ("Friday at ten") are theirs, wherever they are.
+            "timeZone": TimeZone.current.identifier,
+        ]
         if let threadId { payload["threadId"] = threadId }
         if let opening { payload["opening"] = opening }
         if let mode { payload["mode"] = mode }

@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -612,8 +612,177 @@ final class TheONEUITests: XCTestCase {
         capture("i02-original")
     }
 
+    /// TheONE OFFICE: an appointment and a task entered by hand, a task
+    /// ticked off, a reminder TheONE POWER AI puts in on its own, a scanned
+    /// photo attached to an email, and the iPhone's own calendar showing it.
+    func testOffice() throws {
+        assertOnLoginScreen()
+        type("testmember", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: app.tabBars.firstMatch)
+
+        // Calendar and reminder access, asked the first time TheONE OFFICE syncs.
+        addUIInterruptionMonitor(withDescription: "calendar") { alert in
+            for label in ["Vollzugriff erlauben", "Allow Full Access", "Erlauben", "Allow", "OK"] where alert.buttons[label].exists {
+                alert.buttons[label].tap()
+                return true
+            }
+            return false
+        }
+
+        // The functions sit under the cards; the grid builds them only near the screen.
+        let office = app.buttons["home.fn.TheONE OFFICE"]
+        XCTAssertTrue(app.buttons["home.storm"].waitForExistence(timeout: 15))
+        sleep(2)
+        for _ in 0..<8 where !(office.exists && office.isHittable) { app.swipeUp(); sleep(1) }
+        XCTAssertTrue(office.waitForExistence(timeout: 5), "TheONE OFFICE is not on the start screen")
+        office.tap()
+        XCTAssertTrue(app.buttons["office.add"].waitForExistence(timeout: 15), "TheONE OFFICE did not open")
+        sleep(2)
+        // A touch on empty space lets the calendar permission prompt be handled.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.97)).tap()
+        app.segmentedControls["office.sections"].buttons.element(boundBy: 0).tap()
+        capture("o01-office")
+
+        // An appointment by hand.
+        app.buttons["office.add"].tap()
+        let title = app.textFields["agenda.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        type("Zahnarzt Dr. Weber", into: title)
+        capture("o02-new-appointment")
+        app.buttons["agenda.save"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["office.event"].firstMatch.waitForExistence(timeout: 20), "the appointment is not listed")
+        sleep(1)
+        capture("o03-appointment-listed")
+
+        // A task, ticked off.
+        app.segmentedControls["office.sections"].buttons.element(boundBy: 1).tap()
+        app.buttons["office.add"].tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        type("Steuerunterlagen sammeln", into: title)
+        app.buttons["agenda.save"].tap()
+        let toggle = app.buttons["office.task.toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 20), "the task is not listed")
+        capture("o04-task")
+        toggle.tap()
+        sleep(2)
+        capture("o05-task-done")
+
+        app.segmentedControls["office.sections"].buttons.element(boundBy: 2).tap()
+        sleep(1)
+        capture("o06-documents")
+
+        // The personal secretary in TheONE OFFICE puts a reminder in on its own.
+        app.segmentedControls["office.sections"].buttons.element(boundBy: 1).tap()
+        let talk = app.buttons["office.talk"]
+        for _ in 0..<4 where !talk.isHittable { app.swipeDown(); sleep(1) }
+        talk.tap()
+        let field = app.descendants(matching: .any)["assistant.input"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 15), "the secretary did not open")
+        sleep(1)
+        capture("o07-secretary")
+        type("Erinnere mich bitte morgen um 9 Uhr, den Steuerberater anzurufen.", into: field)
+        app.buttons["assistant.send"].tap()
+        let card = app.descendants(matching: .any)["agenda.card"].firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 120), "the secretary did not put it in TheONE OFFICE")
+        sleep(6)
+        capture("o08-secretary-reminder")
+
+        // An email with a photo attached as PDF.
+        // The field keeps its focus after the first message.
+        field.tap()
+        field.typeText("Schreib bitte an steuer@example.com, dass ich ihm die Belege für 2026 schicke.")
+        app.buttons["assistant.send"].tap()
+        let email = app.descendants(matching: .any)["email.card"].firstMatch
+        XCTAssertTrue(email.waitForExistence(timeout: 120), "no email card appeared")
+        sleep(6)
+        let attach = app.buttons["email.attach"].firstMatch
+        XCTAssertTrue(attach.waitForExistence(timeout: 10))
+        attach.tap()
+        sleep(1)
+        capture("o09-attach-menu")
+        let photo = app.buttons["Foto wählen"].firstMatch
+        if photo.waitForExistence(timeout: 5) {
+            photo.tap()
+            sleep(3)
+            let image = app.images.firstMatch
+            if image.waitForExistence(timeout: 10) {
+                image.tap()
+                sleep(1)
+                // The picker's confirm tick, top right.
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.905, dy: 0.163)).tap()
+            }
+            if app.descendants(matching: .any)["email.attachment"].firstMatch.waitForExistence(timeout: 15) {
+                sleep(1)
+                capture("o10-attachment")
+            } else {
+                capture("o10-no-attachment")
+            }
+        }
+
+        // Back in the office, the secretary's reminder is on the list.
+        app.buttons["secretary.close"].tap()
+        XCTAssertTrue(app.buttons["office.add"].waitForExistence(timeout: 10))
+        sleep(2)
+        capture("o11-office-after-secretary")
+
+        // The iPhone's own calendar shows it.
+        let calendar = XCUIApplication(bundleIdentifier: "com.apple.mobilecal")
+        calendar.launch()
+        sleep(4)
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for label in ["Don’t Allow", "Nicht erlauben"] where springboard.buttons[label].exists {
+            springboard.buttons[label].tap()
+            sleep(1)
+        }
+        for label in ["Weiter", "Continue", "Nicht jetzt", "Not Now"] where calendar.buttons[label].exists {
+            calendar.buttons[label].tap()
+            sleep(1)
+        }
+        let list = calendar.buttons["Liste"].firstMatch
+        if list.exists { list.tap(); sleep(2) }
+        capture("o12-iphone-calendar")
+        let reminders = XCUIApplication(bundleIdentifier: "com.apple.reminders")
+        reminders.launch()
+        sleep(4)
+        for label in ["Weiter", "Continue", "Nicht jetzt", "Not Now"] where reminders.buttons[label].exists {
+            reminders.buttons[label].tap()
+            sleep(1)
+        }
+        let theone = reminders.staticTexts["TheONE"].firstMatch
+        if theone.exists && theone.isHittable { theone.tap(); sleep(2) }
+        capture("o13-iphone-reminders")
+    }
+
     /// One sentence, everything arranged: POWER AI turns a wish into one
     /// plan card, and one tap sends it to every partner in it.
+    /// James, the personal assistant, and Joana, the secretary, introduce themselves.
+    func testNames() throws {
+        assertOnLoginScreen()
+        type("testmember", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: app.tabBars.firstMatch)
+
+        XCTAssertTrue(app.buttons["home.storm"].waitForExistence(timeout: 20))
+        app.buttons["home.storm"].tap()
+        let field = app.descendants(matching: .any)["assistant.input"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["James"].waitForExistence(timeout: 5) || app.otherElements["assistant.name"].exists, "James is not shown")
+        capture("n01-james")
+        type("Wer bist du?", into: field)
+        app.buttons["assistant.send"].tap()
+        sleep(25)
+        capture("n02-james-answer")
+    }
+
     func testOneSentencePlan() throws {
         assertOnLoginScreen()
         type("testmember", into: app.textFields.firstMatch)

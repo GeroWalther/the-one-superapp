@@ -89,6 +89,8 @@ struct AssistantTurn: Identifiable, Sendable, Hashable {
     var plan: AssistantPlan?
     /// The plan's one tap is on its way.
     var planSending = false
+    /// What TheONE POWER AI put into TheONE OFFICE in this turn.
+    var agenda: [AgendaItem] = []
 
     enum Role: Sendable, Hashable { case user, assistant }
 }
@@ -101,6 +103,8 @@ struct EmailDraft: Sendable, Hashable {
     var subject: String
     var body: String
     var sent = false
+    /// Scanned documents, photos or files the member added to the email.
+    var attachments: [MailAttachment] = []
 
     init?(_ event: [String: Any]) {
         guard let subject = event["subject"] as? String, !subject.isEmpty,

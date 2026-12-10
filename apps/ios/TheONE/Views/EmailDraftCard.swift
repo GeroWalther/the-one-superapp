@@ -9,6 +9,8 @@ struct EmailDraftCard: View {
     let draft: EmailDraft
     var onChange: () -> Void
     var onOpen: () -> Void
+    var onAttach: (MailAttachment) -> Void = { _ in }
+    var onDetach: (UUID) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -33,8 +35,40 @@ struct EmailDraftCard: View {
                 .textSelection(.enabled)
                 .accessibilityIdentifier("email.body")
 
+            ForEach(draft.attachments) { attachment in
+                HStack(spacing: 8) {
+                    Image(systemName: attachment.mimeType == "application/pdf" ? "doc.richtext" : "paperclip")
+                        .foregroundStyle(Theme.petrolDeep)
+                    Text(attachment.fileName)
+                        .font(.theone(13))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Spacer(minLength: 0)
+                    if !draft.sent {
+                        Button { onDetach(attachment.id) } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.inkFaint)
+                        }
+                        .accessibilityLabel(tr("Remove"))
+                    }
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 10).fill(Theme.paperSoft))
+                .accessibilityIdentifier("email.attachment")
+            }
+
             if !draft.sent {
                 HStack(spacing: 8) {
+                    AttachButton(onAttach: onAttach) {
+                        Image(systemName: "paperclip")
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(Theme.accentText)
+                            .frame(width: 34, height: 34)
+                            .overlay(Circle().stroke(Theme.accentText.opacity(0.6), lineWidth: 1))
+                    }
+                    .accessibilityLabel(tr("Attach document"))
+                    .accessibilityIdentifier("email.attach")
                     Spacer()
                     Button(action: onChange) {
                         Text(tr("Change"))
@@ -94,6 +128,15 @@ struct MailRequest: Identifiable {
     let to: [String]
     let subject: String
     let body: String
+    var attachments: [MailAttachment] = []
+
+    /// The attachments as files, for sharing when Mail is not set up.
+    var attachmentFiles: [URL] {
+        attachments.compactMap { attachment in
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(attachment.fileName)
+            return (try? attachment.data.write(to: url, options: .atomic)) != nil ? url : nil
+        }
+    }
 
     /// The whole email as plain text, for copying when no mail account exists.
     var plainText: String {
@@ -131,6 +174,9 @@ struct MailComposer: UIViewControllerRepresentable {
         controller.setToRecipients(request.to)
         controller.setSubject(request.subject)
         controller.setMessageBody(request.body, isHTML: false)
+        for attachment in request.attachments {
+            controller.addAttachmentData(attachment.data, mimeType: attachment.mimeType, fileName: attachment.fileName)
+        }
         return controller
     }
 
@@ -186,6 +232,17 @@ struct MailFallbackSheet: View {
                             .background(PetrolFill())
                     }
                     .accessibilityIdentifier("email.copy")
+
+                    if !request.attachments.isEmpty {
+                        ShareLink(items: request.attachmentFiles) {
+                            Label(tr("Share attachments"), systemImage: "square.and.arrow.up")
+                                .font(.theone(15, weight: .medium))
+                                .foregroundStyle(Theme.accentText)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 13)
+                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.accentText.opacity(0.6), lineWidth: 1))
+                        }
+                    }
                 }
                 .padding(20)
             }

@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   const limit = await checkRateLimit(`api:voice:${auth.account.id}`, { limit: 150, windowSeconds: 60 * 60 });
   if (!limit.ok) return apiError("rate_limited", 429);
 
-  let body: { text?: unknown };
+  let body: { text?: unknown; speaker?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   }
   if (typeof body.text !== "string" || !body.text.trim()) return apiError("missing_text", 400);
 
-  const audio = await synthesize(body.text);
+  const audio = await synthesize(body.text, body.speaker === "secretary" ? "secretary" : "powerai");
   if (!audio) return apiError("voice_unavailable", 503);
 
   return new Response(audio, {

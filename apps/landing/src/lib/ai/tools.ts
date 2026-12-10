@@ -12,6 +12,15 @@ import { startPropertySale, listPropertySales, startPropertySearch, PROPERTY_TYP
 import { COURSE, completeLesson, courseProgress, listLongevityChecks } from "../longevity/service";
 import { getTheoneAge } from "../age/service";
 import { confirmPlan, proposePlan, type PlanView } from "../plans/service";
+import {
+  createAgendaItem,
+  describeLocal,
+  listAgenda,
+  updateAgendaItem,
+  deleteAgendaItem,
+  zonedToUtc,
+  type AgendaView,
+} from "../agenda/service";
 
 /**
  * The assistant's tools.
@@ -272,6 +281,56 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
     },
   },
   {
+    name: "add_to_calendar",
+    description:
+      "TheONE OFFICE: puts an appointment (kind event) or a task or reminder (kind task) into the member's calendar, which the app also writes to their iPhone calendar and reminders. Call it right away, without asking first, whenever the member asks you to note, remember, schedule or remind them of something (\"trag mir ein\", \"erinnere mich\", \"remind me\", \"put it in my calendar\"), and whenever an appointment with a fixed date and time is agreed in this conversation. For a request to a partner that has no confirmed time yet, offer a task to follow up instead. Read dates from the calendar in your instructions, never work them out. Times are the member's local time.",
+    input_schema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["event", "task"], description: "event: something at a time (appointment, dinner, call, flight). task: something to do, optionally by a date." },
+        title: { type: "string", description: "Short title in the member's language (\"Dr. Weber, Hautarzt\", \"Versicherung kündigen\")." },
+        date: { type: "string", description: "YYYY-MM-DD. Required for an event; for a task the day it is due, if any." },
+        time: { type: "string", description: "HH:MM, 24 hour, member's local time. Leave out for an all-day event or a task without a time." },
+        durationMinutes: { type: "integer", description: "Event length in minutes, if known. Default 60." },
+        location: { type: "string", description: "Address or place, if known." },
+        notes: { type: "string", description: "Anything worth having at hand: phone number, what to bring, booking reference." },
+        remindMinutesBefore: { type: "integer", description: "When to remind, in minutes before. Defaults: 60 for an event with a time, at the due time for a task. Use what the member asks for (\"einen Tag vorher\" is 1440)." },
+      },
+      required: ["kind", "title"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_calendar",
+    description:
+      "TheONE OFFICE: the member's upcoming appointments and open tasks, with their ids. Call it when the member asks what is coming up, whether they are free, what they still have to do, before suggesting a time, and before changing or ticking off an item.",
+    input_schema: {
+      type: "object",
+      properties: {
+        days: { type: "integer", description: "How many days ahead to look. Default 14." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "update_calendar_item",
+    description:
+      "TheONE OFFICE: changes one item from get_calendar: tick a task off (done true), move it (date, time), or remove it (remove true). Only for what the member asked for in this conversation. The app updates the iPhone calendar too.",
+    input_schema: {
+      type: "object",
+      properties: {
+        id: { type: "string", description: "The id from get_calendar." },
+        done: { type: "boolean" },
+        date: { type: "string", description: "New day, YYYY-MM-DD." },
+        time: { type: "string", description: "New time, HH:MM." },
+        title: { type: "string" },
+        remove: { type: "boolean", description: "Delete the item." },
+      },
+      required: ["id"],
+      additionalProperties: false,
+    },
+  },
+  {
     name: "draft_email",
     description:
       "Show the member an email you wrote for them, as a card they can edit and then send from their own phone with their own email address. Call it whenever the member asks you to write, answer, reply to or send an email to anyone, straight away and without announcing it first. You never send it yourself: the member reads it, changes it if they like, and sends it. Write it in their voice and sign it with their first name. Write it in the language the recipient reads; when you do not know, use the member's language. If the member wants changes, call this tool again with the full revised email.",
@@ -331,7 +390,21 @@ export type ToolResult = {
   isError?: boolean;
   /** A plan for the app to show as a card (propose_plan, confirm_plan). */
   plan?: PlanView;
+  /** A calendar item added or changed, for the app to show and to write to the iPhone. */
+  agenda?: AgendaView;
+  /** A calendar item removed, so the app takes it off the iPhone too. */
+  agendaRemoved?: string;
 };
+
+/** Where the member is, for the times they speak in. */
+export type ToolContext = { timeZone: string };
+
+function agendaLine(item: AgendaView): string {
+  const when = item.startsAt
+    ? describeLocal(new Date(item.startsAt), item.timeZone, item.allDay)
+    : "no date";
+  return `id ${item.id} | ${item.kind}${item.done ? " (done)" : ""} | ${item.title} | ${when}${item.location ? ` | ${item.location}` : ""}`;
+}
 
 /** Partner countries whose businesses read German; everyone else gets English. */
 const GERMAN_SPEAKING = new Set([
@@ -346,6 +419,7 @@ export async function runAssistantTool(
   name: string,
   input: Record<string, unknown>,
   account: PublicAccount,
+  context: ToolContext = { timeZone: "Europe/Berlin" },
 ): Promise<ToolResult> {
   const accountId = new ObjectId(account.id);
 
@@ -659,6 +733,94 @@ export async function runAssistantTool(
           content: `Sent. ${plan.conversations.map((c) => c.partnerName).join(", ") || "No partner"} received the request in the app and will reply there. Products are bought in the brand's shop from the card.`,
           plan,
         };
+      }
+
+      case "add_to_calendar": {
+        const kind = input.kind === "task" ? "task" : "event";
+        const title = typeof input.title === "string" ? input.title.replace(/\s*[–—]\s*/g, ", ").trim().slice(0, 200) : "";
+        if (!title) return { content: "A title is required.", isError: true };
+        const date = typeof input.date === "string" ? input.date.trim() : "";
+        const time = typeof input.time === "string" && input.time.trim() ? input.time.trim() : null;
+        if (kind === "event" && !date) {
+          return { content: "An event needs a date. Ask the member when, or add it as a task.", isError: true };
+        }
+        const startsAt = date ? zonedToUtc(date, time, context.timeZone) : null;
+        if (date && !startsAt) {
+          return { content: "date must be YYYY-MM-DD and time HH:MM.", isError: true };
+        }
+        const minutes = Number.isInteger(input.durationMinutes) ? Math.min(Math.max(Number(input.durationMinutes), 5), 60 * 24 * 14) : 60;
+        const allDay = Boolean(startsAt) && !time;
+        const item = await createAgendaItem(
+          accountId,
+          {
+            kind,
+            title,
+            notes: typeof input.notes === "string" ? input.notes.slice(0, 2000) : null,
+            location: typeof input.location === "string" ? input.location.slice(0, 200) : null,
+            startsAt: startsAt?.toISOString() ?? null,
+            endsAt: startsAt && kind === "event" && !allDay ? new Date(startsAt.getTime() + minutes * 60000).toISOString() : null,
+            allDay,
+            timeZone: context.timeZone,
+            remindMinutesBefore: Number.isInteger(input.remindMinutesBefore)
+              ? Math.min(Math.max(Number(input.remindMinutesBefore), 0), 60 * 24 * 14)
+              : undefined,
+          },
+          "assistant",
+        );
+        return {
+          content: `Added to TheONE OFFICE and the member's iPhone: ${agendaLine(item)}. Confirm it in one short sentence with the day and time.`,
+          agenda: item,
+        };
+      }
+
+      case "get_calendar": {
+        const days = Number.isInteger(input.days) ? Math.min(Math.max(Number(input.days), 1), 366) : 14;
+        const items = await listAgenda(accountId, {
+          from: new Date(Date.now() - 12 * 3600 * 1000),
+          to: new Date(Date.now() + days * 24 * 3600 * 1000),
+        });
+        const open = items.filter((item) => !item.done);
+        if (open.length === 0) return { content: `Nothing in TheONE OFFICE for the next ${days} days and no open tasks.` };
+        return { content: open.map(agendaLine).join("\n") };
+      }
+
+      case "update_calendar_item": {
+        const id = String(input.id ?? "");
+        if (input.remove === true) {
+          const removed = await deleteAgendaItem(accountId, id);
+          return removed
+            ? { content: "Removed from TheONE OFFICE and the iPhone.", agendaRemoved: id }
+            : { content: "No such item. Call get_calendar for the ids.", isError: true };
+        }
+        const current = (await listAgenda(accountId)).find((item) => item.id === id);
+        if (!current) return { content: "No such item. Call get_calendar for the ids.", isError: true };
+        const patch: Parameters<typeof updateAgendaItem>[2] = {};
+        if (typeof input.done === "boolean") patch.done = input.done;
+        if (typeof input.title === "string" && input.title.trim()) patch.title = input.title.trim().slice(0, 200);
+        if (typeof input.date === "string" || typeof input.time === "string") {
+          const zone = current.timeZone;
+          const previous = current.startsAt ? new Date(current.startsAt) : null;
+          const date =
+            typeof input.date === "string" ? input.date.trim() : previous ? previous.toLocaleDateString("sv-SE", { timeZone: zone }) : "";
+          const time =
+            typeof input.time === "string"
+              ? input.time.trim()
+              : previous && !current.allDay
+                ? previous.toLocaleTimeString("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+                : null;
+          const start = date ? zonedToUtc(date, time || null, zone) : null;
+          if (!start) return { content: "date must be YYYY-MM-DD and time HH:MM.", isError: true };
+          const length =
+            current.startsAt && current.endsAt
+              ? new Date(current.endsAt).getTime() - new Date(current.startsAt).getTime()
+              : 3600000;
+          patch.startsAt = start.toISOString();
+          patch.allDay = !time;
+          if (current.kind === "event") patch.endsAt = new Date(start.getTime() + length).toISOString();
+        }
+        const item = await updateAgendaItem(accountId, id, patch);
+        if (!item) return { content: "That change did not work.", isError: true };
+        return { content: `Updated: ${agendaLine(item)}.`, agenda: item };
       }
 
       case "draft_email": {

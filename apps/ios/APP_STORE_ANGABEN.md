@@ -19,12 +19,12 @@ Für jede der folgenden Datenarten in App Store Connect angeben:
 | Sensible Informationen | Sensible Informationen | TheONE MATCH (gesuchtes Geschlecht, daraus kann die sexuelle Orientierung hervorgehen) |
 | Benutzerinhalte | Fotos oder Videos | Fotos im TheONE MATCH Profil |
 | Benutzerinhalte | E-Mails oder Textnachrichten | Nachrichten an Mitglieder und Geschäftspartner |
-| Benutzerinhalte | Andere Benutzerinhalte | Gespräche mit TheONE POWER AI, Anfragen, Pläne, Immobilienwünsche, Meldungen |
+| Benutzerinhalte | Andere Benutzerinhalte | Gespräche mit TheONE POWER AI, Anfragen, Pläne, Immobilienwünsche, Meldungen, Termine und Aufgaben in TheONE OFFICE |
 
 Zusätzlich:
 **Standort, Ungefährer Standort · Erhoben: Ja · Zweck: App-Funktionalität · Mit der Identität verknüpft: Nein · Für Tracking: Nein** (nur für das Wetter, auf etwa 1 km gerundet, wird nicht gespeichert)
 
-**Nicht erhoben** (in App Store Connect nicht ankreuzen): Kontakte (die Suche läuft nur auf dem iPhone), Audiodaten (Spracherkennung auf dem Gerät), Finanzinformationen und Kaufverlauf (Bezahlung läuft nicht über die App), Browser- und Suchverlauf, Nutzungsdaten, Diagnosedaten, genauer Standort.
+**Nicht erhoben** (in App Store Connect nicht ankreuzen): Kontakte (die Suche läuft nur auf dem iPhone), gescannte Dokumente (bleiben als PDF auf dem iPhone), Kalender und Erinnerungen des iPhones (die App schreibt nur ihre eigenen Einträge hinein, liest nichts aus), Audiodaten (Spracherkennung auf dem Gerät), Finanzinformationen und Kaufverlauf (Bezahlung läuft nicht über die App), Browser- und Suchverlauf, Nutzungsdaten, Diagnosedaten, genauer Standort.
 
 Das Gesichtsfoto beim TheONE SKIN SCAN wird nur für die Analyse übertragen und nicht gespeichert. Nach Apples Definition gilt es deshalb nicht als „erhoben“. Gespeichert werden nur die Ergebnisse (oben unter Gesundheit).
 
