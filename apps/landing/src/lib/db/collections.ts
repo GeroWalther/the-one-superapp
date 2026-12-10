@@ -285,7 +285,7 @@ export type AiThreadDoc = {
   /** The greeting the app spoke before the member's first message. */
   opening?: string;
   /** "wish": the conversation began in TheONE WISH. */
-  mode?: "wish";
+  mode?: "wish" | "office";
   createdAt: Date;
   updatedAt: Date;
 };
@@ -543,6 +543,34 @@ export type PageViewDoc = {
  * One member blocking another. Works both ways once it exists: neither side is
  * suggested to the other in MATCH, and neither can open or write in a chat.
  */
+/**
+ * TheONE OFFICE: an appointment ("event") or a task with an optional due
+ * time ("task"). Times are stored as instants; `timeZone` is where the member
+ * meant them, so "10:00" stays 10:00 for them wherever the server runs.
+ */
+export type AgendaKind = "event" | "task";
+
+export type AgendaItemDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  kind: AgendaKind;
+  title: string;
+  notes: string | null;
+  location: string | null;
+  /** Event start, or a task's due time. Null for a task without a date. */
+  startsAt: Date | null;
+  endsAt: Date | null;
+  allDay: boolean;
+  timeZone: string;
+  /** Minutes before `startsAt` to remind; null for no reminder. */
+  remindMinutesBefore: number | null;
+  done: boolean;
+  doneAt: Date | null;
+  source: "member" | "assistant";
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 export type BlockDoc = {
   _id: ObjectId;
   blockerId: ObjectId;
@@ -716,6 +744,11 @@ async function ensureIndexes(): Promise<void> {
       { key: { published: 1, concerns: 1 } },
     ]),
 
+    db.collection<AgendaItemDoc>("agenda").createIndexes([
+      { key: { accountId: 1, kind: 1, startsAt: 1 } },
+      { key: { accountId: 1, done: 1 } },
+    ]),
+
     db.collection<BlockDoc>("blocks").createIndexes([
       { key: { blockerId: 1, blockedId: 1 }, unique: true },
       { key: { blockedId: 1 } },
@@ -773,5 +806,6 @@ export const appointmentRequests = () =>
   collection<AppointmentRequestDoc>("appointmentRequests");
 export const refreshTokens = () => collection<RefreshTokenDoc>("refreshTokens");
 export const pageViews = () => collection<PageViewDoc>("pageViews");
+export const agenda = () => collection<AgendaItemDoc>("agenda");
 export const blocks = () => collection<BlockDoc>("blocks");
 export const reports = () => collection<ReportDoc>("reports");

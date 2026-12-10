@@ -94,6 +94,18 @@ final class AssistantModel {
                         turns[replyIndex].plan = plan
                     }
 
+                case "agenda":
+                    // Into TheONE OFFICE and onto the iPhone's calendar.
+                    if let item = AgendaItem(event["item"]) {
+                        turns[replyIndex].agenda.append(item)
+                        OfficeStore.shared.received(item)
+                    }
+
+                case "agenda_removed":
+                    if let id = event["id"] as? String {
+                        OfficeStore.shared.removed(id)
+                    }
+
                 case "done":
                     turns[replyIndex].runningTool = nil
                     if speakReplies {
@@ -121,6 +133,17 @@ final class AssistantModel {
             }
             self.error = APIError.network.errorDescription
         }
+    }
+
+    /// A scanned document or file the member added to an email.
+    func attach(_ attachment: MailAttachment, to turnID: UUID) {
+        guard let index = turns.firstIndex(where: { $0.id == turnID }) else { return }
+        turns[index].email?.attachments.append(attachment)
+    }
+
+    func detach(_ attachmentID: UUID, from turnID: UUID) {
+        guard let index = turns.firstIndex(where: { $0.id == turnID }) else { return }
+        turns[index].email?.attachments.removeAll { $0.id == attachmentID }
     }
 
     /// The member sent the email from the Mail sheet.
@@ -175,24 +198,77 @@ struct AssistantView: View {
     @State private var mailRequest: MailRequest?
     @State private var mailFallback: MailRequest?
     @FocusState private var composerFocused: Bool
+    @Environment(\.dismiss) private var dismiss
+
+    /// TheONE OFFICE's personal secretary: the same TheONE POWER AI, in the
+    /// office, set to the diary, tasks, letters and emails.
+    var secretary = false
+
+    /// Where this conversation sends its messages from.
+    private var mode: String? { secretary ? "office" : (greeter.wishMode ? "wish" : nil) }
+    /// The start screen's greeting opens only the TheONE POWER AI conversation.
+    private var opening: String? { secretary ? nil : greeter.text }
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
-                transcript
-
-                if let error = model.error {
-                    Text(error)
-                        .font(.theone(13))
-                        .foregroundStyle(Color(red: 0.95, green: 0.45, blue: 0.45))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 18)
-                        .padding(.bottom, 6)
-                }
-
-                composer
+            conversation
+        }
+        .onChange(of: speech.transcript) { _, new in
+            if speech.isListening { model.draft = new }
+        }
+        .task {
+            if secretary { speech.speaker = "secretary" }
+            if !secretary, let message = greeter.pendingTalk {
+                greeter.pendingTalk = nil
+                discuss(message)
             }
-            .paperBackground()
+        }
+        .modifier(AssistantSheets(
+            showSkin: $showSkin,
+            showSkinHistory: $showSkinHistory,
+            mailRequest: $mailRequest,
+            mailFallback: $mailFallback,
+            onSkinDone: { discuss(tr("I have just done my TheONE SKIN SCAN. What do you recommend for me?")) },
+            onSent: { model.markSent($0) }
+        ))
+    }
+
+    @ViewBuilder
+    private var conversation: some View {
+        if secretary {
+            content
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { dismiss() } label: { Image(systemName: "xmark") }
+                            .accessibilityLabel(tr("Close"))
+                            .accessibilityIdentifier("secretary.close")
+                    }
+                    ToolbarItem(placement: .principal) {
+                        VStack(spacing: 0) {
+                            Text(tr("Personal secretary"))
+                                .font(.theone(15, weight: .semibold))
+                                .foregroundStyle(Theme.heading)
+                            Text(verbatim: "TheONE OFFICE")
+                                .font(.theone(10.5, weight: .medium))
+                                .tracking(1.2)
+                                .foregroundStyle(Theme.petrolLight)
+                        }
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Menu {
+                            Toggle("Speak replies", isOn: $model.speakReplies)
+                            Button("Clear conversation") {
+                                speech.stopSpeaking()
+                                model.reset()
+                            }
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                        }
+                    }
+                }
+        } else {
+            content
             .navigationTitle("Assistant")
             .homeButton()
             .navigationBarTitleDisplayMode(.inline)
@@ -221,40 +297,24 @@ struct AssistantView: View {
                 }
             }
         }
-        .onChange(of: speech.transcript) { _, new in
-            if speech.isListening { model.draft = new }
-        }
-        .task {
-            if let message = greeter.pendingTalk {
-                greeter.pendingTalk = nil
-                discuss(message)
-            }
-        }
-        .fullScreenCover(isPresented: $showSkin) {
-            SkinScanView { _ in
-                showSkin = false
-                discuss(tr("I have just done my TheONE SKIN SCAN. What do you recommend for me?"))
-            }
-        }
-        .sheet(item: $mailRequest) { request in
-            MailComposer(request: request) { sent in
-                mailRequest = nil
-                if sent { model.markSent(request.turnID) }
-            }
-            .ignoresSafeArea()
-        }
-        .sheet(item: $mailFallback) { request in
-            MailFallbackSheet(request: request)
-        }
-        .sheet(isPresented: $showSkinHistory) {
-            SkinHistoryView {
-                showSkinHistory = false
-                Task {
-                    try? await Task.sleep(for: .milliseconds(450))
-                    showSkin = true
+    }
+
+    private var content: some View {
+            VStack(spacing: 0) {
+                transcript
+
+                if let error = model.error {
+                    Text(error)
+                        .font(.theone(13))
+                        .foregroundStyle(Color(red: 0.95, green: 0.45, blue: 0.45))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 18)
+                        .padding(.bottom, 6)
                 }
+
+                composer
             }
-        }
+            .paperBackground()
     }
 
     /// The member asks for changes in their own words; the composer is
@@ -281,11 +341,12 @@ struct AssistantView: View {
                 turnID: turn.id,
                 to: address.map { [$0] } ?? [],
                 subject: email.subject,
-                body: email.body
+                body: email.body,
+                attachments: email.attachments
             )
             if MailComposer.isAvailable {
                 mailRequest = request
-            } else if let url = request.mailtoURL, await UIApplication.shared.open(url) {
+            } else if request.attachments.isEmpty, let url = request.mailtoURL, await UIApplication.shared.open(url) {
                 return
             } else {
                 mailFallback = request
@@ -301,7 +362,7 @@ struct AssistantView: View {
             speech.stopListening()
             greeter.stop()
             model.draft = message
-            await model.send(speech: speech, opening: greeter.text, mode: greeter.wishMode ? "wish" : nil)
+            await model.send(speech: speech, opening: opening, mode: mode)
         }
     }
 
@@ -316,6 +377,8 @@ struct AssistantView: View {
                             turn: turn,
                             onChangeEmail: changeEmail,
                             onOpenEmail: { openEmail(turn) },
+                            onAttach: { model.attach($0, to: turn.id) },
+                            onDetach: { model.detach($0, from: turn.id) },
                             onConfirmPlan: { Task { await model.confirmPlan(turn.id) } }
                         )
                         .id(turn.id)
@@ -335,7 +398,60 @@ struct AssistantView: View {
         }
     }
 
+    @ViewBuilder
     private var intro: some View {
+        if secretary { secretaryIntro } else { assistantIntro }
+    }
+
+    /// The secretary introduces herself, with what she does and a few things to say.
+    private var secretaryIntro: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(tr("Your personal secretary"))
+                .font(.theoneHeading(22))
+                .foregroundStyle(Theme.heading)
+            Text(verbatim: "powered by TheONE POWER AI")
+                .font(.theone(11.5, weight: .semibold))
+                .tracking(1.2)
+                .foregroundStyle(Theme.petrolLight)
+            Text(tr("Appointments, reminders, letters and emails: just tell me what needs doing. Everything goes into TheONE OFFICE and your iPhone calendar."))
+                .font(.theone(14))
+                .foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach([
+                    "Put a dentist appointment in for tomorrow at 10.",
+                    "Remind me on Friday to collect the receipts for the tax adviser.",
+                    "What is on this week?",
+                    "Write to my landlord that the heating is not working.",
+                ], id: \.self) { example in
+                    Button {
+                        model.draft = tr(example)
+                    } label: {
+                        Text(tr(example))
+                            .font(.theone(13.5))
+                            .foregroundStyle(Theme.accentText)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 11)
+                            .background(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .fill(Theme.aqua.opacity(0.10))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                            .stroke(Theme.aqua.opacity(0.25), lineWidth: 1)
+                                    )
+                            )
+                    }
+                    .accessibilityIdentifier("secretary.example")
+                }
+            }
+            .padding(.top, 6)
+        }
+        .padding(.bottom, 10)
+    }
+
+    private var assistantIntro: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Ask me anything")
                 .font(.theoneHeading(22))
@@ -364,6 +480,7 @@ struct AssistantView: View {
                         Text(tr(example))
                             .font(.theone(13.5))
                             .foregroundStyle(Theme.accentText)
+                            .multilineTextAlignment(.leading)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 11)
@@ -444,8 +561,8 @@ struct AssistantView: View {
                 Task {
                     await model.send(
                         speech: speech,
-                        opening: greeter.text,
-                        mode: greeter.wishMode ? "wish" : nil
+                        opening: opening,
+                        mode: mode
                     )
                 }
             } label: {
@@ -470,6 +587,8 @@ private struct TurnBubble: View {
     let turn: AssistantTurn
     var onChangeEmail: () -> Void = {}
     var onOpenEmail: () -> Void = {}
+    var onAttach: (MailAttachment) -> Void = { _ in }
+    var onDetach: (UUID) -> Void = { _ in }
     var onConfirmPlan: () -> Void = {}
 
     var body: some View {
@@ -506,7 +625,11 @@ private struct TurnBubble: View {
             }
 
             if let email = turn.email {
-                EmailDraftCard(draft: email, onChange: onChangeEmail, onOpen: onOpenEmail)
+                EmailDraftCard(draft: email, onChange: onChangeEmail, onOpen: onOpenEmail, onAttach: onAttach, onDetach: onDetach)
+            }
+
+            ForEach(turn.agenda) { item in
+                AgendaCard(item: item)
             }
 
             if let plan = turn.plan {
@@ -527,7 +650,50 @@ private struct TurnBubble: View {
         case "search_selection": "Choosing the best for you…"
         case "propose_plan": "Putting your plan together…"
         case "confirm_plan": "Sending your plan…"
+        case "add_to_calendar": "Putting it in your calendar…"
+        case "get_calendar": "Looking at your calendar…"
+        case "update_calendar_item": "Updating your calendar…"
         default: "Working…"
         }
+    }
+}
+
+/// The covers and sheets a conversation can open: TheONE SKIN SCAN, its
+/// results, and the Mail sheet for an email TheONE POWER AI wrote.
+private struct AssistantSheets: ViewModifier {
+    @Binding var showSkin: Bool
+    @Binding var showSkinHistory: Bool
+    @Binding var mailRequest: MailRequest?
+    @Binding var mailFallback: MailRequest?
+    let onSkinDone: () -> Void
+    let onSent: (UUID) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .fullScreenCover(isPresented: $showSkin) {
+                SkinScanView { _ in
+                    showSkin = false
+                    onSkinDone()
+                }
+            }
+            .sheet(item: $mailRequest) { request in
+                MailComposer(request: request) { sent in
+                    mailRequest = nil
+                    if sent { onSent(request.turnID) }
+                }
+                .ignoresSafeArea()
+            }
+            .sheet(item: $mailFallback) { request in
+                MailFallbackSheet(request: request)
+            }
+            .sheet(isPresented: $showSkinHistory) {
+                SkinHistoryView {
+                    showSkinHistory = false
+                    Task {
+                        try? await Task.sleep(for: .milliseconds(450))
+                        showSkin = true
+                    }
+                }
+            }
     }
 }

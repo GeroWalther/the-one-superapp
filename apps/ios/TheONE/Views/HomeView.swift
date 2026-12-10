@@ -18,6 +18,7 @@ struct HomeView: View {
         case skin
         case age
         case wish
+        case office
     }
 
     @State private var showLogin = false
@@ -25,6 +26,7 @@ struct HomeView: View {
     @State private var areaCover: Area?
     @State private var skinCover = false
     @State private var ageCover = false
+    @State private var officeCover = false
     @State private var age = TheONEAgeModel()
     /// The member area shown over the start screen, opened on this tab.
     @State private var destination: MainTabs.Tab?
@@ -125,6 +127,9 @@ struct HomeView: View {
                     greeter.talk(tr("I have just done my TheONE SKIN SCAN. What do you recommend for me?"))
                 }
             }
+            .fullScreenCover(isPresented: $officeCover) {
+                OfficeView()
+            }
             .fullScreenCover(isPresented: $ageCover, onDismiss: { Task { await age.load() } }) {
                 TheONEAgeView(model: age) { words in greeter.talk(words) }
             }
@@ -180,6 +185,7 @@ struct HomeView: View {
                 areaCover = nil
                 skinCover = false
                 ageCover = false
+                officeCover = false
             }
         }
     }
@@ -187,6 +193,7 @@ struct HomeView: View {
     /// TheONE's functions, each with its own area, under the storm.
     private var functions: some View {
         let items: [(String, String, Target)] = [
+            ("TheONE OFFICE", "briefcase", .office),
             ("TheONE SKIN SCAN", "face.smiling", .skin),
             ("TheONE MATCH", "person.2", .tab(.match)),
             (Area.selection.name, Area.selection.symbol, .tab(.selection)),
@@ -240,6 +247,7 @@ struct HomeView: View {
         areaCover = nil
         skinCover = false
         ageCover = false
+        officeCover = false
         Task {
             try? await Task.sleep(for: .milliseconds(450))
             destination = .assistant
@@ -253,6 +261,7 @@ struct HomeView: View {
         case .area(let area): areaCover = area
         case .skin: skinCover = true
         case .age: ageCover = true
+        case .office: officeCover = true
         case .wish:
             // POWER AI asks, aloud and in writing; the member answers in one sentence.
             greeter.say(TheONEWishCard.question)

@@ -6,6 +6,7 @@ import {
   applications,
   appointmentRequests,
   authTokens,
+  agenda,
   blocks,
   conversations,
   entitlementGrants,
@@ -89,6 +90,7 @@ export async function deleteMemberAccount(accountId: string): Promise<DeleteAcco
     (await propertySales()).deleteMany({ accountId: id }),
     (await propertySearches()).deleteMany({ accountId: id }),
     (await entitlementGrants()).deleteMany({ accountId: id }),
+    (await agenda()).deleteMany({ accountId: id }),
     (await blocks()).deleteMany({ $or: [{ blockerId: id }, { blockedId: id }] }),
     (await reports()).deleteMany({ $or: [{ reporterId: id }, { reportedId: id }] }),
     (await authTokens()).deleteMany({

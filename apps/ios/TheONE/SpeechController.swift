@@ -126,7 +126,7 @@ final class SpeechController: NSObject {
         let turn = UUID()
         currentTurn = turn
         Task { @MainActor in
-            if let audio = await Self.cloudVoice(for: text), self.currentTurn == turn {
+            if let audio = await Self.cloudVoice(for: text, speaker: self.speaker), self.currentTurn == turn {
                 self.play(audio, respectSilentSwitch: respectSilentSwitch)
                 return
             }
@@ -135,15 +135,19 @@ final class SpeechController: NSObject {
         }
     }
 
+    /// Who is talking: the personal secretary in TheONE OFFICE has her own
+    /// voice; everywhere else TheONE POWER AI speaks.
+    var speaker = "powerai"
+
     /// Which `speak` is current; an older one finishing late stays quiet.
     private var currentTurn: UUID?
     private var player: AVAudioPlayer?
 
     /// POWER AI's voice from the server, or nil after a few seconds without it.
-    private static func cloudVoice(for text: String) async -> Data? {
+    private static func cloudVoice(for text: String, speaker: String) async -> Data? {
         guard await APIClient.shared.hasSession else { return nil }
         return await withTaskGroup(of: Data?.self) { group in
-            group.addTask { try? await APIClient.shared.sendRaw("/voice/speak", method: "POST", body: ["text": text]) }
+            group.addTask { try? await APIClient.shared.sendRaw("/voice/speak", method: "POST", body: ["text": text, "speaker": speaker]) }
             group.addTask { try? await Task.sleep(for: .seconds(8)); return nil }
             let first = await group.next() ?? nil
             group.cancelAll()

@@ -11,6 +11,16 @@ import { createHash } from "node:crypto";
 const API = "https://api.elevenlabs.io/v1/text-to-speech";
 const MAX_CHARS = 2500;
 
+/**
+ * The personal secretary in TheONE OFFICE speaks with her own, female voice;
+ * TheONE POWER AI everywhere else keeps the owner's voice (owner's choice,
+ * 2026-12-10, voice "Joana"). A voice from the ElevenLabs library, overridable per
+ * environment with ELEVENLABS_SECRETARY_VOICE_ID.
+ */
+const SECRETARY_VOICE = "1sMdrffmr4S0A4EXDOXd"; // "Joana", warm, elegant, confident
+
+export type Speaker = "powerai" | "secretary";
+
 export function isVoiceConfigured(): boolean {
   return Boolean(process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_VOICE_ID);
 }
@@ -34,12 +44,15 @@ export function spokenText(text: string): string {
 const cache = new Map<string, ArrayBuffer>();
 const CACHE_SIZE = 150;
 
-export async function synthesize(text: string): Promise<ArrayBuffer | null> {
+export async function synthesize(text: string, speaker: Speaker = "powerai"): Promise<ArrayBuffer | null> {
   if (!isVoiceConfigured()) return null;
   const words = spokenText(text);
   if (!words) return null;
 
-  const voice = process.env.ELEVENLABS_VOICE_ID!;
+  const voice =
+    speaker === "secretary"
+      ? process.env.ELEVENLABS_SECRETARY_VOICE_ID || SECRETARY_VOICE
+      : process.env.ELEVENLABS_VOICE_ID!;
   const model = process.env.ELEVENLABS_MODEL || "eleven_multilingual_v2";
   // The owner chose version "B": the original recording, set calmer, so
   // breath and microphone pops are copied less (2026-11-18).

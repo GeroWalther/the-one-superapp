@@ -1,3 +1,4 @@
+import { validTimeZone } from "@/lib/agenda/service";
 import { ObjectId } from "mongodb";
 import { apiError, authenticateRequest } from "@/lib/api/auth";
 import { aiThreads } from "@/lib/db/collections";
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
     return apiError("assistant_not_configured", 503);
   }
 
-  let body: { message?: string; threadId?: string; opening?: string; language?: unknown; mode?: unknown };
+  let body: { message?: string; threadId?: string; opening?: string; language?: unknown; mode?: unknown; timeZone?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -57,6 +58,8 @@ export async function POST(request: Request) {
 
   // TheONE WISH: the conversation began with the member's wish, and stays so.
   const wish = thread?.mode === "wish" || (!thread && body.mode === "wish");
+  // TheONE OFFICE: the personal secretary, likewise for the whole conversation.
+  const office = thread?.mode === "office" || (!thread && body.mode === "office");
 
   const threadId = thread?._id ?? new ObjectId();
   const encoder = new TextEncoder();
@@ -76,6 +79,8 @@ export async function POST(request: Request) {
       let drafted = "";
       // Likewise the plan card: a "yes" in the next turn needs its id.
       let planned = "";
+      // And what went into TheONE OFFICE, so "move it to Friday" finds its id.
+      const noted: string[] = [];
 
       try {
         for await (const event of runAssistant({
@@ -84,7 +89,9 @@ export async function POST(request: Request) {
           message,
           opening,
           wish,
+          office,
           language: languageTag(body.language),
+          timeZone: validTimeZone(body.timeZone),
         })) {
           if (event.type === "done") finalText = event.text;
           if (event.type === "email") {
@@ -93,6 +100,9 @@ export async function POST(request: Request) {
           }
           if (event.type === "plan") {
             planned = `\n\n[Plan shown to the member as a card: planId ${event.plan.id}, status ${event.plan.status}]`;
+          }
+          if (event.type === "agenda") {
+            noted.push(`[Added to TheONE OFFICE: id ${event.item.id}, ${event.item.kind}, ${event.item.title}, ${event.item.startsAt ?? "no date"}]`);
           }
           send(event);
         }
@@ -113,7 +123,7 @@ export async function POST(request: Request) {
               title: message.slice(0, 60),
               createdAt: now,
               ...(opening ? { opening } : {}),
-              ...(wish ? { mode: "wish" as const } : {}),
+              ...(wish ? { mode: "wish" as const } : office ? { mode: "office" as const } : {}),
             },
             $push: {
               messages: {
@@ -121,7 +131,7 @@ export async function POST(request: Request) {
                   { role: "user" as const, content: message, createdAt: now },
                   {
                     role: "assistant" as const,
-                    content: finalText + drafted + planned,
+                    content: finalText + drafted + planned + (noted.length ? `\n\n${noted.join("\n")}` : ""),
                     createdAt: new Date(),
                   },
                 ],
