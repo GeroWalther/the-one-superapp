@@ -78,4 +78,20 @@ final class SessionStore {
         state = .signedOut
     }
 
+    /// Deletes the member's account and all their data on TheONE's servers,
+    /// then signs out on this phone. Returns an error text when it failed.
+    func deleteAccount() async -> String? {
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            try await APIClient.shared.sendRaw("/me", method: "DELETE")
+        } catch {
+            return (error as? APIError)?.errorDescription
+                ?? tr("Something went wrong. Please try again.")
+        }
+        await APIClient.shared.clear()
+        state = .signedOut
+        return nil
+    }
+
 }

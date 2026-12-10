@@ -445,7 +445,7 @@ struct TheONEAgeView: View {
     }
 
     private var footnote: some View {
-        Text(tr("Lifestyle orientation, not a medical finding."))
+        Text(tr("Lifestyle orientation, not a medical finding. It does not replace advice from a doctor."))
             .font(.theone(11.5))
             .foregroundStyle(Theme.inkFaint)
             .padding(.bottom, 30)

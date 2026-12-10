@@ -539,6 +539,40 @@ export type PageViewDoc = {
   device: Device;
 };
 
+/**
+ * One member blocking another. Works both ways once it exists: neither side is
+ * suggested to the other in MATCH, and neither can open or write in a chat.
+ */
+export type BlockDoc = {
+  _id: ObjectId;
+  blockerId: ObjectId;
+  blockedId: ObjectId;
+  createdAt: Date;
+};
+
+export const REPORT_REASONS = [
+  "harassment",
+  "inappropriate",
+  "fake_profile",
+  "spam",
+  "underage",
+  "other",
+] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/** A member reporting another, for the TheONE team to review. */
+export type ReportDoc = {
+  _id: ObjectId;
+  reporterId: ObjectId;
+  reportedId: ObjectId;
+  context: "match" | "chat";
+  conversationId: ObjectId | null;
+  reason: ReportReason;
+  note: string | null;
+  status: "open" | "reviewed";
+  createdAt: Date;
+};
+
 /** Long-lived, revocable iOS sessions. Only the hash is stored. */
 export type RefreshTokenDoc = {
   _id: ObjectId;
@@ -682,6 +716,17 @@ async function ensureIndexes(): Promise<void> {
       { key: { published: 1, concerns: 1 } },
     ]),
 
+    db.collection<BlockDoc>("blocks").createIndexes([
+      { key: { blockerId: 1, blockedId: 1 }, unique: true },
+      { key: { blockedId: 1 } },
+    ]),
+
+    db.collection<ReportDoc>("reports").createIndexes([
+      { key: { status: 1, createdAt: -1 } },
+      { key: { reportedId: 1 } },
+      { key: { reporterId: 1 } },
+    ]),
+
     db.collection<RefreshTokenDoc>("refreshTokens").createIndexes([
       { key: { tokenHash: 1 }, unique: true },
       { key: { accountId: 1 } },
@@ -728,3 +773,5 @@ export const appointmentRequests = () =>
   collection<AppointmentRequestDoc>("appointmentRequests");
 export const refreshTokens = () => collection<RefreshTokenDoc>("refreshTokens");
 export const pageViews = () => collection<PageViewDoc>("pageViews");
+export const blocks = () => collection<BlockDoc>("blocks");
+export const reports = () => collection<ReportDoc>("reports");

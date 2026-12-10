@@ -8,6 +8,7 @@ import {
   type ConversationDoc,
 } from "../db/collections";
 import { baseLanguage, ensureTranslations } from "../chat/translate";
+import { blockedIdsFor, isBlockedBetween } from "../safety/service";
 
 /**
  * In-app messaging between members and partners.
@@ -55,6 +56,7 @@ export async function openConversation(input: {
     { projection: { _id: 1 } },
   );
   if (!exists) return null;
+  if (await isBlockedBetween(input.accountId, counterpart)) return null;
 
   const collection = await conversations();
   const participantIds = sortedPair(input.accountId, counterpart);
@@ -98,8 +100,14 @@ export async function listConversations(
   accountId: ObjectId,
 ): Promise<ConversationSummary[]> {
   const collection = await conversations();
+  // A blocked member's chat disappears for both sides.
+  const blocked = await blockedIdsFor(accountId);
   const docs = await collection
-    .find({ participantIds: accountId })
+    .find(
+      blocked.length > 0
+        ? { participantIds: { $eq: accountId, $nin: blocked } }
+        : { participantIds: accountId },
+    )
     .sort({ lastMessageAt: -1 })
     .limit(100)
     .toArray();
@@ -145,10 +153,16 @@ async function assertParticipant(
 ): Promise<ConversationDoc | null> {
   if (!ObjectId.isValid(conversationId)) return null;
   const collection = await conversations();
-  return collection.findOne({
+  const conversation = await collection.findOne({
     _id: new ObjectId(conversationId),
     participantIds: accountId,
   });
+  if (!conversation) return null;
+
+  // Once either side has blocked the other, the chat is closed for both.
+  const counterpart = conversation.participantIds.find((id) => !id.equals(accountId));
+  if (counterpart && (await isBlockedBetween(accountId, counterpart))) return null;
+  return conversation;
 }
 
 export async function listMessages(input: {

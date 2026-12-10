@@ -9,6 +9,7 @@ import {
 } from "../db/collections";
 import { openConversation } from "../api/chat";
 import { deleteImage } from "../storage/images";
+import { blockedIdsFor, isBlockedBetween } from "../safety/service";
 
 /**
  * TheONE MATCH: members describe themselves and who they hope to meet, and are
@@ -344,10 +345,12 @@ export async function suggestionsFor(
     .find({ fromId: me.accountId }, { projection: { toId: 1 } })
     .toArray();
 
+  const blocked = await blockedIdsFor(me.accountId);
+
   const candidates = await (await matchProfiles())
     .find({
       ...compatibleWith(me),
-      accountId: { $ne: me.accountId, $nin: decided.map((d) => d.toId) },
+      accountId: { $ne: me.accountId, $nin: [...decided.map((d) => d.toId), ...blocked] },
     })
     .limit(1000)
     .toArray();
@@ -385,6 +388,9 @@ export async function decide(input: {
     accountId: new ObjectId(input.targetId),
   });
   if (!target || !isPerfectFit(me, target)) return { ok: false, reason: "not_found" };
+  if (await isBlockedBetween(me.accountId, target.accountId)) {
+    return { ok: false, reason: "not_found" };
+  }
 
   const decisions = await matchDecisions();
   await decisions.updateOne(
@@ -438,9 +444,12 @@ export async function matchesFor(accountId: string): Promise<MatchSummary[]> {
     .toArray();
   if (back.length === 0) return [];
 
-  const profiles = await (await matchProfiles())
-    .find({ accountId: { $in: back.map((d) => d.fromId) } })
-    .toArray();
+  const blocked = new Set((await blockedIdsFor(id)).map((b) => b.toHexString()));
+  const profiles = (
+    await (await matchProfiles())
+      .find({ accountId: { $in: back.map((d) => d.fromId) } })
+      .toArray()
+  ).filter((p) => !blocked.has(p.accountId.toHexString()));
   const active = await activeAmong(profiles.map((p) => p.accountId));
 
   const when = new Map<string, Date>();

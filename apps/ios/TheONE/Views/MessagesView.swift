@@ -44,7 +44,8 @@ struct MessagesView: View {
             .navigationDestination(for: ConversationSummary.self) { conversation in
                 ConversationView(
                     conversationId: conversation.id,
-                    title: conversation.counterpartName
+                    title: conversation.counterpartName,
+                    counterpartId: conversation.counterpartId
                 )
             }
             .refreshable { await load() }
@@ -110,8 +111,14 @@ struct MessagesView: View {
 struct ConversationView: View {
     let conversationId: String
     let title: String
+    /// The other side, so they can be reported or blocked from the chat.
+    var counterpartId: String? = nil
+    var context: String = "chat"
 
     @State private var messages: [ChatMessage] = []
+    /// Set once the member blocks the other side: the chat stays readable
+    /// but can no longer be written in. Leaving it closes it for good.
+    @State private var blocked = false
     @State private var draft = ""
     @State private var isSending = false
     /// Translated messages the member chose to see in the original.
@@ -136,42 +143,65 @@ struct ConversationView: View {
                 }
             }
 
-            HStack(spacing: 10) {
-                TextField("Message", text: $draft, axis: .vertical)
-                    .lineLimit(1...5)
-                    .font(.theone(16))
-                    .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 11)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .fill(Theme.paperSoft)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                    .stroke(Theme.line, lineWidth: 1)
-                            )
-                    )
+            if blocked {
+                Text(tr("%@ is blocked.", title))
+                    .font(.theone(14))
+                    .foregroundStyle(Theme.inkFaint)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 18)
+                    .background(.ultraThinMaterial)
+                    .accessibilityIdentifier("chat.blocked")
+            } else {
+                HStack(spacing: 10) {
+                    TextField("Message", text: $draft, axis: .vertical)
+                        .lineLimit(1...5)
+                        .font(.theone(16))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 11)
+                        .background(
+                            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                .fill(Theme.paperSoft)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                                        .stroke(Theme.line, lineWidth: 1)
+                                )
+                        )
 
-                Button {
-                    Task { await send() }
-                } label: {
-                    Image(systemName: "arrow.up")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundStyle(Theme.onAccent)
-                        .frame(width: 42, height: 42)
-                        .background(Circle().fill(Theme.aqua))
+                    Button {
+                        Task { await send() }
+                    } label: {
+                        Image(systemName: "arrow.up")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(Theme.onAccent)
+                            .frame(width: 42, height: 42)
+                            .background(Circle().fill(Theme.aqua))
+                    }
+                    .disabled(isSending || draft.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .opacity(draft.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
+                    .accessibilityLabel("Send")
                 }
-                .disabled(isSending || draft.trimmingCharacters(in: .whitespaces).isEmpty)
-                .opacity(draft.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
-                .accessibilityLabel("Send")
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(.ultraThinMaterial)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(.ultraThinMaterial)
         }
         .paperBackground()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if let counterpartId, !counterpartId.isEmpty, !blocked {
+                ToolbarItem(placement: .topBarTrailing) {
+                    SafetyMenu(
+                        accountId: counterpartId,
+                        name: title,
+                        context: context,
+                        conversationId: conversationId,
+                        onBlocked: { blocked = true }
+                    )
+                }
+            }
+        }
         .task { await load() }
     }
 

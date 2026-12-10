@@ -137,7 +137,7 @@ struct LongevityCheckView: View {
                     .multilineTextAlignment(.center)
                     .foregroundStyle(Theme.inkSoft)
                     .padding(.horizontal, 10)
-                Text(tr("Lifestyle and prevention, not a medical diagnosis."))
+                Text(tr("Lifestyle and prevention, not a medical diagnosis. It does not replace advice from a doctor."))
                     .font(.theone(12))
                     .foregroundStyle(Theme.inkFaint)
                 Button { step = .question(0) } label: {
@@ -376,7 +376,7 @@ struct LongevityResultView: View {
                     .accessibilityIdentifier("longevity.discuss")
                 }
 
-                Text(tr("Lifestyle and prevention, not a medical diagnosis."))
+                Text(tr("Lifestyle and prevention, not a medical diagnosis. It does not replace advice from a doctor."))
                     .font(.theone(11.5))
                     .foregroundStyle(Theme.inkFaint)
                     .padding(.bottom, 30)
