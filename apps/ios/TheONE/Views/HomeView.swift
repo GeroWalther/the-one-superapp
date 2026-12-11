@@ -44,40 +44,45 @@ struct HomeView: View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
-                    Image("Lockup")
-                        .resizable()
-                        .interpolation(.high)
-                        .scaledToFit()
-                        .frame(height: 170)
-                        .accessibilityLabel("TheONE Super App")
-                        .padding(.top, 28)
+                    // The first screen: the lockup, the claim and the storm,
+                    // nothing else. Everything below comes on scrolling.
+                    VStack(spacing: 0) {
+                        Image("Lockup")
+                            .resizable()
+                            .interpolation(.high)
+                            .scaledToFit()
+                            .frame(height: 170)
+                            .accessibilityLabel("TheONE Super App")
+                            .padding(.top, 28)
 
-                    // The brand's claim, in English in every language.
-                    Text(verbatim: "THE POWER AI\nTHAT UNDERSTANDS YOU")
-                        .font(.theoneHeading(15.5, medium: true))
-                        .tracking(1.4)
-                        .lineSpacing(4)
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(Self.headline)
-                        .padding(.top, 26)
+                        // The brand's claim, in English in every language.
+                        Text(verbatim: "THE POWER AI\nTHAT UNDERSTANDS YOU")
+                            .font(.theoneHeading(15.5, medium: true))
+                            .tracking(1.4)
+                            .lineSpacing(4)
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(Self.headline)
+                            .padding(.top, 26)
 
-                    Button { open(.tab(.assistant)) } label: {
-                        VortexView {
-                            Text(verbatim: "POWER AI")
-                                .font(.theoneHeading(16, medium: true))
-                                .tracking(3.6)
-                                .foregroundStyle(Self.eyeInk)
+                        Button { open(.tab(.assistant)) } label: {
+                            VortexView {
+                                Text(verbatim: "POWER AI")
+                                    .font(.theoneHeading(16, medium: true))
+                                    .tracking(3.6)
+                                    .foregroundStyle(Self.eyeInk)
+                            }
+                            // The storm is drawn from gradients that change every
+                            // frame; a fixed shape keeps the whole disc pressable.
+                            .contentShape(Circle())
                         }
-                        // The storm is drawn from gradients that change every
-                        // frame; a fixed shape keeps the whole disc pressable.
-                        .contentShape(Circle())
+                        .buttonStyle(StormPress())
+                        .accessibilityLabel("POWER AI")
+                        .accessibilityHint("Opens the assistant")
+                        .accessibilityIdentifier("home.storm")
+                        .frame(width: min(proxy.size.width - 32, 420))
+                        .padding(.top, 30)
                     }
-                    .buttonStyle(StormPress())
-                    .accessibilityLabel("POWER AI")
-                    .accessibilityHint("Opens the assistant")
-                    .accessibilityIdentifier("home.storm")
-                    .frame(width: min(proxy.size.width - 32, 420))
-                    .padding(.top, 30)
+                    .frame(minHeight: proxy.size.height + 40, alignment: .top)
 
                     // What the app just said aloud, so it can be read too,
                     // and so it is there for anyone with the sound off.
@@ -93,36 +98,15 @@ struct HomeView: View {
                             .accessibilityIdentifier("home.greeting")
                     }
 
-                    // The weather where the member is, and what to wear.
+                    // The weather where the member is, in one line; a tap shows the week.
                     if session.account != nil {
-                        WeatherCard(model: weather)
-                            .padding(.horizontal, 20)
-                            .padding(.top, 22)
-                    }
-
-                    // TheONE AGE: the biological age in one number.
-                    if session.account != nil {
-                        TheONEAgeCard(model: age) { open(.age) }
-                            .padding(.horizontal, 20)
+                        WeatherLine(model: weather)
+                            .padding(.horizontal, 24)
                             .padding(.top, 14)
                     }
 
-                    // TheONE WISH: one sentence, everything arranged.
-                    if session.account != nil {
-                        TheONEWishCard { open(.wish) }
-                            .padding(.horizontal, 20)
-                            .padding(.top, 12)
-                    }
-
-                    // TheONE SOS: help anywhere in the world, in the member's language.
-                    if session.account != nil {
-                        TheONESOSCard { open(.sos) }
-                            .padding(.horizontal, 20)
-                            .padding(.top, 12)
-                    }
-
                     functions
-                        .padding(.top, 30)
+                        .padding(.top, 26)
 
                     Spacer(minLength: 32)
                 }
@@ -148,12 +132,20 @@ struct HomeView: View {
                 OfficeView()
             }
             .fullScreenCover(isPresented: $sosCover) {
-                SOSView()
+                SOSView(sendAtOnce: true)
             }
             .fullScreenCover(isPresented: $ageCover, onDismiss: { Task { await age.load() } }) {
                 TheONEAgeView(model: age) { words in greeter.talk(words) }
             }
             .scrollBounceBehavior(.basedOnSize)
+            // TheONE SOS is for emergencies, so it is always there, at the
+            // very bottom of the start screen, in bordeaux.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                SOSBar { open(.sos) }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 6)
+            }
             .task(id: session.account?.id) {
                 if session.account != nil {
                     async let forecast: Void = weather.load()
@@ -214,17 +206,20 @@ struct HomeView: View {
 
     /// TheONE's functions, each with its own area, under the storm.
     private var functions: some View {
-        let items: [(String, String, Target)] = [
-            ("TheONE OFFICE", "briefcase", .office),
-            ("TheONE SKIN SCAN", "face.smiling", .skin),
-            ("TheONE BODY SCAN", "figure.stand", .body),
-            ("TheONE MATCH", "person.2", .tab(.match)),
-            (Area.selection.name, Area.selection.symbol, .tab(.selection)),
-            (Area.longevity.name, Area.longevity.symbol, .area(.longevity)),
-            (Area.health.name, Area.health.symbol, .area(.health)),
-            (Area.hotels.name, Area.hotels.symbol, .area(.hotels)),
-            (Area.travel.name, Area.travel.symbol, .area(.travel)),
-            (Area.realestate.name, Area.realestate.symbol, .area(.realestate)),
+        // The same tiles for everything, so nothing pushes the rest down.
+        let items: [(String, String, Target, String?)] = [
+            ("TheONE OFFICE", "briefcase", .office, nil),
+            ("TheONE SKIN SCAN", "face.smiling", .skin, nil),
+            ("TheONE BODY SCAN", "figure.stand", .body, nil),
+            ("TheONE AGE", "clock.arrow.circlepath", .age, "home.age"),
+            ("TheONE WISH", "wand.and.stars", .wish, "home.wish"),
+            (Area.selection.name, Area.selection.symbol, .tab(.selection), nil),
+            ("TheONE MATCH", "person.2", .tab(.match), nil),
+            (Area.longevity.name, Area.longevity.symbol, .area(.longevity), nil),
+            (Area.health.name, Area.health.symbol, .area(.health), nil),
+            (Area.hotels.name, Area.hotels.symbol, .area(.hotels), nil),
+            (Area.travel.name, Area.travel.symbol, .area(.travel), nil),
+            (Area.realestate.name, Area.realestate.symbol, .area(.realestate), nil),
         ]
         return LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
             ForEach(items, id: \.0) { item in
@@ -258,7 +253,7 @@ struct HomeView: View {
                     )
                 }
                 .buttonStyle(StormPress())
-                .accessibilityIdentifier("home.fn.\(item.0)")
+                .accessibilityIdentifier(item.3 ?? "home.fn.\(item.0)")
             }
         }
         .padding(.horizontal, 20)
@@ -312,6 +307,49 @@ struct HomeView: View {
 
     private static let headline = Color(red: 0.020, green: 0.133, blue: 0.149)
     private static let eyeInk = Color(red: 0.039, green: 0.184, blue: 0.204)
+}
+
+/// TheONE SOS at the foot of the start screen: one bordeaux bar, one tap.
+private struct SOSBar: View {
+    let action: () -> Void
+    static let bordeaux = Color(hex: 0x7A1B2B)
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Text(verbatim: "SOS")
+                    .font(.theone(15, weight: .bold))
+                    .tracking(1.2)
+                    .foregroundStyle(Self.bordeaux)
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(.white))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: "TheONE SOS")
+                        .font(.theone(16, weight: .semibold))
+                        .tracking(0.8)
+                    Text(tr("Help anywhere in the world. In your language."))
+                        .font(.theone(12.5))
+                        .opacity(0.9)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .foregroundStyle(.white)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Self.bordeaux))
+            .shadow(color: Self.bordeaux.opacity(0.25), radius: 10, y: 4)
+        }
+        .buttonStyle(StormPress())
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("TheONE SOS")
+        .accessibilityIdentifier("home.sos")
+    }
 }
 
 /// A light give under the finger, so the storm reads as something to press.

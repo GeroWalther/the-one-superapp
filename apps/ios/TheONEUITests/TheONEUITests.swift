@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") || name.contains("testSOS") || name.contains("testTabBar") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") || name.contains("testSOS") || name.contains("testTabBar") || name.contains("testHomeStart") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -787,6 +787,37 @@ final class TheONEUITests: XCTestCase {
 
     /// TheONE BODY SCAN: consent, a photo from the library, weight and waist,
     /// the reading, and the before and after. Run it twice to see the change.
+    /// The start screen: lockup, claim and storm first, TheONE SOS in
+    /// bordeaux at the very bottom; one tap starts the countdown.
+    func testHomeStart() throws {
+        assertOnLoginScreen()
+        type("testmember", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: tabBar)
+        let sos = app.buttons["home.sos"]
+        XCTAssertTrue(sos.waitForExistence(timeout: 15), "no TheONE SOS on the start screen")
+        XCTAssertTrue(sos.isHittable, "TheONE SOS is not on the first screen")
+        sleep(4)
+        capture("h1-first-screen")
+        app.swipeUp(); sleep(2)
+        capture("h2-scrolled")
+        app.swipeUp(); sleep(2)
+        capture("h3-scrolled-more")
+        XCTAssertTrue(sos.isHittable, "TheONE SOS scrolled away")
+        sos.tap()
+        let countdown = app.descendants(matching: .any)["sos.countdown"]
+        XCTAssertTrue(countdown.waitForExistence(timeout: 10), "no countdown after one tap")
+        capture("h4-countdown")
+        app.buttons["sos.cancel"].tap()
+        sleep(1)
+        XCTAssertTrue(app.buttons["sos.send"].waitForExistence(timeout: 5), "cancel did not stop the countdown")
+        capture("h5-cancelled")
+    }
+
     func testTabBar() throws {
         let avatar = app.buttons["home.avatar"]
         XCTAssertTrue(avatar.waitForExistence(timeout: 20), "the start screen did not appear")
