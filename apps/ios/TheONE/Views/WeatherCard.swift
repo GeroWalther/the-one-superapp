@@ -238,46 +238,6 @@ struct WeatherCard: View {
     }
 }
 
-/// The weather on the start screen in one quiet line: symbol, temperature,
-/// sky and place. A tap opens the week with POWER AI's word on what to wear.
-struct WeatherLine: View {
-    let model: WeatherModel
-    @State private var showWeek = false
-
-    var body: some View {
-        if let report = model.report {
-            Button { showWeek = true } label: {
-                HStack(spacing: 8) {
-                    WeatherIcon(symbol: WeatherSymbol.image(report.now.symbol, night: isNight), size: 26)
-                    Text(line(report))
-                        .font(.theone(14.5, weight: .medium))
-                        .foregroundStyle(Theme.ink)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
-                .background(Capsule().fill(Theme.panel.opacity(0.75)))
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("weather.card")
-            .sheet(isPresented: $showWeek) { WeatherWeekView(model: model) }
-        }
-    }
-
-    private func line(_ report: WeatherReport) -> String {
-        let parts = [WeatherSymbol.temperature(report.now.temperature), WeatherSymbol.name(report.now.symbol)]
-        let weather = parts.joined(separator: ", ")
-        guard let place = model.place, !place.isEmpty else { return weather }
-        return "\(weather) · \(place)"
-    }
-
-    private var isNight: Bool {
-        let hour = Calendar.current.component(.hour, from: Date())
-        return hour < 6 || hour >= 20
-    }
-}
-
 /// The seven days ahead, with POWER AI's word for today and the switch to the
 /// member's current location.
 struct WeatherWeekView: View {

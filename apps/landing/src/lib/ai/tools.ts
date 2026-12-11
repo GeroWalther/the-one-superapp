@@ -4,8 +4,10 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { appointmentRequests, partnerProfiles } from "../db/collections";
 import type { PublicAccount } from "../auth/accounts";
 import { getPartner, searchPartners, setSaved } from "../api/partners";
-import { getMemberProfile } from "../profile/service";
-import { openConversation, sendMessage } from "../api/chat";
+import { getMemberProfile, updateMemberProfile } from "../profile/service";
+import { listConversations, listMessages, openConversation, sendMessage } from "../api/chat";
+import { matchesFor, suggestionsFor, getOwnMatchProfile } from "../match/service";
+import { describe as describeWeather, forecast } from "../weather/service";
 import { listSkinScans } from "../skin/service";
 import { listBodyScans } from "../body/service";
 import { offeringsForAdvice } from "../selection/service";
@@ -36,7 +38,98 @@ import {
  * description measurably raise the should-call rate.
  */
 
+/** TheONE's areas James opens in the app; the start screen no longer lists them. */
+export const APP_AREAS = {
+  office: "TheONE OFFICE",
+  skin_scan: "TheONE SKIN SCAN",
+  body_scan: "TheONE BODY SCAN",
+  age: "TheONE AGE",
+  marketplace: "TheONE MARKETPLACE",
+  match: "TheONE MATCH",
+  longevity: "TheONE LONGEVITY",
+  health: "TheONE HEALTH",
+  hotels: "TheONE HOTEL & RESORTS",
+  travel: "TheONE TRAVEL",
+  real_estate: "TheONE REAL ESTATE",
+  sos: "TheONE SOS",
+  messages: "Messages",
+  profile: "Profile",
+} as const;
+export type AppArea = keyof typeof APP_AREAS;
+
 export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
+  {
+    name: "get_messages",
+    description:
+      "The member's conversations with business partners and TheONE MATCH matches: without conversationId the list (who, last message, unread); with conversationId the latest messages of that conversation, translated into the member's language. Call it when they ask whether someone answered, what a partner wrote, or what is new.",
+    input_schema: {
+      type: "object",
+      properties: { conversationId: { type: "string", description: "From the list, to read one conversation." } },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "send_reply",
+    description:
+      "Sends a message in one of the member's conversations, in their name. Only after the member told you what to answer or said yes to the exact text you proposed in this conversation; never on your own. Write it in their voice, short, in the language the other side reads.",
+    input_schema: {
+      type: "object",
+      properties: {
+        conversationId: { type: "string" },
+        text: { type: "string", description: "The message as the member will send it." },
+      },
+      required: ["conversationId", "text"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_match",
+    description:
+      "TheONE MATCH: whether the member has a MATCH profile, how many 100 % fits wait for them, and their mutual matches with the conversation to write in. Call it when they talk about dating, a partner, love, loneliness or MATCH. Never decide for them who to like; open MATCH with open_in_app so they choose themselves.",
+    input_schema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "get_weather",
+    description:
+      "Weather now and for the next seven days in a city (the member's city when they name none). Call it when they ask about the weather, what to wear, or plan something outdoors or a trip; then advise briefly what to wear and take along.",
+    input_schema: {
+      type: "object",
+      properties: { city: { type: "string", description: "City, optionally with country. Leave out for the member's own city." } },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "update_profile",
+    description:
+      "Changes the member's own profile when they ask you to: the city and country they live in, and what matters to them in their own words (context). Only what they asked for; confirm in one sentence.",
+    input_schema: {
+      type: "object",
+      properties: {
+        city: { type: "string" },
+        country: { type: "string" },
+        context: { type: "string", description: "What matters to them, their situation and wishes, in their words. Replaces the old text, so keep what still holds." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "open_in_app",
+    description:
+      "Opens one of TheONE's areas in the app for the member: the app opens it as soon as you finish speaking and shows a button under your reply to open it again. The start screen shows only TheONE POWER AI and TheONE SOS, so members reach every area through you. Call it at once when the member wants to go to, start, see or use an area (\"Hautscan\", \"mein Büro\", \"zeig mir MATCH\", \"ich möchte etwas kaufen\"), and when you suggest a scan or a check and they say yes. One area per turn.",
+    input_schema: {
+      type: "object",
+      properties: {
+        area: {
+          type: "string",
+          enum: Object.keys(APP_AREAS),
+          description:
+            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK and course. health: doctors. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
+        },
+      },
+      required: ["area"],
+      additionalProperties: false,
+    },
+  },
   {
     name: "get_member_profile",
     description:
@@ -401,6 +494,8 @@ export type ToolResult = {
   agenda?: AgendaView;
   /** A calendar item removed, so the app takes it off the iPhone too. */
   agendaRemoved?: string;
+  /** An area of TheONE for the app to open (open_in_app). */
+  open?: AppArea;
 };
 
 /** Where the member is, for the times they speak in. */
@@ -853,6 +948,107 @@ export async function runAssistantTool(
               "The member now sees this email as a card with buttons to change it or open it in their mail app, where they send it themselves. Do not repeat the email text. Say in one short sentence that it is ready and that they can change it or send it." +
               (draft.toEmail ? "" : " No address was given: the app looks the name up in their contacts, or they type it in."),
           }),
+        };
+      }
+
+      case "get_messages": {
+        const conversationId = typeof input.conversationId === "string" ? input.conversationId : "";
+        if (!conversationId) {
+          const list = await listConversations(accountId);
+          if (list.length === 0) return { content: "No conversations yet." };
+          return {
+            content: list
+              .slice(0, 20)
+              .map((c) => `id ${c.id} | ${c.counterpartName}${c.unread ? " (unread)" : ""} | ${c.lastMessageAt.slice(0, 10)} | ${c.lastMessagePreview.slice(0, 160)}`)
+              .join("\n"),
+          };
+        }
+        const messages = await listMessages({ conversationId, accountId, language: account.locale });
+        if (!messages) return { content: "No such conversation.", isError: true };
+        return {
+          content: messages
+            .slice(-15)
+            .map((m) => `${m.mine ? "member" : "them"} ${m.createdAt.slice(0, 16)}: ${(m.translation ?? m.body).slice(0, 600)}`)
+            .join("\n") || "No messages yet.",
+        };
+      }
+
+      case "send_reply": {
+        const conversationId = typeof input.conversationId === "string" ? input.conversationId : "";
+        const text = typeof input.text === "string" ? input.text.trim().slice(0, 4000) : "";
+        if (!conversationId || !text) return { content: "Need conversationId and text.", isError: true };
+        const sent = await sendMessage({ conversationId, accountId, body: text });
+        if (!sent) return { content: "That conversation is not available.", isError: true };
+        return { content: "Sent in the member's name. Confirm in one short sentence." };
+      }
+
+      case "get_match": {
+        const own = await getOwnMatchProfile(account.id);
+        if (!own) {
+          return { content: "The member has no TheONE MATCH profile yet. Offer to open MATCH (open_in_app match) so they can create it; it takes a few minutes." };
+        }
+        const [suggestions, matches] = await Promise.all([suggestionsFor(account.id), matchesFor(account.id)]);
+        const waiting = suggestions.ok ? suggestions.cards.length : 0;
+        const lines = matches.map((m) => `${m.firstName}, ${m.age}, ${m.city} | matched ${m.matchedAt.slice(0, 10)} | conversation ${m.conversationId ?? "none yet"}`);
+        return {
+          content: `MATCH profile: yes. Fits waiting to be seen: ${waiting}. Mutual matches: ${matches.length}${lines.length ? "\n" + lines.join("\n") : ""}`,
+        };
+      }
+
+      case "get_weather": {
+        let city = typeof input.city === "string" ? input.city.trim().slice(0, 80) : "";
+        if (!city) {
+          const profile = await getMemberProfile(account.id);
+          city = [profile?.city, profile?.country].filter(Boolean).join(", ");
+        }
+        if (!city) return { content: "Ask which city." };
+        const search = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name=${encodeURIComponent(city.split(",")[0])}`,
+          { signal: AbortSignal.timeout(6000) },
+        ).catch(() => null);
+        const place = search?.ok
+          ? ((await search.json()) as { results?: { name: string; country?: string; latitude: number; longitude: number; timezone?: string }[] }).results?.[0]
+          : undefined;
+        if (!place) return { content: `No weather found for ${city}.`, isError: true };
+        const weather = await forecast(place.latitude, place.longitude, place.timezone || context.timeZone);
+        if (!weather) return { content: "The weather service is not answering right now.", isError: true };
+        const days = weather.days
+          .slice(0, 7)
+          .map((d) => `${d.date}: ${Math.round(d.min)} to ${Math.round(d.max)} °C, ${describeWeather(d.symbol)}${d.rainMm >= 1 ? `, ${Math.round(d.rainMm)} mm rain` : ""}`)
+          .join("\n");
+        return {
+          content: `${place.name}${place.country ? `, ${place.country}` : ""}. Now ${Math.round(weather.now.temperature)} °C, ${describeWeather(weather.now.symbol)}, wind ${Math.round(weather.now.windMs)} m/s.\n${days}`,
+        };
+      }
+
+      case "update_profile": {
+        const current = await getMemberProfile(account.id);
+        if (!current) return { content: "Only members have this profile.", isError: true };
+        const pick = (key: string, max: number) =>
+          typeof input[key] === "string" && (input[key] as string).trim() ? (input[key] as string).trim().slice(0, max) : null;
+        const city = pick("city", 80);
+        const country = pick("country", 80);
+        const ctx = pick("context", 1500);
+        if (!city && !country && !ctx) return { content: "Nothing to change.", isError: true };
+        const ok = await updateMemberProfile(account.id, {
+          displayName: current.displayName,
+          city: city ?? current.city,
+          country: country ?? current.country,
+          focusAreas: current.focusAreas,
+          goal: current.goal,
+          context: ctx ?? current.context,
+        });
+        return ok ? { content: "Profile updated." } : { content: "The profile could not be changed.", isError: true };
+      }
+
+      case "open_in_app": {
+        const area = String(input.area ?? "") as AppArea;
+        if (!(area in APP_AREAS)) {
+          return { content: `Unknown area. Use one of: ${Object.keys(APP_AREAS).join(", ")}.`, isError: true };
+        }
+        return {
+          content: `The app opens ${APP_AREAS[area]} for the member as soon as you finish speaking, and shows a button to open it again. Say in one short sentence what they find there; do not tell them where to tap.`,
+          open: area,
         };
       }
 

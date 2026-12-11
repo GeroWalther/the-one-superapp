@@ -91,6 +91,8 @@ struct AssistantTurn: Identifiable, Sendable, Hashable {
     var planSending = false
     /// What TheONE POWER AI put into TheONE OFFICE in this turn.
     var agenda: [AgendaItem] = []
+    /// An area of TheONE James opened in this turn, with a button to reopen it.
+    var open: AppArea?
 
     enum Role: Sendable, Hashable { case user, assistant }
 }
@@ -204,6 +206,57 @@ enum ProfileOptions {
         case "longevity": return "Longevity and health span"
         case "network": return "Network and introductions"
         default: return raw.capitalized
+        }
+    }
+}
+
+/// TheONE's areas, which James opens for the member (the server's
+/// open_in_app): the start screen shows only POWER AI and TheONE SOS.
+enum AppArea: String, Sendable, Hashable, Identifiable {
+    case office
+    case skinScan = "skin_scan"
+    case bodyScan = "body_scan"
+    case age, marketplace, match, longevity, health, hotels, travel
+    case realEstate = "real_estate"
+    case sos, messages, profile
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .office: "TheONE OFFICE"
+        case .skinScan: "TheONE SKIN SCAN"
+        case .bodyScan: "TheONE BODY SCAN"
+        case .age: "TheONE AGE"
+        case .marketplace: Area.selection.name
+        case .match: "TheONE MATCH"
+        case .longevity: Area.longevity.name
+        case .health: Area.health.name
+        case .hotels: Area.hotels.name
+        case .travel: Area.travel.name
+        case .realEstate: Area.realestate.name
+        case .sos: "TheONE SOS"
+        case .messages: tr("Messages")
+        case .profile: tr("Profile")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .office: "briefcase"
+        case .skinScan: "face.smiling"
+        case .bodyScan: "figure.stand"
+        case .age: "clock.arrow.circlepath"
+        case .marketplace: Area.selection.symbol
+        case .match: "person.2"
+        case .longevity: Area.longevity.symbol
+        case .health: Area.health.symbol
+        case .hotels: Area.hotels.symbol
+        case .travel: Area.travel.symbol
+        case .realEstate: Area.realestate.symbol
+        case .sos: "cross.case"
+        case .messages: "bubble.left.and.bubble.right"
+        case .profile: "person"
         }
     }
 }

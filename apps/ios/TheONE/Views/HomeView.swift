@@ -24,7 +24,6 @@ struct HomeView: View {
     }
 
     @State private var showLogin = false
-    @State private var weather = WeatherModel()
     @State private var areaCover: Area?
     @State private var skinCover = false
     @State private var bodyCover = false
@@ -44,8 +43,8 @@ struct HomeView: View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
-                    // The first screen: the lockup, the claim and the storm,
-                    // nothing else. Everything below comes on scrolling.
+                    // The start screen: the lockup, the claim and the storm,
+                    // with TheONE SOS at the foot. Nothing else.
                     VStack(spacing: 0) {
                         Image("Lockup")
                             .resizable()
@@ -82,21 +81,11 @@ struct HomeView: View {
                         .frame(width: min(proxy.size.width - 32, 420))
                         .padding(.top, 30)
                     }
-                    .frame(minHeight: proxy.size.height + 40, alignment: .top)
+                    .frame(maxWidth: .infinity, alignment: .top)
 
-                    // The greeting is only spoken, never written on the start
-                    // screen: under the storm comes TheONE SOS and nothing else.
-
-                    // The weather where the member is, in one line; a tap shows the week.
-                    if session.account != nil {
-                        WeatherLine(model: weather)
-                            .padding(.horizontal, 24)
-                            .padding(.top, 14)
-                    }
-
-                    functions
-                        .padding(.top, 26)
-
+                    // Only the storm and TheONE SOS: after signing in James
+                    // greets the member, hears what they want and opens every
+                    // area of TheONE for them.
                     Spacer(minLength: 32)
                 }
                 .frame(maxWidth: .infinity)
@@ -137,16 +126,18 @@ struct HomeView: View {
             }
             .task(id: session.account?.id) {
                 if session.account != nil {
-                    async let forecast: Void = weather.load()
-                    async let biological: Void = age.load()
-                    _ = await (forecast, biological)
+                    await age.load()
                 }
             }
             .animation(.easeIn(duration: 0.6), value: greeter.text)
         }
         .background(HomeBackground())
         .overlay(alignment: .topTrailing) {
-            AvatarButton(signedIn: session.account != nil) { open(.tab(.profile)) }
+            AvatarButton(signedIn: session.account != nil) {
+                // Signed out it is the sign-in, after which James greets the
+                // member; signed in it is their profile.
+                open(session.account == nil ? .tab(.assistant) : .tab(.profile))
+            }
             .padding(.trailing, 20)
             .padding(.top, 8)
         }
@@ -191,61 +182,6 @@ struct HomeView: View {
                 sosCover = false
             }
         }
-    }
-
-    /// TheONE's functions, each with its own area, under the storm.
-    private var functions: some View {
-        // The same tiles for everything, so nothing pushes the rest down.
-        let items: [(String, String, Target, String?)] = [
-            ("TheONE OFFICE", "briefcase", .office, nil),
-            ("TheONE SKIN SCAN", "face.smiling", .skin, nil),
-            ("TheONE BODY SCAN", "figure.stand", .body, nil),
-            ("TheONE AGE", "clock.arrow.circlepath", .age, "home.age"),
-            ("TheONE WISH", "wand.and.stars", .wish, "home.wish"),
-            (Area.selection.name, Area.selection.symbol, .tab(.selection), nil),
-            ("TheONE MATCH", "person.2", .tab(.match), nil),
-            (Area.longevity.name, Area.longevity.symbol, .area(.longevity), nil),
-            (Area.health.name, Area.health.symbol, .area(.health), nil),
-            (Area.hotels.name, Area.hotels.symbol, .area(.hotels), nil),
-            (Area.travel.name, Area.travel.symbol, .area(.travel), nil),
-            (Area.realestate.name, Area.realestate.symbol, .area(.realestate), nil),
-        ]
-        return LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            ForEach(items, id: \.0) { item in
-                Button { open(item.2) } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: item.1)
-                            .font(.system(size: 16, weight: .light))
-                            .foregroundStyle(.white)
-                            .frame(width: 34, height: 34)
-                            .background(
-                                Circle().fill(
-                                    LinearGradient(colors: [Vortex.aqua700, Vortex.abyss], startPoint: .topLeading, endPoint: .bottomTrailing)
-                                )
-                            )
-                        Text(verbatim: item.0)
-                            .font(.theone(12.5, weight: .semibold))
-                            .tracking(0.3)
-                            .foregroundStyle(Self.headline)
-                            .multilineTextAlignment(.leading)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.85)
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 10)
-                    .frame(maxWidth: .infinity, minHeight: 58)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(.white.opacity(0.82))
-                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Vortex.aqua700.opacity(0.15), lineWidth: 1))
-                    )
-                }
-                .buttonStyle(StormPress())
-                .accessibilityIdentifier(item.3 ?? "home.fn.\(item.0)")
-            }
-        }
-        .padding(.horizontal, 20)
     }
 
     /// Closes whatever is open over the start screen and brings up the
