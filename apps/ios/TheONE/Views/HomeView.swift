@@ -84,19 +84,8 @@ struct HomeView: View {
                     }
                     .frame(minHeight: proxy.size.height + 40, alignment: .top)
 
-                    // What the app just said aloud, so it can be read too,
-                    // and so it is there for anyone with the sound off.
-                    if let words = greeter.text, session.account != nil {
-                        Text(words)
-                            .font(.theoneHeading(16.5))
-                            .lineSpacing(3)
-                            .multilineTextAlignment(.center)
-                            .foregroundStyle(Self.headline)
-                            .padding(.horizontal, 32)
-                            .padding(.top, 22)
-                            .transition(.opacity)
-                            .accessibilityIdentifier("home.greeting")
-                    }
+                    // The greeting is only spoken, never written on the start
+                    // screen: under the storm comes TheONE SOS and nothing else.
 
                     // The weather where the member is, in one line; a tap shows the week.
                     if session.account != nil {

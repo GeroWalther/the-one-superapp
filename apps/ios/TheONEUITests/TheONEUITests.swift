@@ -570,8 +570,9 @@ final class TheONEUITests: XCTestCase {
         dismissSystemPrompts()
         goHome(leaving: tabBar)
 
-        let greeting = app.staticTexts["home.greeting"]
-        XCTAssertTrue(greeting.waitForExistence(timeout: 20), "no greeting under the storm")
+        // The greeting is spoken only; the start screen shows the storm.
+        XCTAssertTrue(app.buttons["home.storm"].waitForExistence(timeout: 20), "no storm on the start screen")
+        sleep(3)
         capture("j01-greeting")
 
         app.buttons["home.storm"].tap()
@@ -1201,7 +1202,7 @@ final class TheONEUITests: XCTestCase {
         capture("\(tag)-4-match-lower")
 
         goHome(leaving: tabBar)
-        _ = app.staticTexts["home.greeting"].waitForExistence(timeout: 20)
+        _ = app.buttons["home.storm"].waitForExistence(timeout: 20)
         capture("\(tag)-5-greeting")
 
         app.buttons["home.storm"].tap()
