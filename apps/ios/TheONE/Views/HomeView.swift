@@ -56,7 +56,7 @@ struct HomeView: View {
 
                         // The brand's claim, in English in every language.
                         Text(verbatim: "THE POWER AI\nTHAT UNDERSTANDS YOU")
-                            .font(.theoneHeading(15.5, medium: true))
+                            .font(.theoneHeading(16.3, medium: true))
                             .tracking(1.4)
                             .lineSpacing(4)
                             .multilineTextAlignment(.center)
