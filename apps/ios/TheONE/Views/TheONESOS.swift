@@ -247,6 +247,11 @@ struct TheONESOSCard: View {
 // MARK: - The SOS screen
 
 struct SOSView: View {
+    /// Opened from the bordeaux button on the start screen: one tap is
+    /// enough, TheONE SOS goes out after a short countdown the member can
+    /// stop, so a pocket tap never alarms the family.
+    var sendAtOnce = false
+    @State private var countdown: Int?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(SessionStore.self) private var session
@@ -293,6 +298,8 @@ struct SOSView: View {
 
                     if let outcome = model.outcome {
                         result(outcome)
+                    } else if let left = countdown {
+                        counting(left)
                     } else {
                         request
                     }
@@ -321,8 +328,52 @@ struct SOSView: View {
                 MessageComposer(recipients: [contact.phone], body: model.smsText(name: session.account?.firstName ?? "")) { sms = nil }
                     .ignoresSafeArea()
             }
-            .task { await model.load() }
+            .task {
+                if sendAtOnce { countdown = 5 }
+                await model.load()
+                if sendAtOnce { await runCountdown() }
+            }
         }
+    }
+
+    /// Counts down and sends, unless the member stopped it or sent it already.
+    private func runCountdown() async {
+        while let left = countdown, left > 0 {
+            try? await Task.sleep(for: .seconds(1))
+            guard let now = countdown else { return }
+            countdown = now - 1
+        }
+        guard countdown == 0 else { return }
+        countdown = nil
+        await model.trigger(note: note)
+    }
+
+    /// The countdown in big type, with "send now" and "cancel".
+    private func counting(_ left: Int) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(tr("TheONE SOS goes out in %@ seconds.", String(left)))
+                .font(.theoneHeading(22, medium: true))
+                .foregroundStyle(.white)
+                .contentTransition(.numericText())
+                .accessibilityIdentifier("sos.countdown")
+            Button {
+                countdown = nil
+                Task { await model.trigger(note: note) }
+            } label: {
+                Text(tr("Send now"))
+                    .font(.theone(17, weight: .bold))
+                    .foregroundStyle(Vortex.abyss)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(Capsule().fill(.white))
+            }
+            .accessibilityIdentifier("sos.sendNow")
+            Button { countdown = nil } label: { Text(tr("Cancel")) }
+                .buttonStyle(GhostButtonStyle())
+                .accessibilityIdentifier("sos.cancel")
+        }
+        .padding(18)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(.white.opacity(0.08)))
     }
 
     private var request: some View {

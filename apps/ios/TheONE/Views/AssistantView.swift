@@ -9,6 +9,8 @@ final class AssistantModel {
     var isStreaming = false
     var error: String?
     var speakReplies = true
+    /// An area James opened, for the view to show once he has finished.
+    var pendingOpen: AppArea?
 
     private var threadId: String?
 
@@ -106,8 +108,16 @@ final class AssistantModel {
                         OfficeStore.shared.removed(id)
                     }
 
+                case "open":
+                    // James opens an area of TheONE: a button under the reply,
+                    // and the area itself once the reply is complete.
+                    if let raw = event["area"] as? String, let area = AppArea(rawValue: raw) {
+                        turns[replyIndex].open = area
+                    }
+
                 case "done":
                     turns[replyIndex].runningTool = nil
+                    if let area = turns[replyIndex].open { pendingOpen = area }
                     if speakReplies {
                         speech.speak(turns[replyIndex].text)
                     }
@@ -195,6 +205,8 @@ struct AssistantView: View {
     @State private var speech = SpeechController()
     @State private var showSkin = false
     @State private var showSkinHistory = false
+    /// The area of TheONE James opened, shown over the conversation.
+    @State private var areaCover: AppArea?
     @State private var mailRequest: MailRequest?
     @State private var mailFallback: MailRequest?
     @FocusState private var composerFocused: Bool
@@ -222,6 +234,15 @@ struct AssistantView: View {
                 greeter.pendingTalk = nil
                 discuss(message)
             }
+        }
+        .onChange(of: model.pendingOpen) { _, area in
+            guard let area else { return }
+            model.pendingOpen = nil
+            open(area)
+        }
+        .fullScreenCover(item: $areaCover) { area in
+            areaView(area)
+                .environment(\.closeToHome) { areaCover = nil }
         }
         .modifier(AssistantSheets(
             showSkin: $showSkin,
@@ -356,6 +377,46 @@ struct AssistantView: View {
 
     /// Back in the conversation after a scan: the member's own words open the
     /// talk, and the assistant reads the results with its skin tool.
+    /// Opens an area of TheONE over the conversation; the skin scan has its
+    /// own cover already.
+    private func open(_ area: AppArea) {
+        if area == .skinScan {
+            showSkin = true
+        } else {
+            areaCover = area
+        }
+    }
+
+    /// What each area shows when James opens it. A scan or TheONE AGE ends
+    /// back here, where James talks it through.
+    @ViewBuilder
+    private func areaView(_ area: AppArea) -> some View {
+        switch area {
+        case .office: OfficeView()
+        case .skinScan: EmptyView()
+        case .bodyScan:
+            BodyScanView {
+                areaCover = nil
+                discuss(tr("I have just done my TheONE BODY SCAN. What do you recommend for me?"))
+            }
+        case .age:
+            AgeCover { words in
+                areaCover = nil
+                discuss(words)
+            }
+        case .marketplace: SelectionView()
+        case .match: MatchView()
+        case .longevity: SelectionView(area: .longevity)
+        case .health: SelectionView(area: .health)
+        case .hotels: SelectionView(area: .hotels)
+        case .travel: SelectionView(area: .travel)
+        case .realEstate: SelectionView(area: .realestate)
+        case .sos: SOSView()
+        case .messages: MessagesView()
+        case .profile: ProfileView()
+        }
+    }
+
     private func discuss(_ message: String) {
         Task {
             try? await Task.sleep(for: .milliseconds(500))
@@ -379,7 +440,8 @@ struct AssistantView: View {
                             onOpenEmail: { openEmail(turn) },
                             onAttach: { model.attach($0, to: turn.id) },
                             onDetach: { model.detach($0, from: turn.id) },
-                            onConfirmPlan: { Task { await model.confirmPlan(turn.id) } }
+                            onConfirmPlan: { Task { await model.confirmPlan(turn.id) } },
+                            onOpenArea: { open($0) }
                         )
                         .id(turn.id)
                     }
@@ -601,6 +663,7 @@ private struct TurnBubble: View {
     var onAttach: (MailAttachment) -> Void = { _ in }
     var onDetach: (UUID) -> Void = { _ in }
     var onConfirmPlan: () -> Void = {}
+    var onOpenArea: (AppArea) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: turn.role == .user ? .trailing : .leading, spacing: 6) {
@@ -646,6 +709,36 @@ private struct TurnBubble: View {
             if let plan = turn.plan {
                 PlanCard(plan: plan, sending: turn.planSending, onConfirm: onConfirmPlan)
             }
+
+            if let area = turn.open {
+                Button { onOpenArea(area) } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: area.symbol)
+                            .font(.system(size: 15, weight: .light))
+                            .foregroundStyle(.white)
+                            .frame(width: 32, height: 32)
+                            .background(Circle().fill(Theme.petrolDeep))
+                        Text(verbatim: area.title)
+                            .font(.theone(14, weight: .semibold))
+                            .tracking(0.3)
+                            .foregroundStyle(Theme.heading)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Theme.accentText)
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .frame(maxWidth: 300)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(.white.opacity(0.9))
+                            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1))
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("assistant.open.\(area.rawValue)")
+            }
         }
         .frame(maxWidth: .infinity, alignment: turn.role == .user ? .trailing : .leading)
     }
@@ -664,6 +757,12 @@ private struct TurnBubble: View {
         case "add_to_calendar": "Putting it in your calendar…"
         case "get_calendar": "Looking at your calendar…"
         case "update_calendar_item": "Updating your calendar…"
+        case "open_in_app": "Opening…"
+        case "get_messages": "Reading your messages…"
+        case "send_reply": "Sending…"
+        case "get_match": "Looking at TheONE MATCH…"
+        case "get_weather": "Checking the weather…"
+        case "update_profile": "Updating your profile…"
         default: "Working…"
         }
     }
@@ -706,5 +805,16 @@ private struct AssistantSheets: ViewModifier {
                     }
                 }
             }
+    }
+}
+
+/// TheONE AGE opened by James: its own model, loaded when it appears.
+private struct AgeCover: View {
+    let onDiscuss: (String) -> Void
+    @State private var model = TheONEAgeModel()
+
+    var body: some View {
+        TheONEAgeView(model: model, onDiscuss: onDiscuss)
+            .task { await model.load() }
     }
 }
