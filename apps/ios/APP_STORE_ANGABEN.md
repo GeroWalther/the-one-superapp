@@ -15,7 +15,9 @@ Für jede der folgenden Datenarten in App Store Connect angeben:
 | Kontaktinformationen | E-Mail-Adresse | Konto, Anmeldung |
 | Kontaktinformationen | Telefonnummer | Konto |
 | Identifikatoren | Benutzer-ID | Konto, Anmeldung |
-| Gesundheit und Fitness | Gesundheit | TheONE SKIN SCAN und TheONE BODY SCAN Ergebnisse (bei BODY SCAN auch Gewicht und Taille, wenn eingegeben), TheONE LONGEVITY, TheONE AGE |
+| Gesundheit und Fitness | Gesundheit | TheONE SKIN SCAN und TheONE BODY SCAN Ergebnisse (bei BODY SCAN auch Gewicht und Taille, wenn eingegeben), TheONE LONGEVITY, TheONE AGE, Gesundheitskarte für TheONE SOS (Allergien, Medikamente, Vorerkrankungen, Blutgruppe) |
+| Standort | Genauer Standort | Nur wenn das Mitglied TheONE SOS sendet: der Ort geht an die Partnerklinik und wird mit dem SOS gespeichert |
+| Kontakte | Kontakte | Notfallkontakte für TheONE SOS (Name und Mobilnummer), vom Mitglied selbst eingetragen |
 | Sensible Informationen | Sensible Informationen | TheONE MATCH (gesuchtes Geschlecht, daraus kann die sexuelle Orientierung hervorgehen) |
 | Benutzerinhalte | Fotos oder Videos | Fotos im TheONE MATCH Profil |
 | Benutzerinhalte | E-Mails oder Textnachrichten | Nachrichten an Mitglieder und Geschäftspartner |
@@ -24,7 +26,7 @@ Für jede der folgenden Datenarten in App Store Connect angeben:
 Zusätzlich:
 **Standort, Ungefährer Standort · Erhoben: Ja · Zweck: App-Funktionalität · Mit der Identität verknüpft: Nein · Für Tracking: Nein** (nur für das Wetter, auf etwa 1 km gerundet, wird nicht gespeichert)
 
-**Nicht erhoben** (in App Store Connect nicht ankreuzen): Kontakte (die Suche läuft nur auf dem iPhone), gescannte Dokumente (bleiben als PDF auf dem iPhone), Kalender und Erinnerungen des iPhones (die App schreibt nur ihre eigenen Einträge hinein, liest nichts aus), Audiodaten (Spracherkennung auf dem Gerät), Finanzinformationen und Kaufverlauf (Bezahlung läuft nicht über die App), Browser- und Suchverlauf, Nutzungsdaten, Diagnosedaten, genauer Standort.
+**Nicht erhoben** (in App Store Connect nicht ankreuzen): das Adressbuch des iPhones (die Suche läuft nur auf dem iPhone; gespeichert werden nur die Notfallkontakte, die das Mitglied selbst einträgt, siehe oben), gescannte Dokumente (bleiben als PDF auf dem iPhone), Kalender und Erinnerungen des iPhones (die App schreibt nur ihre eigenen Einträge hinein, liest nichts aus), Audiodaten (Spracherkennung auf dem Gerät), Finanzinformationen und Kaufverlauf (Bezahlung läuft nicht über die App), Browser- und Suchverlauf, Nutzungsdaten, Diagnosedaten.
 
 Das Gesichtsfoto beim TheONE SKIN SCAN wird nur für die Analyse übertragen und nicht gespeichert. Nach Apples Definition gilt es deshalb nicht als „erhoben“. Gespeichert werden nur die Ergebnisse (oben unter Gesundheit). Dasselbe gilt für das Körperfoto beim TheONE BODY SCAN: Es wird nur für die Auswertung übertragen, nicht gespeichert, und bleibt für den Vorher und Nachher Vergleich nur verschlüsselt auf dem iPhone.
 

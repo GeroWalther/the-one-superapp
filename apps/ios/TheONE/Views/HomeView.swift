@@ -20,6 +20,7 @@ struct HomeView: View {
         case age
         case wish
         case office
+        case sos
     }
 
     @State private var showLogin = false
@@ -29,6 +30,7 @@ struct HomeView: View {
     @State private var bodyCover = false
     @State private var ageCover = false
     @State private var officeCover = false
+    @State private var sosCover = false
     @State private var age = TheONEAgeModel()
     /// The member area shown over the start screen, opened on this tab.
     @State private var destination: MainTabs.Tab?
@@ -112,6 +114,13 @@ struct HomeView: View {
                             .padding(.top, 12)
                     }
 
+                    // TheONE SOS: help anywhere in the world, in the member's language.
+                    if session.account != nil {
+                        TheONESOSCard { open(.sos) }
+                            .padding(.horizontal, 20)
+                            .padding(.top, 12)
+                    }
+
                     functions
                         .padding(.top, 30)
 
@@ -137,6 +146,9 @@ struct HomeView: View {
             }
             .fullScreenCover(isPresented: $officeCover) {
                 OfficeView()
+            }
+            .fullScreenCover(isPresented: $sosCover) {
+                SOSView()
             }
             .fullScreenCover(isPresented: $ageCover, onDismiss: { Task { await age.load() } }) {
                 TheONEAgeView(model: age) { words in greeter.talk(words) }
@@ -195,6 +207,7 @@ struct HomeView: View {
                 bodyCover = false
                 ageCover = false
                 officeCover = false
+                sosCover = false
             }
         }
     }
@@ -259,6 +272,7 @@ struct HomeView: View {
         bodyCover = false
         ageCover = false
         officeCover = false
+        sosCover = false
         Task {
             try? await Task.sleep(for: .milliseconds(450))
             destination = .assistant
@@ -274,6 +288,7 @@ struct HomeView: View {
         case .body: bodyCover = true
         case .age: ageCover = true
         case .office: officeCover = true
+        case .sos: sosCover = true
         case .wish:
             // POWER AI asks, aloud and in writing; the member answers in one sentence.
             greeter.say(TheONEWishCard.question)

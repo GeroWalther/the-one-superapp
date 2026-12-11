@@ -8,6 +8,8 @@ struct ProfileView: View {
     @State private var editing = false
     @State private var confirmDelete = false
     @State private var deleteError: String?
+    @State private var sosSettings = false
+    @State private var sosModel = SOSModel()
 
     /// The website's legal pages, in German on a German phone, else English.
     private func legalURL(_ page: String) -> URL {
@@ -103,6 +105,11 @@ struct ProfileView: View {
                             .glassCard()
                         }
 
+                        // Who TheONE SOS tells, and what a doctor may see.
+                        Button { sosSettings = true } label: { Text(tr("TheONE SOS: emergency contacts and health card")) }
+                            .buttonStyle(GhostButtonStyle())
+                            .accessibilityIdentifier("profile.sos")
+
                         // No link to billing on the website: the App Store does
                         // not allow pointing members to payment outside the app.
                         VStack(spacing: 0) {
@@ -166,6 +173,7 @@ struct ProfileView: View {
             await loadTip()
             await loadProfile()
         }
+        .sheet(isPresented: $sosSettings) { SOSSettingsView(model: sosModel) }
         .alert(tr("Delete your account?"), isPresented: $confirmDelete) {
             Button(tr("Delete permanently"), role: .destructive) {
                 Task { deleteError = await session.deleteAccount() }
