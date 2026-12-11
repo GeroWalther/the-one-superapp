@@ -50,13 +50,13 @@ struct HomeView: View {
                             .resizable()
                             .interpolation(.high)
                             .scaledToFit()
-                            .frame(height: 170)
+                            .frame(height: 173) // the icon as before, the lettering 3 % larger
                             .accessibilityLabel("TheONE Super App")
                             .padding(.top, 28)
 
                         // The brand's claim, in English in every language.
                         Text(verbatim: "THE POWER AI\nTHAT UNDERSTANDS YOU")
-                            .font(.theoneHeading(15.5, medium: true))
+                            .font(.theone(17.1, weight: .semibold))
                             .tracking(1.4)
                             .lineSpacing(4)
                             .multilineTextAlignment(.center)
@@ -123,6 +123,9 @@ struct HomeView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 6)
+                    // Lower, into the space above the home indicator, so it
+                    // keeps clear of the POWER AI storm.
+                    .offset(y: 22)
             }
             .task(id: session.account?.id) {
                 if session.account != nil {
@@ -237,7 +240,7 @@ struct HomeView: View {
 /// TheONE SOS at the foot of the start screen: one bordeaux bar, one tap.
 private struct SOSBar: View {
     let action: () -> Void
-    static let bordeaux = Color(hex: 0x7A1B2B)
+    static let bordeaux = SOSColors.bordeaux
 
     var body: some View {
         Button(action: action) {
@@ -248,15 +251,14 @@ private struct SOSBar: View {
                     .foregroundStyle(Self.bordeaux)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(.white))
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: "TheONE SOS")
-                        .font(.theone(16, weight: .semibold))
+                        .font(.theone(20, weight: .bold))
                         .tracking(0.8)
-                    Text(tr("Help anywhere in the world. In your language."))
-                        .font(.theone(12.5))
-                        .opacity(0.9)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                    Text(verbatim: "Help anywhere in the world.\nIn your language.") // always in English, "In your language." on a line of its own
+                        .font(.theone(14, weight: .medium))
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .foregroundStyle(.white)
                 Spacer(minLength: 0)

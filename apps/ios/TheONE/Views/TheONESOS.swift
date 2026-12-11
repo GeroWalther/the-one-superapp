@@ -196,6 +196,13 @@ final class SOSModel {
     }
 }
 
+/// TheONE SOS's own colours: bordeaux for sending help, aqua for the
+/// contacts and health card.
+enum SOSColors {
+    static let bordeaux = Color(hex: 0x7A1B2B)
+    static let aqua = Vortex.aqua400
+}
+
 // MARK: - Start screen card
 
 struct TheONESOSCard: View {
@@ -305,9 +312,13 @@ struct SOSView: View {
                     }
 
                     Button { showSettings = true } label: {
-                        Text(tr("Emergency contacts and health card"))
+                        Label(tr("Emergency contacts and health card"), systemImage: "person.crop.rectangle.stack")
+                            .font(.theone(16, weight: .semibold))
+                            .foregroundStyle(Vortex.abyss)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 15)
+                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(SOSColors.aqua))
                     }
-                    .buttonStyle(GhostButtonStyle())
                     .accessibilityIdentifier("sos.settings")
                 }
                 .padding(20)
@@ -329,9 +340,12 @@ struct SOSView: View {
                     .ignoresSafeArea()
             }
             .task {
+                // The countdown starts at once; the contacts load alongside,
+                // so a slow connection never holds help back.
                 if sendAtOnce { countdown = 5 }
-                await model.load()
+                async let loading: Void = model.load()
                 if sendAtOnce { await runCountdown() }
+                await loading
             }
         }
     }
@@ -362,10 +376,11 @@ struct SOSView: View {
             } label: {
                 Text(tr("Send now"))
                     .font(.theone(17, weight: .bold))
-                    .foregroundStyle(Vortex.abyss)
+                    .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Capsule().fill(.white))
+                    .background(Capsule().fill(SOSColors.bordeaux))
+                    .overlay(Capsule().stroke(.white.opacity(0.35), lineWidth: 1))
             }
             .accessibilityIdentifier("sos.sendNow")
             Button { countdown = nil } label: { Text(tr("Cancel")) }
@@ -394,14 +409,15 @@ struct SOSView: View {
                 Task { await model.trigger(note: note) }
             } label: {
                 HStack {
-                    if model.sending { ProgressView().tint(Vortex.abyss) }
+                    if model.sending { ProgressView().tint(.white) }
                     Text(model.sending ? tr("Sending TheONE SOS…") : tr("Send TheONE SOS"))
                         .font(.theone(17, weight: .bold))
                 }
-                .foregroundStyle(Vortex.abyss)
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(Capsule().fill(.white))
+                .background(Capsule().fill(SOSColors.bordeaux))
+                .overlay(Capsule().stroke(.white.opacity(0.35), lineWidth: 1))
             }
             .disabled(model.sending)
             .accessibilityIdentifier("sos.send")
