@@ -253,7 +253,7 @@ private struct SOSBar: View {
                     .background(Circle().fill(.white))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: "TheONE SOS")
-                        .font(.theone(16, weight: .semibold))
+                        .font(.theone(20, weight: .bold))
                         .tracking(0.8)
                     Text(verbatim: "Help anywhere in the world.\nIn your language.") // always in English, "In your language." on a line of its own
                         .font(.theone(15, weight: .medium))
