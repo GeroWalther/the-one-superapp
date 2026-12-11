@@ -90,6 +90,8 @@ final class SessionStore {
                 ?? tr("Something went wrong. Please try again.")
         }
         await APIClient.shared.clear()
+        // The body photos only ever lived on this iPhone; they go with the account.
+        BodyPhotoStore.deleteAll()
         state = .signedOut
         return nil
     }

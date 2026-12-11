@@ -16,6 +16,7 @@ struct HomeView: View {
         case tab(MainTabs.Tab)
         case area(Area)
         case skin
+        case body
         case age
         case wish
         case office
@@ -25,6 +26,7 @@ struct HomeView: View {
     @State private var weather = WeatherModel()
     @State private var areaCover: Area?
     @State private var skinCover = false
+    @State private var bodyCover = false
     @State private var ageCover = false
     @State private var officeCover = false
     @State private var age = TheONEAgeModel()
@@ -127,6 +129,12 @@ struct HomeView: View {
                     greeter.talk(tr("I have just done my TheONE SKIN SCAN. What do you recommend for me?"))
                 }
             }
+            .fullScreenCover(isPresented: $bodyCover) {
+                BodyScanView {
+                    // Talk it through with James, as from inside the assistant.
+                    greeter.talk(tr("I have just done my TheONE BODY SCAN. What do you recommend for me?"))
+                }
+            }
             .fullScreenCover(isPresented: $officeCover) {
                 OfficeView()
             }
@@ -184,6 +192,7 @@ struct HomeView: View {
                 destination = nil
                 areaCover = nil
                 skinCover = false
+                bodyCover = false
                 ageCover = false
                 officeCover = false
             }
@@ -195,6 +204,7 @@ struct HomeView: View {
         let items: [(String, String, Target)] = [
             ("TheONE OFFICE", "briefcase", .office),
             ("TheONE SKIN SCAN", "face.smiling", .skin),
+            ("TheONE BODY SCAN", "figure.stand", .body),
             ("TheONE MATCH", "person.2", .tab(.match)),
             (Area.selection.name, Area.selection.symbol, .tab(.selection)),
             (Area.longevity.name, Area.longevity.symbol, .area(.longevity)),
@@ -246,6 +256,7 @@ struct HomeView: View {
     private func openAssistant() {
         areaCover = nil
         skinCover = false
+        bodyCover = false
         ageCover = false
         officeCover = false
         Task {
@@ -260,6 +271,7 @@ struct HomeView: View {
         case .tab(let tab): destination = tab
         case .area(let area): areaCover = area
         case .skin: skinCover = true
+        case .body: bodyCover = true
         case .age: ageCover = true
         case .office: officeCover = true
         case .wish:

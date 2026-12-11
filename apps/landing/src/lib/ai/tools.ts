@@ -7,6 +7,7 @@ import { getPartner, searchPartners, setSaved } from "../api/partners";
 import { getMemberProfile } from "../profile/service";
 import { openConversation, sendMessage } from "../api/chat";
 import { listSkinScans } from "../skin/service";
+import { listBodyScans } from "../body/service";
 import { offeringsForAdvice } from "../selection/service";
 import { startPropertySale, listPropertySales, startPropertySearch, PROPERTY_TYPES } from "../realestate/service";
 import { COURSE, completeLesson, courseProgress, listLongevityChecks } from "../longevity/service";
@@ -206,6 +207,12 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
     name: "get_skin_analysis",
     description:
       "The member's latest TheONE SKIN SCAN results (face scans): scores 0 to 100 where higher is better, focus areas, routine, and the business partners suggested with them. Call this whenever the member talks about their skin, looking younger or more radiant, or has just done a scan.",
+    input_schema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "get_body_scans",
+    description:
+      "The member's TheONE BODY SCANS (body photos read by TheONE POWER AI, photos stay on their iPhone): newest first, with scores 0 to 100 where higher is better (posture, lightness, contour, tone, skin, vitality), what changed since the last scan, weight and waist when they entered them, their plan, and suggested products and partners. Call this whenever the member talks about their body, a detox cure, losing weight, eating healthier, bloating, fitness or how they look, or has just done a body scan.",
     input_schema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -612,6 +619,17 @@ export async function runAssistantTool(
           return {
             content:
               "No TheONE SKIN SCAN yet. Offer one: the member taps the face scan button next to the microphone in the assistant.",
+          };
+        }
+        return { content: JSON.stringify(scans) };
+      }
+
+      case "get_body_scans": {
+        const scans = await listBodyScans(account.id, 6);
+        if (scans.length === 0) {
+          return {
+            content:
+              "No TheONE BODY SCAN yet. Offer one: the member opens TheONE BODY SCAN on the start screen, takes one photo in fitted sports clothing, and can repeat it every week to see the change.",
           };
         }
         return { content: JSON.stringify(scans) };

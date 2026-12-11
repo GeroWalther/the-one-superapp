@@ -397,6 +397,31 @@ export type SkinScanDoc = {
 };
 
 /**
+ * One TheONE BODY SCAN: POWER AI's reading of one body photo, plus the
+ * weight and waist the member entered. The photo itself stays on the
+ * member's iPhone; TheONE keeps only these values.
+ */
+export type BodyScanDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  language: string;
+  overall: number;
+  scores: { key: string; score: number; note: string }[];
+  summary: string;
+  /** How the body changed since the previous scan; empty on the first. */
+  change: string;
+  focus: string[];
+  plan: string[];
+  weightKg: number | null;
+  waistCm: number | null;
+  partners: { partnerProfileId: ObjectId; reason: string }[];
+  offerings?: { offeringId: ObjectId; reason: string }[];
+  seeDoctor: boolean;
+  doctorNote: string;
+  createdAt: Date;
+};
+
+/**
  * One TheONE LONGEVITY CHECK: the member's answers and POWER AI's reading.
  * Lifestyle and prevention, never a diagnosis.
  */
@@ -728,6 +753,7 @@ async function ensureIndexes(): Promise<void> {
     ]),
 
     db.collection<SkinScanDoc>("skinScans").createIndex({ accountId: 1, createdAt: -1 }),
+    db.collection<BodyScanDoc>("bodyScans").createIndex({ accountId: 1, createdAt: -1 }),
 
     db.collection<LongevityCheckDoc>("longevityChecks").createIndex({ accountId: 1, createdAt: -1 }),
 
@@ -793,6 +819,7 @@ export const conversations = () => collection<ConversationDoc>("conversations");
 export const messages = () => collection<MessageDoc>("messages");
 export const aiThreads = () => collection<AiThreadDoc>("aiThreads");
 export const skinScans = () => collection<SkinScanDoc>("skinScans");
+export const bodyScans = () => collection<BodyScanDoc>("bodyScans");
 export const offerings = () => collection<OfferingDoc>("offerings");
 export const longevityChecks = () => collection<LongevityCheckDoc>("longevityChecks");
 export const longevityCourse = () => collection<LongevityCourseDoc>("longevityCourse");

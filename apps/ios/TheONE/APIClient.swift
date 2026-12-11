@@ -181,6 +181,7 @@ actor APIClient {
         _ path: String,
         jpeg: Data,
         fields: [String: String] = [:],
+        extraImages: [String: Data] = [:],
         timeout: TimeInterval = 120,
         allowRetry: Bool = true
     ) async throws -> T {
@@ -201,7 +202,15 @@ actor APIClient {
         body.append(Data("Content-Disposition: form-data; name=\"image\"; filename=\"photo.jpg\"\r\n".utf8))
         body.append(Data("Content-Type: image/jpeg\r\n\r\n".utf8))
         body.append(jpeg)
-        body.append(Data("\r\n--\(boundary)--\r\n".utf8))
+        body.append(Data("\r\n".utf8))
+        for (name, data) in extraImages {
+            body.append(Data("--\(boundary)\r\n".utf8))
+            body.append(Data("Content-Disposition: form-data; name=\"\(name)\"; filename=\"\(name).jpg\"\r\n".utf8))
+            body.append(Data("Content-Type: image/jpeg\r\n\r\n".utf8))
+            body.append(data)
+            body.append(Data("\r\n".utf8))
+        }
+        body.append(Data("--\(boundary)--\r\n".utf8))
         request.httpBody = body
 
         let data: Data
@@ -215,7 +224,7 @@ actor APIClient {
 
         if http.statusCode == 401, allowRetry {
             if await refresh() {
-                return try await upload(path, jpeg: jpeg, fields: fields, timeout: timeout, allowRetry: false)
+                return try await upload(path, jpeg: jpeg, fields: fields, extraImages: extraImages, timeout: timeout, allowRetry: false)
             }
             clear()
             throw APIError.unauthorized
