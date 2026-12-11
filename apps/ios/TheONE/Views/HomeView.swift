@@ -256,7 +256,7 @@ private struct SOSBar: View {
                         .font(.theone(20, weight: .bold))
                         .tracking(0.8)
                     Text(verbatim: "Help anywhere in the world.\nIn your language.") // always in English, "In your language." on a line of its own
-                        .font(.theone(15, weight: .medium))
+                        .font(.theone(14, weight: .medium))
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
