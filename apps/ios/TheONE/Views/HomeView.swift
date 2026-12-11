@@ -123,6 +123,9 @@ struct HomeView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 6)
+                    // Lower, into the space above the home indicator, so it
+                    // keeps clear of the POWER AI storm.
+                    .offset(y: 22)
             }
             .task(id: session.account?.id) {
                 if session.account != nil {
