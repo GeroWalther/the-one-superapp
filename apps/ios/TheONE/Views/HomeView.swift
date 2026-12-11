@@ -50,7 +50,7 @@ struct HomeView: View {
                             .resizable()
                             .interpolation(.high)
                             .scaledToFit()
-                            .frame(height: 170)
+                            .frame(height: 173) // the icon as before, the lettering 3 % larger
                             .accessibilityLabel("TheONE Super App")
                             .padding(.top, 28)
 
