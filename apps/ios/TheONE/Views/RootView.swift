@@ -41,27 +41,116 @@ struct MainTabs: View {
     }
 
     var body: some View {
-        // `.tabItem` rather than `Tab`: the latter is iOS 18 only, and the app
-        // supports iOS 17.
+        // The system tab bar cuts "TheONE MARKETPLACE" to "TheONE MAR…" and
+        // writes in 10 point: it is hidden, and TheONE's own bar below shows
+        // every name in full, larger, with "TheONE" set above the name.
         TabView(selection: $selection) {
             AssistantView()
-                .tabItem { Label("Assistant", systemImage: "sparkles") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(Tab.assistant)
             // TheONE MARKETPLACE took the place of the plain partner list, which
             // is still one tap away inside it.
             SelectionView()
-                .tabItem { Label { Text(verbatim: "TheONE MARKETPLACE") } icon: { Image(systemName: "bag") } }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(Tab.selection)
             MatchView()
-                .tabItem { Label { Text(verbatim: "TheONE MATCH") } icon: { Image(systemName: "person.2") } }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(Tab.match)
             MessagesView()
-                .tabItem { Label("Messages", systemImage: "bubble.left.and.bubble.right") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(Tab.messages)
             ProfileView()
-                .tabItem { Label("Profile", systemImage: "person") }
+                .toolbar(.hidden, for: .tabBar)
                 .tag(Tab.profile)
         }
         .tint(Theme.aqua)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            TheONETabBar(selection: $selection)
+        }
+    }
+}
+
+/// TheONE's own tab bar: the symbol above, the full name below in a size
+/// that can be read, "TheONE" in small capitals over the product names.
+struct TheONETabBar: View {
+    @Binding var selection: MainTabs.Tab
+
+    private struct Item {
+        let tab: MainTabs.Tab
+        let id: String
+        let symbol: String
+        /// Set small above the name, for TheONE's own products.
+        let brand: Bool
+        let name: String
+    }
+
+    private var items: [Item] {
+        [
+            Item(tab: .assistant, id: "assistant", symbol: "sparkles", brand: false, name: tr("Assistant")),
+            Item(tab: .selection, id: "marketplace", symbol: "bag", brand: true, name: "MARKETPLACE"),
+            Item(tab: .match, id: "match", symbol: "person.2", brand: true, name: "MATCH"),
+            Item(tab: .messages, id: "messages", symbol: "bubble.left.and.bubble.right", brand: false, name: tr("Messages")),
+            Item(tab: .profile, id: "profile", symbol: "person", brand: false, name: tr("Profile")),
+        ]
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                if index > 0 { Spacer(minLength: 2) }
+                button(item)
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+        .background {
+            Rectangle()
+                .fill(Theme.paper)
+                .overlay(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 1) }
+                .shadow(color: Theme.petrolShadow.opacity(0.08), radius: 12, y: -2)
+                .ignoresSafeArea(edges: .bottom)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("main.tabbar")
+    }
+
+    private func button(_ item: Item) -> some View {
+        let selected = selection == item.tab
+        let color = selected ? Theme.petrolDeep : Theme.inkFaint
+        return Button {
+            selection = item.tab
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: selected && item.symbol != "sparkles" ? "\(item.symbol).fill" : item.symbol)
+                    .font(.system(size: 19, weight: selected ? .semibold : .regular))
+                    .frame(height: 24)
+                VStack(spacing: 0) {
+                    if item.brand {
+                        Text(verbatim: "TheONE")
+                            .font(.theone(9.5, weight: .semibold))
+                            .tracking(0.8)
+                    }
+                    Text(verbatim: item.name)
+                        .font(.theone(item.brand ? 12 : 12.5, weight: selected ? .semibold : .medium))
+                }
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(minHeight: 30, alignment: .top)
+            }
+            .foregroundStyle(color)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 6)
+            .background {
+                if selected {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.aquaTint)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(item.brand ? "TheONE \(item.name)" : item.name)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("tab.\(item.id)")
     }
 }
