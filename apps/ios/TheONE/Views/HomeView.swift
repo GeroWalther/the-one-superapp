@@ -237,7 +237,7 @@ struct HomeView: View {
 /// TheONE SOS at the foot of the start screen: one bordeaux bar, one tap.
 private struct SOSBar: View {
     let action: () -> Void
-    static let bordeaux = Color(hex: 0x7A1B2B)
+    static let bordeaux = SOSColors.bordeaux
 
     var body: some View {
         Button(action: action) {
