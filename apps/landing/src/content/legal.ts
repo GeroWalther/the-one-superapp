@@ -54,7 +54,7 @@ const imprint: Record<Locale, LegalDocument> = {
               "Spanien",
             ],
           },
-          `Steuernummer (NIF): ${COMPANY.taxId}`,
+          `Umsatzsteueridentifikationsnummer (VAT-ID): ${COMPANY.taxId}`,
           `E-Mail: ${COMPANY.email}`,
         ],
       },
@@ -92,7 +92,7 @@ const imprint: Record<Locale, LegalDocument> = {
         heading: "Provider",
         blocks: [
           { lines: [COMPANY.name, COMPANY.street, COMPANY.city, "Spain"] },
-          `Tax ID (NIF): ${COMPANY.taxId}`,
+          `VAT-ID: ${COMPANY.taxId}`,
           `Email: ${COMPANY.email}`,
         ],
       },
@@ -140,7 +140,7 @@ const privacy: Record<Locale, LegalDocument> = {
         blocks: [
           "Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:",
           { lines: [COMPANY.name, COMPANY.street, COMPANY.city, "Spanien"] },
-          `Steuernummer (NIF): ${COMPANY.taxId}`,
+          `Umsatzsteueridentifikationsnummer (VAT-ID): ${COMPANY.taxId}`,
           `E-Mail: ${COMPANY.email}`,
         ],
       },
@@ -226,6 +226,7 @@ const privacy: Record<Locale, LegalDocument> = {
               "Profil: Stadt, Land, Interessen, Ziele und was Sie TheONE POWER AI über sich mitteilen, damit die Empfehlungen zu Ihnen passen.",
               "Gespräche mit TheONE POWER AI und gesprochene Antworten: Ihre Nachrichten werden zur Beantwortung an Anthropic übermittelt (siehe Abschnitt 10) und in Ihrem Konto gespeichert. Ihre Spracheingabe wird von der Spracherkennung Ihres iPhones in Text umgewandelt, nach Möglichkeit direkt auf dem Gerät. Für gesprochene Antworten übermitteln wir den Antworttext an ElevenLabs, Inc., USA; Ihre Stimme wird dabei nicht übermittelt.",
               "Gedächtnis von TheONE POWER AI: Was Sie TheONE POWER AI über sich erzählen und was auch später für Sie wichtig ist (zum Beispiel Vorlieben, Namen und Geburtstage Ihrer Familie, Allergien und Ernährung, Lieblingsorte, Ziele), speichert TheONE POWER AI als kurze Notizen in Ihrem Konto, höchstens 80, damit es Sie in jedem Gespräch persönlich unterstützen kann. Passwörter, Karten- und Kontonummern sowie Codes werden nie gespeichert. Sie können jederzeit fragen, was TheONE POWER AI über Sie weiß, und einzelne Notizen oder alle löschen lassen, indem Sie es einfach sagen (zum Beispiel „Vergiss das“ oder „Vergiss alles“). Die Notizen werden mit jeder Anfrage an Anthropic übermittelt (siehe Abschnitt 10) und mit Ihrem Konto gelöscht.",
+              "Verträge und Dokumente für TheONE POWER AI: Wenn Sie TheONE POWER AI einen Vertrag, einen Brief oder ein anderes Dokument geben (gescannt, als PDF oder aus TheONE OFFICE), liest Ihr iPhone den Text direkt auf dem Gerät aus. Der Scan oder das PDF selbst bleibt auf Ihrem iPhone. Nur der Text wird zur Durchsicht an Anthropic übermittelt (siehe Abschnitt 10) und mit dem Gespräch in Ihrem Konto gespeichert, damit Sie später Fragen dazu stellen können. Er wird mit Ihrem Konto gelöscht. Die Durchsicht ist eine allgemeine Orientierung und keine Rechtsberatung im Einzelfall.",
               "Kamera und Fotos (TheONE SKIN SCAN): Ihr Gesichtsfoto wird nur für die Analyse an Anthropic übermittelt und von TheONE nicht gespeichert. Gespeichert werden nur die Ergebnisse (Bewertungen, Pflegeempfehlungen, Hinweise). Fotos für einen Vorher und Nachher Vergleich bleiben auf Ihrem iPhone, wenn Sie das wünschen.",
               "Körperfotos (TheONE BODY SCAN): Ihr Körperfoto wird nur für die Auswertung an Anthropic übermittelt und von TheONE nicht gespeichert. Gespeichert werden nur die Ergebnisse (Bewertungen, Plan, Hinweise) sowie Gewicht und Taillenumfang, wenn Sie diese eingeben. Die Fotos für den Vorher und Nachher Vergleich bleiben verschlüsselt auf Ihrem iPhone und werden mit Ihrem Konto gelöscht.",
               "TheONE SOS: Ihre Notfallkontakte (Name und Mobilnummer) und Ihre Gesundheitskarte (Allergien, Medikamente, Vorerkrankungen, Blutgruppe) speichern wir in Ihrem Konto. Wenn Sie TheONE SOS senden, übermitteln wir Ihren Standort, Ihre Nachricht und, nur wenn Sie das eingeschaltet haben, Ihre Gesundheitskarte an eine Partnerklinik von TheONE in Ihrer Nähe und benachrichtigen Ihre Notfallkontakte, die Mitglied bei TheONE sind. Kontakten ohne TheONE schreiben Sie selbst eine SMS von Ihrem iPhone. Jede Nutzung von TheONE SOS speichern wir mit Ort und Empfängern, damit Sie und die Klinik nachvollziehen können, wer erreicht wurde. Die örtliche Notrufnummer zeigt die App immer zuerst, auch ohne Internet.",
@@ -294,7 +295,7 @@ const privacy: Record<Locale, LegalDocument> = {
         blocks: [
           "The controller responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:",
           { lines: [COMPANY.name, COMPANY.street, COMPANY.city, "Spain"] },
-          `Tax ID (NIF): ${COMPANY.taxId}`,
+          `VAT-ID: ${COMPANY.taxId}`,
           `Email: ${COMPANY.email}`,
         ],
       },
@@ -380,6 +381,7 @@ const privacy: Record<Locale, LegalDocument> = {
               "Profile: city, country, interests, goals and what you tell TheONE POWER AI about yourself, so that its recommendations suit you.",
               "Conversations with TheONE POWER AI and spoken replies: your messages are sent to Anthropic to answer them (see section 10) and stored in your account. Your speech is turned into text by your iPhone's speech recognition, on the device wherever possible. For spoken replies we send the text of the reply to ElevenLabs, Inc., USA; your voice is not sent.",
               "TheONE POWER AI's memory: what you tell TheONE POWER AI about yourself that will still matter later (for example your preferences, the names and birthdays of your family, allergies and diet, favourite places, goals) is kept by TheONE POWER AI as short notes in your account, at most 80, so it can support you personally in every conversation. Passwords, card and account numbers and codes are never kept. You can ask at any time what TheONE POWER AI knows about you, and have single notes or all of them deleted simply by saying so (for example \"Forget that\" or \"Forget everything\"). The notes are sent to Anthropic with every request (see section 10) and are deleted with your account.",
+              "Contracts and documents for TheONE POWER AI: when you give TheONE POWER AI a contract, a letter or another document (scanned, as a PDF or from TheONE OFFICE), your iPhone reads the text on the device. The scan or the PDF itself stays on your iPhone. Only the text is sent to Anthropic for the review (see section 10) and stored with the conversation in your account, so you can ask about it later. It is deleted with your account. The review is general orientation, not legal advice for your case.",
               "Camera and photos (TheONE SKIN SCAN): your face photo is sent to Anthropic only for the analysis and is not stored by TheONE. Only the results (scores, care recommendations, notes) are stored. Photos for a before and after comparison stay on your iPhone if you wish.",
               "Body photos (TheONE BODY SCAN): your body photo is sent to Anthropic only for the reading and is not stored by TheONE. Only the results (scores, plan, notes) are stored, together with your weight and waist if you enter them. The photos for the before and after comparison stay encrypted on your iPhone and are deleted with your account.",
               "TheONE SOS: we store your emergency contacts (name and mobile number) and your health card (allergies, medication, conditions, blood type) in your account. When you send TheONE SOS, we pass your location, your message and, only if you switched it on, your health card to a TheONE partner clinic near you, and notify your emergency contacts who are TheONE members. Contacts without TheONE you text yourself from your iPhone. We keep a record of each use of TheONE SOS with place and recipients, so you and the clinic can see who was reached. The app always shows the local emergency number first, even without internet.",
@@ -451,7 +453,7 @@ const giveawayTerms: Record<Locale, LegalDocument> = {
       {
         heading: "1. Veranstalter",
         blocks: [
-          `Veranstalter der Verlosung ist ${COMPANY.name}, ${COMPANY.street}, ${COMPANY.city}, Spanien, Steuernummer ${COMPANY.taxId}, E-Mail: ${COMPANY.email} („TheONE“).`,
+          `Veranstalter der Verlosung ist ${COMPANY.name}, ${COMPANY.street}, ${COMPANY.city}, Spanien, Umsatzsteueridentifikationsnummer (VAT-ID) ${COMPANY.taxId}, E-Mail: ${COMPANY.email} („TheONE“).`,
         ],
       },
       {
@@ -523,7 +525,7 @@ const giveawayTerms: Record<Locale, LegalDocument> = {
       {
         heading: "1. Organiser",
         blocks: [
-          `The prize draw is organised by ${COMPANY.name}, ${COMPANY.street}, ${COMPANY.city}, Spain, tax ID ${COMPANY.taxId}, email: ${COMPANY.email} ("TheONE").`,
+          `The prize draw is organised by ${COMPANY.name}, ${COMPANY.street}, ${COMPANY.city}, Spain, VAT-ID ${COMPANY.taxId}, email: ${COMPANY.email} ("TheONE").`,
         ],
       },
       {

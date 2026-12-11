@@ -93,6 +93,8 @@ struct AssistantTurn: Identifiable, Sendable, Hashable {
     var agenda: [AgendaItem] = []
     /// An area of TheONE James opened in this turn, with a button to reopen it.
     var open: AppArea?
+    /// A contract, letter or other document the member sent with this message.
+    var document: ChatDocument?
 
     enum Role: Sendable, Hashable { case user, assistant }
 }

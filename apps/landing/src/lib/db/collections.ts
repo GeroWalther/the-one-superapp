@@ -303,9 +303,18 @@ export type MessageDoc = {
   translations?: Record<string, string>;
 };
 
+/** A document the member gave the assistant: its text, read on the iPhone. */
+export type AiDocument = {
+  name: string;
+  pages: number | null;
+  text: string;
+};
+
 export type AiMessage = {
   role: "user" | "assistant";
   content: string;
+  /** A contract, letter or other document sent with this message. */
+  document?: AiDocument;
   createdAt: Date;
 };
 

@@ -237,7 +237,7 @@ struct AttachButton<Label: View>: View {
 }
 
 /// Picks one PDF kept in TheONE OFFICE.
-private struct KeptDocumentPicker: View {
+struct KeptDocumentPicker: View {
     let onPick: (OfficeDocument?) -> Void
     private var documents = OfficeDocuments.shared
 

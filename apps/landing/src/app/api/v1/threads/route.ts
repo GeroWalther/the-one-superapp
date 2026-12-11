@@ -23,6 +23,8 @@ export async function GET(request: Request) {
       messages: doc.messages.map((entry) => ({
         role: entry.role,
         content: entry.content,
+        // Only the name and size: the text stays on the server.
+        ...(entry.document ? { document: { name: entry.document.name, pages: entry.document.pages } } : {}),
         createdAt: entry.createdAt.toISOString(),
       })),
     })),

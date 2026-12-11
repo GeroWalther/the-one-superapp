@@ -15,6 +15,7 @@ import { startPropertySale, listPropertySales, startPropertySearch, PROPERTY_TYP
 import { COURSE, completeLesson, courseProgress, listLongevityChecks } from "../longevity/service";
 import { getTheoneAge } from "../age/service";
 import { forget, listMemories, MEMORY_CATEGORIES, remember } from "./memory";
+import { legalResearch } from "./legal";
 import { confirmPlan, proposePlan, type PlanView } from "../plans/service";
 import {
   createAgendaItem,
@@ -110,6 +111,37 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
         country: { type: "string" },
         context: { type: "string", description: "What matters to them, their situation and wishes, in their words. Replaces the old text, so keep what still holds." },
       },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "legal_research",
+    description:
+      "Answers a legal question thoroughly: a legal expert looks up the law that applies today (the statute and its sections, current amounts, limits and deadlines, leading court decisions) on the web and explains it. Use it for every legal question that goes beyond the obvious, in any area (rent and property, employment, contracts and clauses in a document they gave you, inheritance, family, companies, consumer rights, travel and flight compensation, health and insurance, fines and authorities), and before you name a provision, a figure or a deadline. Pass the question in full with the facts that matter, and the country. Then give the member the answer in your own words, briefly when spoken; offer the details and the sources if they want them.",
+    input_schema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "The legal question with the facts that matter, in the member's language." },
+        country: { type: "string", description: "The country whose law applies, e.g. Germany, Spain, Switzerland." },
+        context: { type: "string", description: "What else matters: their role (tenant, buyer, employee), dates, amounts, the clause in question." },
+      },
+      required: ["question"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "legal_letter",
+    description:
+      "Has a legal expert draft a letter the way a lawyer would, for the member to send in their own name: an objection, a notice of termination, a demand with a deadline, a claim (for example flight compensation), a withdrawal, a complaint, a reply to a landlord, an employer, a company or an authority. The expert checks the law that applies today and writes the letter with subject line, the declaration, the legal basis, a deadline as a date and a request for confirmation. Use it whenever the member wants a letter or email with legal weight; call it directly, it checks the law itself, so no legal_research before it. Then put the letter into draft_email unchanged (subject and body), tell them in one or two sentences what it says and how to send it, and offer to put the deadline into TheONE OFFICE.",
+    input_schema: {
+      type: "object",
+      properties: {
+        purpose: { type: "string", description: "What the letter must achieve, with all facts: who writes to whom, dates, amounts, contract or reference numbers, what happened." },
+        country: { type: "string", description: "The country whose law applies." },
+        recipient: { type: "string", description: "Who receives it (name, company, authority), if known." },
+        language: { type: "string", description: "The language the letter is written in, if not the recipient's country's." },
+      },
+      required: ["purpose"],
       additionalProperties: false,
     },
   },
@@ -742,7 +774,7 @@ export async function runAssistantTool(
         if (scans.length === 0) {
           return {
             content:
-              "No TheONE SKIN SCAN yet. Offer one: the member taps the face scan button next to the microphone in the assistant.",
+              "No TheONE SKIN SCAN yet. Recommend one and offer to open it for them with open_in_app (skin_scan).",
           };
         }
         return { content: JSON.stringify(scans) };
@@ -1068,6 +1100,43 @@ export async function runAssistantTool(
           context: ctx ?? current.context,
         });
         return ok ? { content: "Profile updated." } : { content: "The profile could not be changed.", isError: true };
+      }
+
+      case "legal_research": {
+        const question = typeof input.question === "string" ? input.question.trim().slice(0, 6000) : "";
+        if (!question) return { content: "Ask the question.", isError: true };
+        const answer = await legalResearch({
+          question,
+          country: typeof input.country === "string" ? input.country.slice(0, 80) : null,
+          context: typeof input.context === "string" ? input.context.slice(0, 20000) : null,
+        });
+        return answer
+          ? { content: `The legal expert's answer (pass it on in your own words; keep the provisions and figures exactly as given; never add amounts, dates or facts the member did not tell you, ask instead; add no legal statement of your own, no consequence, deadline or right the expert did not give):\n\n${answer}` }
+          : { content: "The legal research is not available right now. Answer from what you know, carefully, name no provision or figure you are not sure of, and recommend a lawyer.", isError: true };
+      }
+
+      case "legal_letter": {
+        const purpose = typeof input.purpose === "string" ? input.purpose.trim().slice(0, 8000) : "";
+        if (!purpose) return { content: "Say what the letter must achieve.", isError: true };
+        const extra = [
+          typeof input.recipient === "string" && input.recipient.trim() ? `Recipient: ${input.recipient.trim().slice(0, 300)}` : "",
+          typeof input.language === "string" && input.language.trim() ? `Write the letter in: ${input.language.trim().slice(0, 40)}` : "",
+          `Sender: ${account.displayName}`,
+        ].filter(Boolean).join("\n");
+        const letter = await legalResearch({
+          question: purpose,
+          country: typeof input.country === "string" ? input.country.slice(0, 80) : null,
+          context: extra,
+          letter: true,
+        });
+        if (letter && /^\s*MISSING:/i.test(letter)) {
+          return {
+            content: `The legal expert needs these facts before the letter can be written safely. Ask the member for them briefly, in your own words, then call legal_letter again with everything:\n\n${letter.replace(/^\s*MISSING:\s*/i, "")}`,
+          };
+        }
+        return letter
+          ? { content: `The letter, drafted by the legal expert. Put it into draft_email unchanged; the line starting with NOTE is for you, not for the letter:\n\n${letter}` }
+          : { content: "The legal expert is not available right now. Write the letter yourself carefully with draft_email, cite no provision you are not sure of, and suggest a lawyer reads it.", isError: true };
       }
 
       case "remember": {

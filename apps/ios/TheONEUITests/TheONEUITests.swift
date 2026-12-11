@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") || name.contains("testSOS") || name.contains("testTabBar") || name.contains("testHomeStart") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") || name.contains("testSOS") || name.contains("testTabBar") || name.contains("testHomeStart") || name.contains("testContract") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -22,6 +22,10 @@ final class TheONEUITests: XCTestCase {
         } else {
             // Everything else checks the English labels it names.
             app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        }
+        // A contract for TheONE POWER AI to read (debug builds only).
+        if name.contains("testContract"), let pdf = ProcessInfo.processInfo.environment["TEST_RUNNER_THEONE_TEST_PDF"] {
+            app.launchEnvironment["THEONE_TEST_PDF"] = pdf
         }
         app.launch()
     }
@@ -50,7 +54,43 @@ final class TheONEUITests: XCTestCase {
     /// On iOS 26 the "Save Password?" card is hosted in the app's own
     /// hierarchy rather than Springboard's, so both are searched.
     /// TheONE's own tab bar (the system one is hidden).
-    private var tabBar: XCUIElement { app.descendants(matching: .any)["main.tabbar"] }
+    /// The member area: TheONE's bar, or with James (who has no bar) his home button.
+    private var tabBar: XCUIElement {
+        app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier IN %@", ["main.tabbar", "home.button"]))
+            .firstMatch
+    }
+
+    /// Goes to an area: its button in the bar, or from James through his menu.
+    private func switchTo(_ id: String) {
+        let tab = app.buttons["tab.\(id)"]
+        if tab.exists && tab.isHittable {
+            tab.tap()
+            return
+        }
+        // Already with James, who has no bar of his own.
+        if id == "assistant" && app.buttons["assistant.menu"].exists { return }
+        let menu = app.buttons["assistant.menu"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), "James's menu is missing")
+        sleep(1)
+        menu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(1)
+        capture("menu-open-\(id)")
+        // SwiftUI menus often drop the identifier of their items: the name is enough.
+        let names = ["marketplace": "TheONE MARKETPLACE", "match": "TheONE MATCH", "messages": "Nachrichten", "profile": "Profil"]
+        var item = app.buttons["assistant.area.\(id)"]
+        if !item.waitForExistence(timeout: 3), let name = names[id] {
+            item = app.buttons[name].firstMatch
+            if !item.waitForExistence(timeout: 3) {
+                menu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                sleep(1)
+                capture("menu-retry-\(id)")
+            }
+        }
+        XCTAssertTrue(item.waitForExistence(timeout: 5), "no \(id) in James's menu")
+        capture("menu-\(id)")
+        item.tap()
+    }
 
     private func dismissSystemPrompts() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
@@ -322,8 +362,8 @@ final class TheONEUITests: XCTestCase {
 
         // --- the MATCH tab ------------------------------------------------
         var opened = false
-        for candidate in [app.buttons["tab.match"], app.buttons["Match"], app.buttons["tab.match"]] where !opened && candidate.exists {
-            candidate.tap()
+        for _ in 0..<2 where !opened {
+            switchTo("match")
             opened = app.buttons["match.create"].waitForExistence(timeout: 15)
         }
         XCTAssertTrue(opened, "the MATCH welcome did not appear")
@@ -415,8 +455,8 @@ final class TheONEUITests: XCTestCase {
 
         // --- MATCH: report Ben --------------------------------------------
         var opened = false
-        for candidate in [app.buttons["tab.match"], app.buttons["person.2"], app.buttons["tab.match"]] where !opened && candidate.exists {
-            candidate.tap()
+        for _ in 0..<2 where !opened {
+            switchTo("match")
             opened = app.staticTexts["match.name"].waitForExistence(timeout: 15)
         }
         XCTAssertTrue(opened, "no introduction for Anna")
@@ -607,12 +647,10 @@ final class TheONEUITests: XCTestCase {
         XCTAssertTrue(tabBar.waitForExistence(timeout: 25))
         dismissSystemPrompts()
 
-        let tab = app.buttons["tab.messages"]
-        XCTAssertTrue(tab.waitForExistence(timeout: 15))
         let clinic = app.staticTexts["Alpine Longevity Clinic"].firstMatch
         for _ in 0..<3 where !clinic.exists {
             dismissSystemPrompts()
-            tab.tap()
+            switchTo("messages")
             _ = clinic.waitForExistence(timeout: 10)
         }
         XCTAssertTrue(clinic.exists, "no conversation with the clinic")
@@ -630,6 +668,70 @@ final class TheONEUITests: XCTestCase {
     /// TheONE OFFICE: an appointment and a task entered by hand, a task
     /// ticked off, a reminder TheONE POWER AI puts in on its own, a scanned
     /// photo attached to an email, and the iPhone's own calendar showing it.
+    /// A scanned rental contract: the iPhone reads its text, James reviews it,
+    /// then answers a question about it.
+    func testContract() throws {
+        assertOnLoginScreen()
+        type("testmember", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: tabBar)
+
+        let storm = app.buttons["home.storm"]
+        XCTAssertTrue(storm.waitForExistence(timeout: 20), "no storm on the start screen")
+        sleep(2)
+        storm.tap()
+        let field = app.descendants(matching: .any)["assistant.input"].firstMatch
+        if !field.waitForExistence(timeout: 10) {
+            storm.tap()
+        }
+        XCTAssertTrue(field.waitForExistence(timeout: 15), "the assistant did not open")
+        sleep(4)
+        app.buttons["assistant.attach"].tap()
+        sleep(1)
+        capture("c00-menu")
+        app.buttons["assistant.attach.test"].tap()
+        let chip = app.descendants(matching: .any)["assistant.document"].firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 60), "the document was not read")
+        capture("c01-attached")
+
+        app.buttons["assistant.send"].tap()
+        XCTAssertTrue(waitForReply(containing: ["Kaution", "kaution"], timeout: 180), "James did not review the contract")
+        sleep(25)
+        capture("c02-review")
+        for index in 3...6 {
+            app.swipeDown()
+            sleep(1)
+            capture("c0\(index)-review-up")
+        }
+
+        let before = replyCount(["Februar", "Januar"])
+        type("Welche Fristen und Termine muss ich mir merken?", into: field)
+        app.buttons["assistant.send"].tap()
+        XCTAssertTrue(waitForReply(containing: ["Februar", "Januar"], after: before, timeout: 150), "James did not answer about the deadlines")
+        sleep(20)
+        capture("c07-deadlines")
+    }
+
+    private func replyCount(_ words: [String]) -> Int {
+        words.reduce(0) { count, word in
+            count + app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", word)).count
+        }
+    }
+
+    /// Waits until a reply of James contains one of the words.
+    private func waitForReply(containing words: [String], after skipping: Int = 0, timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if replyCount(words) > skipping { return true }
+            sleep(3)
+        }
+        return false
+    }
+
     func testOffice() throws {
         assertOnLoginScreen()
         type("testmember", into: app.textFields.firstMatch)
@@ -837,9 +939,7 @@ final class TheONEUITests: XCTestCase {
         sleep(2)
         capture("t1-profile")
         for (id, shot) in [("assistant", "t2-assistant"), ("marketplace", "t3-marketplace"), ("match", "t4-match"), ("messages", "t5-messages")] {
-            let tab = app.buttons["tab.\(id)"]
-            XCTAssertTrue(tab.isHittable, "tab \(id) cannot be tapped")
-            tab.tap()
+            switchTo(id)
             dismissSystemPrompts()
             sleep(3)
             capture(shot)
@@ -1160,7 +1260,7 @@ final class TheONEUITests: XCTestCase {
         dismissSystemPrompts()
         capture("\(tag)-2-profile")
 
-        app.buttons["tab.match"].tap()
+        switchTo("match")
         sleep(6)
         capture("\(tag)-3-match")
         app.swipeUp()
@@ -1193,7 +1293,7 @@ final class TheONEUITests: XCTestCase {
         let scan = app.buttons["assistant.skin"]
         for _ in 0..<4 where !scan.exists {
             dismissSystemPrompts()
-            app.buttons["tab.assistant"].tap()
+            if app.buttons["tab.assistant"].exists { app.buttons["tab.assistant"].tap() }
             _ = scan.waitForExistence(timeout: 6)
         }
         XCTAssertTrue(scan.exists, "the assistant's scan button did not appear")
@@ -1248,7 +1348,7 @@ final class TheONEUITests: XCTestCase {
         let header = app.staticTexts["TheONE MARKETPLACE"]
         for _ in 0..<4 where !header.exists {
             dismissSystemPrompts()
-            app.buttons["tab.marketplace"].tap()
+            switchTo("marketplace")
             _ = header.waitForExistence(timeout: 8)
         }
         XCTAssertTrue(header.exists, "SELECTION did not open")

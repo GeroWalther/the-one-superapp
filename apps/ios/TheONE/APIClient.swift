@@ -240,7 +240,7 @@ actor APIClient {
     }
 
     /// Builds a request the streaming assistant endpoint can consume.
-    func assistantRequest(message: String, threadId: String?, opening: String? = nil, mode: String? = nil) -> URLRequest? {
+    func assistantRequest(message: String, threadId: String?, opening: String? = nil, mode: String? = nil, document: ChatDocument? = nil) -> URLRequest? {
         guard let accessToken else { return nil }
 
         var request = URLRequest(url: baseURL.appendingPathComponent("assistant"))
@@ -259,6 +259,10 @@ actor APIClient {
         if let threadId { payload["threadId"] = threadId }
         if let opening { payload["opening"] = opening }
         if let mode { payload["mode"] = mode }
+        // Only the document's text: the scan or PDF itself stays on the iPhone.
+        if let document {
+            payload["document"] = ["name": document.name, "pages": document.pages, "text": document.text]
+        }
         request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
 
         return request
