@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -781,6 +781,130 @@ final class TheONEUITests: XCTestCase {
         app.buttons["assistant.send"].tap()
         sleep(25)
         capture("n02-james-answer")
+    }
+
+    /// TheONE BODY SCAN: consent, a photo from the library, weight and waist,
+    /// the reading, and the before and after. Run it twice to see the change.
+    func testBodyScan() throws {
+        // The second run stays signed in: the photos of the first scan live
+        // in the app, so it is not reinstalled.
+        let avatar = app.buttons["home.avatar"]
+        XCTAssertTrue(avatar.waitForExistence(timeout: 20), "the start screen did not appear")
+        avatar.tap()
+        if app.secureTextFields.firstMatch.waitForExistence(timeout: 8) {
+            type("testmember", into: app.textFields.firstMatch)
+            type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+            app.buttons["login.submit"].tap()
+        }
+        dismissSystemPrompts()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: app.tabBars.firstMatch)
+
+        let tile = app.buttons["home.fn.TheONE BODY SCAN"]
+        XCTAssertTrue(app.buttons["home.storm"].waitForExistence(timeout: 15))
+        sleep(2)
+        // The tiles sit under the sphere: bring them fully into view.
+        app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+        sleep(1)
+        for _ in 0..<8 where !(tile.exists && tile.isHittable) {
+            app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+            sleep(1)
+        }
+        capture("b00-home")
+        tile.tap()
+
+        let start = app.buttons["body.start"]
+        if start.waitForExistence(timeout: 8) {
+            sleep(2)
+            capture("b01-consent")
+            start.tap()
+        }
+        let env = ProcessInfo.processInfo.environment
+        let run = env["BODY_RUN"] ?? "1"
+        let pick = app.buttons["body.pick"]
+        XCTAssertTrue(pick.waitForExistence(timeout: 10), "no photo button")
+        sleep(1)
+        capture("b\(run)-02-capture")
+        // The newest photo is the front, the one before it the side.
+        pickPhoto(at: env["BODY_FRONT"] ?? "0.165,0.433", shot: "b\(run)-03-library")
+
+        let side = app.buttons["body.side"]
+        XCTAssertTrue(side.waitForExistence(timeout: 15), "no details step")
+        side.tap()
+        XCTAssertTrue(pick.waitForExistence(timeout: 10))
+        sleep(1)
+        capture("b\(run)-04-capture-side")
+        pickPhoto(at: env["BODY_SIDE"] ?? "0.5,0.433", shot: "b\(run)-04b-library-side")
+
+        let weight = app.textFields["body.weight"]
+        XCTAssertTrue(weight.waitForExistence(timeout: 15), "no measurements step")
+        weight.tap()
+        weight.typeText(env["BODY_WEIGHT"] ?? "72,5")
+        let waist = app.textFields["body.waist"]
+        waist.tap()
+        waist.typeText(env["BODY_WAIST"] ?? "84")
+        // Away from the keyboard: the title bar.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.09)).tap()
+        sleep(1)
+        capture("b\(run)-05-details")
+        app.buttons["body.analyse"].tap()
+        sleep(2)
+        capture("b\(run)-06-analysing")
+
+        let summary = app.staticTexts["body.summary"]
+        XCTAssertTrue(summary.waitForExistence(timeout: 150), "no reading came back")
+        sleep(2)
+        capture("b\(run)-07-result")
+        for index in 8...11 {
+            app.swipeUp()
+            sleep(1)
+            capture("b\(run)-\(String(format: "%02d", index))-result")
+        }
+        let reminder = app.switches["body.reminder"]
+        if run == "1", reminder.waitForExistence(timeout: 5) {
+            reminder.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            sleep(4)
+            dismissSystemPrompts()
+            sleep(2)
+            capture("b\(run)-12-reminder")
+        }
+
+        app.buttons["body.history"].tap()
+        sleep(4)
+        capture("b\(run)-13-before-after")
+        let sideView = app.buttons["Seitenansicht"].firstMatch
+        if sideView.waitForExistence(timeout: 3) {
+            sideView.tap()
+            sleep(1)
+            capture("b\(run)-14-before-after-side")
+        }
+        app.swipeUp()
+        sleep(2)
+        capture("b\(run)-15-progress")
+    }
+
+    /// Picks a photo in the system picker by its place on the screen
+    /// ("x,y", 0 to 1): the grid shows the newest photos first.
+    private func pickPhoto(at place: String, shot: String?) {
+        for _ in 0..<3 {
+            app.buttons["body.pick"].tap()
+            if app.buttons["Sammlungen"].firstMatch.waitForExistence(timeout: 8) { break }
+        }
+        let parts = place.split(separator: ",").compactMap { Double($0) }
+        // The picker loads its grid after it appears.
+        for _ in 0..<20 where app.images.count < 6 { sleep(1) }
+        sleep(3)
+        if let shot { capture(shot) }
+        // A tap while the grid still settles can be lost: try again while
+        // the picker is open.
+        let picker = app.buttons["Sammlungen"].firstMatch
+        for _ in 0..<3 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: parts[0], dy: parts[1])).tap()
+            sleep(4)
+            if !picker.exists { break }
+        }
+        sleep(1)
     }
 
     func testOneSentencePlan() throws {

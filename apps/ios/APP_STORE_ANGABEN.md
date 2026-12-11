@@ -15,7 +15,7 @@ Für jede der folgenden Datenarten in App Store Connect angeben:
 | Kontaktinformationen | E-Mail-Adresse | Konto, Anmeldung |
 | Kontaktinformationen | Telefonnummer | Konto |
 | Identifikatoren | Benutzer-ID | Konto, Anmeldung |
-| Gesundheit und Fitness | Gesundheit | TheONE SKIN SCAN Ergebnisse, TheONE LONGEVITY, TheONE AGE |
+| Gesundheit und Fitness | Gesundheit | TheONE SKIN SCAN und TheONE BODY SCAN Ergebnisse (bei BODY SCAN auch Gewicht und Taille, wenn eingegeben), TheONE LONGEVITY, TheONE AGE |
 | Sensible Informationen | Sensible Informationen | TheONE MATCH (gesuchtes Geschlecht, daraus kann die sexuelle Orientierung hervorgehen) |
 | Benutzerinhalte | Fotos oder Videos | Fotos im TheONE MATCH Profil |
 | Benutzerinhalte | E-Mails oder Textnachrichten | Nachrichten an Mitglieder und Geschäftspartner |
@@ -26,7 +26,7 @@ Zusätzlich:
 
 **Nicht erhoben** (in App Store Connect nicht ankreuzen): Kontakte (die Suche läuft nur auf dem iPhone), gescannte Dokumente (bleiben als PDF auf dem iPhone), Kalender und Erinnerungen des iPhones (die App schreibt nur ihre eigenen Einträge hinein, liest nichts aus), Audiodaten (Spracherkennung auf dem Gerät), Finanzinformationen und Kaufverlauf (Bezahlung läuft nicht über die App), Browser- und Suchverlauf, Nutzungsdaten, Diagnosedaten, genauer Standort.
 
-Das Gesichtsfoto beim TheONE SKIN SCAN wird nur für die Analyse übertragen und nicht gespeichert. Nach Apples Definition gilt es deshalb nicht als „erhoben“. Gespeichert werden nur die Ergebnisse (oben unter Gesundheit).
+Das Gesichtsfoto beim TheONE SKIN SCAN wird nur für die Analyse übertragen und nicht gespeichert. Nach Apples Definition gilt es deshalb nicht als „erhoben“. Gespeichert werden nur die Ergebnisse (oben unter Gesundheit). Dasselbe gilt für das Körperfoto beim TheONE BODY SCAN: Es wird nur für die Auswertung übertragen, nicht gespeichert, und bleibt für den Vorher und Nachher Vergleich nur verschlüsselt auf dem iPhone.
 
 ## 2. Altersfreigabe 18+
 
@@ -58,7 +58,7 @@ User safety (Guideline 1.2): in TheONE MATCH every suggestion has "Report or blo
 
 Account deletion (Guideline 5.1.1(v)): Profile, Delete account. This deletes the account and all its data on our servers and ends the membership.
 
-Health (Guideline 1.4.1): TheONE SKIN SCAN, TheONE LONGEVITY, TheONE AGE and TheONE HEALTH state that they do not replace advice from a doctor.
+Health (Guideline 1.4.1): TheONE SKIN SCAN, TheONE BODY SCAN (no body fat estimate, no judgement of weight, fitted sports clothing required), TheONE LONGEVITY, TheONE AGE and TheONE HEALTH state that they do not replace advice from a doctor.
 
 Age rating 18+: TheONE MATCH connects adults for relationships; members must be 18 or older.
 ```

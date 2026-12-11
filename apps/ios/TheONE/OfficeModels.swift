@@ -110,6 +110,23 @@ final class OfficeStore {
         notes: String?,
         remindMinutesBefore: Int?
     ) async -> Bool {
+        await create(
+            kind: kind, title: title, startsAt: startsAt, endsAt: endsAt, allDay: allDay,
+            location: location, notes: notes, remindMinutesBefore: remindMinutesBefore
+        ) != nil
+    }
+
+    /// Adds an item and hands it back, so the caller can keep its id.
+    func create(
+        kind: AgendaItem.Kind,
+        title: String,
+        startsAt: Date?,
+        endsAt: Date?,
+        allDay: Bool,
+        location: String?,
+        notes: String?,
+        remindMinutesBefore: Int?
+    ) async -> AgendaItem? {
         var body: [String: Any] = [
             "kind": kind.rawValue,
             "title": title,
@@ -126,12 +143,12 @@ final class OfficeStore {
             let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
             if let item = AgendaItem(json?["item"]) {
                 received(item)
-                return true
+                return item
             }
         } catch {
             self.error = error.localizedDescription
         }
-        return false
+        return nil
     }
 
     func setDone(_ item: AgendaItem, _ done: Bool) async {

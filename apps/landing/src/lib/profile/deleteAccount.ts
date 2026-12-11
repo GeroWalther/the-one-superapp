@@ -20,6 +20,7 @@ import {
   reports,
   savedPartners,
   skinScans,
+  bodyScans,
   theoneAge,
 } from "../db/collections";
 import { stripe } from "../billing/stripe";
@@ -83,6 +84,7 @@ export async function deleteMemberAccount(accountId: string): Promise<DeleteAcco
     (await aiThreads()).deleteMany({ accountId: id }),
     (await appointmentRequests()).deleteMany({ accountId: id }),
     (await skinScans()).deleteMany({ accountId: id }),
+    (await bodyScans()).deleteMany({ accountId: id }),
     (await longevityChecks()).deleteMany({ accountId: id }),
     (await longevityCourse()).deleteMany({ accountId: id }),
     (await theoneAge()).deleteMany({ accountId: id }),
