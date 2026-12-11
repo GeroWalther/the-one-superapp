@@ -6,7 +6,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>TheONE uses the camera for your skin analysis and to scan documents in TheONE OFFICE. Skin photos are only used for the analysis; scanned documents stay on your iPhone.</string>
+	<string>TheONE uses the camera for TheONE SKIN SCAN and TheONE BODY SCAN, and to scan documents in TheONE OFFICE. Photos are only used for the reading; body photos and scanned documents stay on your iPhone.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>TheONE OFFICE puts the appointments you and TheONE POWER AI arrange into a TheONE calendar on your iPhone and keeps them up to date.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
