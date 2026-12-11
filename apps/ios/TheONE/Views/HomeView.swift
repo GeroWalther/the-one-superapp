@@ -252,7 +252,7 @@ private struct SOSBar: View {
                     Text(verbatim: "TheONE SOS")
                         .font(.theone(16, weight: .semibold))
                         .tracking(0.8)
-                    Text(tr("Help anywhere in the world. In your language."))
+                    Text(verbatim: "Help anywhere in the world. In your language.") // always in English
                         .font(.theone(12.5))
                         .opacity(0.9)
                         .lineLimit(1)
