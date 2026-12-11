@@ -115,6 +115,38 @@ export type AccountDoc = {
   createdAt: Date;
   updatedAt: Date;
   lastLoginAt: Date | null;
+  /** TheONE SOS: who to tell and what a doctor may see in an emergency. */
+  sos?: SosSettings;
+};
+
+export type SosContact = { name: string; phone: string };
+
+export type SosSettings = {
+  contacts: SosContact[];
+  /** Shared with the doctor only when `shareHealth` is on. */
+  health: {
+    allergies: string;
+    medications: string;
+    conditions: string;
+    bloodType: string;
+  };
+  shareHealth: boolean;
+  updatedAt: Date;
+};
+
+/** One TheONE SOS: where the member was, who was reached. */
+export type SosDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  latitude: number | null;
+  longitude: number | null;
+  city: string | null;
+  country: string | null;
+  note: string;
+  clinicPartnerId: ObjectId | null;
+  conversationIds: ObjectId[];
+  notifiedAccountIds: ObjectId[];
+  createdAt: Date;
 };
 
 export type MemberProfile = {
@@ -754,6 +786,7 @@ async function ensureIndexes(): Promise<void> {
 
     db.collection<SkinScanDoc>("skinScans").createIndex({ accountId: 1, createdAt: -1 }),
     db.collection<BodyScanDoc>("bodyScans").createIndex({ accountId: 1, createdAt: -1 }),
+    db.collection<SosDoc>("sosEvents").createIndex({ accountId: 1, createdAt: -1 }),
 
     db.collection<LongevityCheckDoc>("longevityChecks").createIndex({ accountId: 1, createdAt: -1 }),
 
@@ -820,6 +853,7 @@ export const messages = () => collection<MessageDoc>("messages");
 export const aiThreads = () => collection<AiThreadDoc>("aiThreads");
 export const skinScans = () => collection<SkinScanDoc>("skinScans");
 export const bodyScans = () => collection<BodyScanDoc>("bodyScans");
+export const sosEvents = () => collection<SosDoc>("sosEvents");
 export const offerings = () => collection<OfferingDoc>("offerings");
 export const longevityChecks = () => collection<LongevityCheckDoc>("longevityChecks");
 export const longevityCourse = () => collection<LongevityCourseDoc>("longevityCourse");

@@ -14,7 +14,7 @@
 	<key>NSContactsUsageDescription</key>
 	<string>TheONE looks up the email address of the person you asked TheONE POWER AI to write to. Your contacts stay on your iPhone.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>TheONE shows the weather where you are and what to wear today. Your location is only used for the forecast.</string>
+	<string>TheONE shows the weather where you are and what to wear today, and when you send TheONE SOS it tells the nearest clinic where you are. Your location is only used for this.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>TheONE uses the microphone so you can speak to TheONE POWER AI instead of typing.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

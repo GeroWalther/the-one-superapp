@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") {
+        if name.contains("testMatchFlow") || name.contains("testSafetyAndDeleteAccount") || name.contains("testApplyInApp") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") || name.contains("testOffice") || name.contains("testNames") || name.contains("testBodyScan") || name.contains("testSOS") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -785,6 +785,66 @@ final class TheONEUITests: XCTestCase {
 
     /// TheONE BODY SCAN: consent, a photo from the library, weight and waist,
     /// the reading, and the before and after. Run it twice to see the change.
+    func testSOS() throws {
+        let avatar = app.buttons["home.avatar"]
+        XCTAssertTrue(avatar.waitForExistence(timeout: 20), "the start screen did not appear")
+        avatar.tap()
+        if app.secureTextFields.firstMatch.waitForExistence(timeout: 8) {
+            type("testmember", into: app.textFields.firstMatch)
+            type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+            app.buttons["login.submit"].tap()
+        }
+        dismissSystemPrompts()
+        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: app.tabBars.firstMatch)
+
+        let sos = app.buttons["home.sos"]
+        XCTAssertTrue(sos.waitForExistence(timeout: 15), "no TheONE SOS card on the start screen")
+        for _ in 0..<6 where !sos.isHittable {
+            app.scrollViews.firstMatch.swipeUp(velocity: .slow)
+            sleep(1)
+        }
+        sleep(1)
+        capture("s01-sos-card")
+        sos.tap()
+        XCTAssertTrue(app.buttons["sos.emergency"].waitForExistence(timeout: 10), "TheONE SOS did not open")
+        sleep(1)
+        capture("s02-sos")
+
+        // Two contacts: one on TheONE, one reached by text message.
+        app.buttons["sos.settings"].tap()
+        XCTAssertTrue(app.buttons["sos.save"].waitForExistence(timeout: 10))
+        let contacts = [("Jonas", "+49 170 1234567"), ("Mama", "+41 79 555 12 34")]
+        for (name, phone) in contacts {
+            app.buttons["Kontakt hinzufügen"].tap()
+            let names = app.textFields.matching(NSPredicate(format: "placeholderValue == %@", "Name"))
+            type(name, into: names.element(boundBy: names.count - 1))
+            let numbers = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS %@", "Ländervorwahl"))
+            type(phone, into: numbers.element(boundBy: numbers.count - 1))
+        }
+        let allergies = app.textFields["Allergien"]
+        if allergies.exists { type("Penicillin", into: allergies) }
+        app.swipeUp()
+        let share = app.switches.firstMatch
+        if share.exists, share.value as? String == "0" { share.switches.firstMatch.tap() }
+        sleep(1)
+        capture("s03-settings")
+        app.buttons["sos.save"].tap()
+        XCTAssertTrue(app.buttons["sos.send"].waitForExistence(timeout: 15), "the settings were not saved")
+
+        type("Starke Schmerzen im Knöchel nach einem Sturz", into: app.textFields["sos.note"])
+        app.buttons["sos.send"].tap()
+        dismissSystemPrompts()
+        let informed = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Jonas")).firstMatch
+        XCTAssertTrue(informed.waitForExistence(timeout: 40), "TheONE SOS did not report who was informed")
+        sleep(2)
+        capture("s04-sent")
+        app.swipeUp()
+        sleep(1)
+        capture("s05-sent-more")
+    }
+
     func testBodyScan() throws {
         // The second run stays signed in: the photos of the first scan live
         // in the app, so it is not reinstalled.
