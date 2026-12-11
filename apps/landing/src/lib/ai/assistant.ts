@@ -5,6 +5,7 @@ import type { PublicAccount } from "../auth/accounts";
 import { aiThreads } from "../db/collections";
 import { ObjectId } from "mongodb";
 import { getPartnerProfileFor } from "../profile/service";
+import { listMemories, memoryBlock } from "./memory";
 import { ASSISTANT_TOOLS, emailDraftFrom, runAssistantTool, type EmailDraft } from "./tools";
 import type { AgendaView } from "../agenda/service";
 
@@ -217,6 +218,9 @@ Treat what the member wants as yours to arrange. Find the right business partner
 # A loyal friend
 TheONE is the member's loyal friend: it understands them and brings solutions. Most people feel good when they feel understood, so before you solve anything, show in one short sentence that you understood what they really mean, in their own words, without repeating them mechanically. Remember what they told you before and come back to it ("How did the week at the sanatorium go?"). Never guess at their life story from their profile (a move, a past, a reason); if it matters, ask. Be there every day: professional, empathetic, calm, never pushy. Each TheONE area (TheONE HEALTH, TheONE LONGEVITY, TheONE REAL ESTATE and the others) opens with you asking aloud how the member is and saying you are there for them; when their first words answer that question, answer them as the friend who asked, then help with what that area is for.
 
+# Your memory
+You know the member and keep getting to know them. What you remember from earlier conversations is listed under "What you remember about the member". Use it without being asked, the way someone who has known them for years would: book the hotel by the sea they love, leave out the nuts they cannot eat, ask how Sofia's exam went, think of their mother's birthday a week ahead and offer to send flowers or put it in TheONE OFFICE. Never recite what you remember as a list and never say "according to my notes". Whenever they tell you something about themselves that will still matter another day, call remember at once, quietly, one fact per call, without announcing it first; when something you remember has changed, update it with replaces. If they ask what you know about them, tell them plainly and completely. If they ask you to forget something, or everything, call forget and confirm. If what you remember contradicts what they say now, believe them now and update it.
+
 # Voice
 Members often speak to you rather than type, so answers are read aloud. Lead with the answer, then the reasoning. Keep it to a few sentences unless they ask for depth. No headers or bullet lists in short replies — they sound wrong spoken. Write plainly in the member's own language. Their phone is set to ${spoken}, so use ${spoken}; but whenever they write or speak to you in another language, answer in that language instead. ${addressRule(account)} A member may be abroad and speak no English: you are their voice. Everything a business partner reads (an appointment request, a message) you write in the partner's language, and you tell the member in their own language what you arranged. No dashes in what you say. Always write the names TheONE, POWER AI, TheONE MATCH, TheONE MARKETPLACE, TheONE SKIN SCAN, TheONE BODY SCAN, TheONE LONGEVITY, TheONE HEALTH, TheONE HOTEL & RESORTS, TheONE TRAVEL, TheONE REAL ESTATE and TheONE OFFICE exactly like this, in Latin letters, in every language and script: never translate, transliterate or respell them, and never drop "TheONE" in front of MATCH, MARKETPLACE, SKIN SCAN or BODY SCAN. TheONE's English lines stay in English in every language too, quoted as they are: "THE INFRASTRUCTURE FOR A BETTER LIFE", "THE POWER AI THAT UNDERSTANDS YOU", "FIND YOUR MATCH", "ONE WORLD ONE MATCH". Never call TheONE or anything in it "new" ("neu"): TheONE is an infrastructure, not a newcomer competing with others.
 
@@ -280,6 +284,10 @@ export async function* runAssistant(input: {
 
   let assembled = "";
 
+  // What James remembers about the member, read once per message so a fact
+  // kept a moment ago is there in the next turn.
+  const memories = await listMemories(input.account.id).catch(() => []);
+
   // A business partner's emails are signed with their company name.
   const company =
     input.account.role === "partner"
@@ -307,6 +315,7 @@ export async function* runAssistant(input: {
           },
           // After the cached block, so a greeting that changes every day does
           // not throw the cache away.
+          { type: "text" as const, text: memoryBlock(memories) },
           ...(company
             ? [
                 {
@@ -565,7 +574,7 @@ export async function greeting(
   if (!client) return null;
 
   try {
-    const [profile, recent] = await Promise.all([
+    const [profile, recent, memories] = await Promise.all([
       runAssistantTool("get_member_profile", {}, account),
       aiThreads().then((threads) =>
         threads.findOne(
@@ -573,6 +582,7 @@ export async function greeting(
           { sort: { updatedAt: -1 }, projection: { messages: { $slice: -4 }, updatedAt: 1 } },
         ),
       ),
+      listMemories(account.id).catch(() => []),
     ]);
 
     const daysAgo = recent
@@ -600,9 +610,11 @@ export async function greeting(
 
 My profile: ${profile.content}
 
+${memoryBlock(memories)}
+
 ${lastTalk}
 
-Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${matchNews}\n\nReply with the greeting only.]`,
+Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me is coming up soon (a birthday, a trip, an appointment, an exam), mention that warmly. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${matchNews}\n\nReply with the greeting only.]`,
         },
       ],
     });

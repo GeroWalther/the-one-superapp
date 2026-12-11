@@ -14,6 +14,7 @@ import { offeringsForAdvice } from "../selection/service";
 import { startPropertySale, listPropertySales, startPropertySearch, PROPERTY_TYPES } from "../realestate/service";
 import { COURSE, completeLesson, courseProgress, listLongevityChecks } from "../longevity/service";
 import { getTheoneAge } from "../age/service";
+import { forget, listMemories, MEMORY_CATEGORIES, remember } from "./memory";
 import { confirmPlan, proposePlan, type PlanView } from "../plans/service";
 import {
   createAgendaItem,
@@ -108,6 +109,34 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
         city: { type: "string" },
         country: { type: "string" },
         context: { type: "string", description: "What matters to them, their situation and wishes, in their words. Replaces the old text, so keep what still holds." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "remember",
+    description:
+      "Keeps one thing the member told you that will still matter on another day: what they like and dislike, the people in their life (partner, children, parents, assistant, friends, pets) with names, allergies, diet and health matters they shared, birthdays and anniversaries, where they live and travel, their favourite hotels, restaurants and brands, their goals, their schedule and habits. One fact per call, in one short sentence in their language, written so you understand it months later (\"Ihre Tochter Sofia hat am 3. März Geburtstag.\"). Call it quietly whenever they tell you such a thing; do not ask first. When a fact you already have has changed, pass its id in replaces instead of keeping both. Never keep passwords, card or bank numbers, codes, or what they tell you about someone else in confidence.",
+    input_schema: {
+      type: "object",
+      properties: {
+        fact: { type: "string", description: "The fact in one short sentence, in the member's language." },
+        category: { type: "string", enum: MEMORY_CATEGORIES },
+        replaces: { type: "string", description: "The id of a fact you remember that this one updates. The new sentence replaces the old one, so keep in it everything that still holds (\"Ihre Tochter Sofia hat am 5. März Geburtstag.\", not only the date)." },
+      },
+      required: ["fact", "category"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "forget",
+    description:
+      "Forgets what the member asks you to forget: one fact by its id, or everything you remember about them when they ask for that (all: true). Confirm in one sentence.",
+    input_schema: {
+      type: "object",
+      properties: {
+        id: { type: "string" },
+        all: { type: "boolean" },
       },
       additionalProperties: false,
     },
@@ -1039,6 +1068,33 @@ export async function runAssistantTool(
           context: ctx ?? current.context,
         });
         return ok ? { content: "Profile updated." } : { content: "The profile could not be changed.", isError: true };
+      }
+
+      case "remember": {
+        const kept = await remember(account.id, {
+          text: String(input.fact ?? ""),
+          category: typeof input.category === "string" ? input.category : undefined,
+          replaces: typeof input.replaces === "string" ? input.replaces : undefined,
+        });
+        return kept
+          ? { content: `Kept [${kept.id}]. Say so at most once per reply, in a few words ("Das merke ich mir."), and only if it fits; never as a list.` }
+          : { content: "Nothing to keep.", isError: true };
+      }
+
+      case "forget": {
+        const gone = await forget(account.id, {
+          id: typeof input.id === "string" ? input.id : undefined,
+          all: input.all === true,
+        });
+        if (input.all === true) return { content: `Forgot everything (${gone}).` };
+        if (gone === 0) {
+          const left = await listMemories(account.id);
+          return {
+            content: `No fact with that id. What you remember now: ${JSON.stringify(left.map((m) => ({ id: m.id, text: m.text })))}`,
+            isError: true,
+          };
+        }
+        return { content: "Forgotten." };
       }
 
       case "open_in_app": {

@@ -12,6 +12,7 @@ import {
   entitlementGrants,
   longevityChecks,
   longevityCourse,
+  memberMemories,
   messages,
   plans,
   propertySales,
@@ -95,6 +96,7 @@ export async function deleteMemberAccount(accountId: string): Promise<DeleteAcco
     (await propertySearches()).deleteMany({ accountId: id }),
     (await entitlementGrants()).deleteMany({ accountId: id }),
     (await agenda()).deleteMany({ accountId: id }),
+    (await memberMemories()).deleteMany({ accountId: id }),
     (await blocks()).deleteMany({ $or: [{ blockerId: id }, { blockedId: id }] }),
     (await reports()).deleteMany({ $or: [{ reporterId: id }, { reportedId: id }] }),
     (await authTokens()).deleteMany({
