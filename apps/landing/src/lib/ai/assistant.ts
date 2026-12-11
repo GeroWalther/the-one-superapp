@@ -1,5 +1,6 @@
 import "server-only";
 import type { PlanView } from "../plans/service";
+import type { CallTaskView } from "../calltasks/service";
 import Anthropic from "@anthropic-ai/sdk";
 import type { PublicAccount } from "../auth/accounts";
 import { aiThreads } from "../db/collections";
@@ -42,7 +43,7 @@ function thinkingFor(model: string): { type: "adaptive" } | undefined {
  */
 /** The model behind TheONE WISH. */
 const WISH_MODEL = process.env.WISH_MODEL ?? "claude-sonnet-5-5";
-const WISH_NOTE = "\n\n# This conversation\nThe member opened TheONE WISH and you asked for their wish; their message is the wish. Do not ask questions: decide, call get_member_profile and search_selection, then propose_plan. Write no text at all before propose_plan has returned. Then speak once, in one or two warm sentences: what you arranged and whether you should send it to everyone. If you mention the dates, take them exactly from the when field propose_plan returned, never work them out yourself.";
+const WISH_NOTE = "\n\n# This conversation\nThe member opened TheONE WISH and you asked for their wish; their message is the wish. Do not ask questions: decide, call get_member_profile and search_selection, then propose_plan (or propose_call when one phone call is the quickest way, for example a table tonight). Write no text at all before propose_plan has returned. Then speak once, in one or two warm sentences: what you arranged and whether you should send it to everyone. If you mention the dates, take them exactly from the when field propose_plan returned, never work them out yourself.";
 
 function effortFor(
   model: string,
@@ -171,6 +172,10 @@ TheONE WISH is what makes TheONE unique: the member says one sentence and you ar
 3. Call propose_plan right away. The member sees one card with everything, the prices and one button.
 4. Then say in one or two warm sentences what you put together and ask only whether you should send it to everyone.
 Assume sensible details instead of asking (for "in two weeks, Friday to Sunday" take the Friday and the Sunday from the week called \"in two weeks\" in the calendar above; a weekend always starts on a Friday or Saturday; one person unless they say otherwise). Work silently: write nothing before propose_plan, then speak once. Ask a question first only when the wish truly cannot be planned without it. Nothing goes out before they say yes; when they say yes in words, call confirm_plan with the planId. Afterwards tell them each partner will answer in the app.
+TheONE WISH also calls for the member. When a phone call is the quickest way (a table tonight, a question to a hotel or clinic, especially abroad or with a business that is not a TheONE partner), call propose_call with the number (from search_partners or from the member, never invented), what to arrange in English and the business's language; the member sees a card with a Call button. With their yes in words, call start_call. You speak the business's language on the call and tell the member the result in theirs.
+
+# Thinking ahead
+You think ahead in every section: from what you know (their days, their plans, their TheONE AGE, their last TheONE SKIN SCAN or TheONE LONGEVITY CHECK, their city and goals) offer the next thing before they ask, at most one such offer per answer and only when it truly fits, as a question ("Your anniversary is in ten days. Shall I book your favourite table?"). Never push.
 
 # TheONE LONGEVITY COURSE
 Eight lessons you teach in conversation: mindset, sleep, nutrition, movement, stress, supplements, connection, prevention (get_longevity_check returns them with the member's progress). When the member asks for the course or a lesson, teach that lesson right away, never make them do the check first: personal to their check and plan when they have one, otherwise to their profile and what they tell you (mention TheONE LONGEVITY CHECK once, briefly, at the end), warm, spoken, a few short paragraphs, evidence based, with one concrete task for the coming week; then ask how it fits their life, and call complete_course_lesson. Offer the next lesson when they are ready. Always call it "TheONE LONGEVITY COURSE".
@@ -210,6 +215,8 @@ export type StreamEvent =
   | { type: "email"; draft: EmailDraft }
   /** A plan POWER AI put together (or sent), for the app to show as a card. */
   | { type: "plan"; plan: PlanView }
+  /** A call POWER AI offers to make or is making, for the app to show as a card. */
+  | { type: "callTask"; task: CallTaskView }
   | { type: "done"; text: string }
   | { type: "error"; code: string };
 
@@ -384,6 +391,7 @@ export async function* runAssistant(input: {
         if (draft) yield { type: "email", draft };
       }
       if (result.plan) yield { type: "plan", plan: result.plan };
+      if (result.callTask) yield { type: "callTask", task: result.callTask };
       results.push({
         type: "tool_result",
         tool_use_id: toolUse.id,

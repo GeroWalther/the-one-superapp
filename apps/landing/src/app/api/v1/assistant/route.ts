@@ -91,6 +91,9 @@ export async function POST(request: Request) {
             const d = event.draft;
             drafted = `\n\n[Email draft shown to the member as a card]\nTo: ${d.toName ?? ""}${d.toEmail ? ` <${d.toEmail}>` : ""}\nSubject: ${d.subject}\n\n${d.body}`;
           }
+          if (event.type === "callTask") {
+            planned = `\n\n[Call card shown to the member: callId ${event.task.id}, ${event.task.business}, status ${event.task.status}]`;
+          }
           if (event.type === "plan") {
             planned = `\n\n[Plan shown to the member as a card: planId ${event.plan.id}, status ${event.plan.status}]`;
           }

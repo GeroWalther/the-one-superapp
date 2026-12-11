@@ -28,6 +28,9 @@ struct SelectionView: View {
                     // Every area begins with POWER AI asking, aloud.
                     opener
 
+                    // What TheONE POWER AI has thought of for this area.
+                    ForesightLine(section: area.foresightSection)
+
                     if area == .longevity {
                         longevityCheckCard
                         courseCard

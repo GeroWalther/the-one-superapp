@@ -89,6 +89,10 @@ struct AssistantTurn: Identifiable, Sendable, Hashable {
     var plan: AssistantPlan?
     /// The plan's one tap is on its way.
     var planSending = false
+    /// A call TheONE POWER AI offers to make or is making, shown as a card.
+    var callTask: CallTask?
+    /// The call's one tap is on its way.
+    var callStarting = false
 
     enum Role: Sendable, Hashable { case user, assistant }
 }

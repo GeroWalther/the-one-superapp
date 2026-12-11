@@ -6,6 +6,9 @@ struct ProfileView: View {
     @State private var loadingTip = false
     @State private var profile: MemberProfile?
     @State private var editing = false
+    @State private var sosSettings = false
+    @State private var importantDays = false
+    @State private var sosModel = SOSModel()
 
     private let accountURL = URL(string: "https://theone-superapp.vercel.app/en/account")!
 
@@ -98,6 +101,14 @@ struct ProfileView: View {
                             .glassCard()
                         }
 
+                        // What TheONE POWER AI keeps in mind, and who TheONE SOS tells.
+                        Button { importantDays = true } label: { Text(tr("Important days")) }
+                            .buttonStyle(GhostButtonStyle())
+                            .accessibilityIdentifier("profile.days")
+                        Button { sosSettings = true } label: { Text(tr("TheONE SOS: emergency contacts and health card")) }
+                            .buttonStyle(GhostButtonStyle())
+                            .accessibilityIdentifier("profile.sos")
+
                         // Billing and Stripe's own flows stay on the web, where
                         // they already exist.
                         Link(destination: accountURL) {
@@ -127,6 +138,8 @@ struct ProfileView: View {
             await loadTip()
             await loadProfile()
         }
+        .sheet(isPresented: $sosSettings) { SOSSettingsView(model: sosModel) }
+        .sheet(isPresented: $importantDays) { ImportantDatesView() }
         .sheet(isPresented: $editing) {
             if let profile {
                 EditProfileView(initial: profile) { updated in

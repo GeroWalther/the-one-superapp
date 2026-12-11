@@ -5,6 +5,7 @@ import { appointmentRequests, partnerProfiles } from "../db/collections";
 import type { PublicAccount } from "../auth/accounts";
 import { getPartner, searchPartners, setSaved } from "../api/partners";
 import { getMemberProfile } from "../profile/service";
+import { proposeCall, startCall, type CallTaskView } from "../calltasks/service";
 import { openConversation, sendMessage } from "../api/chat";
 import { listSkinScans } from "../skin/service";
 import { offeringsForAdvice } from "../selection/service";
@@ -272,6 +273,32 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
     },
   },
   {
+    name: "propose_call",
+    description:
+      "TheONE WISH calls for the member: shows a card offering that TheONE POWER AI phones a business for them (a restaurant table, a hotel question, a clinic appointment, an opening time), in the business's own language. Use it when a call is the fastest way, especially abroad or when the business is not a TheONE partner. Take the number from search_partners (contactPhone) or from the member; never invent a number, ask the member for it when you have none. Nothing is dialled by this tool: the member taps Call or says yes. Call it straight away without announcing it first.",
+    input_schema: {
+      type: "object",
+      properties: {
+        business: { type: "string", description: "Who to call, as the member reads it (\"Restaurant Sushi Saito\")." },
+        phone: { type: "string", description: "The number with country code, e.g. +81 3 1234 5678." },
+        task: { type: "string", description: "In English, exactly what to ask and arrange on the call: what, when, how many people, preferences, acceptable alternatives." },
+        language: { type: "string", description: "Language tag of the business, e.g. ja, de, fr, en, ar." },
+      },
+      required: ["business", "phone", "task", "language"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "start_call",
+    description: "Places the call from propose_call. Only after the member clearly said yes to it in this conversation; the member can also tap Call on the card.",
+    input_schema: {
+      type: "object",
+      properties: { callId: { type: "string" } },
+      required: ["callId"],
+      additionalProperties: false,
+    },
+  },
+  {
     name: "draft_email",
     description:
       "Show the member an email you wrote for them, as a card they can edit and then send from their own phone with their own email address. Call it whenever the member asks you to write, answer, reply to or send an email to anyone, straight away and without announcing it first. You never send it yourself: the member reads it, changes it if they like, and sends it. Write it in their voice and sign it with their first name. Write it in the language the recipient reads; when you do not know, use the member's language. If the member wants changes, call this tool again with the full revised email.",
@@ -331,6 +358,8 @@ export type ToolResult = {
   isError?: boolean;
   /** A plan for the app to show as a card (propose_plan, confirm_plan). */
   plan?: PlanView;
+  /** A call TheONE POWER AI offers to make or is making (propose_call, start_call). */
+  callTask?: CallTaskView;
 };
 
 /** Partner countries whose businesses read German; everyone else gets English. */
@@ -650,6 +679,37 @@ export async function runAssistantTool(
           }),
           plan: outcome.plan,
         };
+      }
+
+      case "propose_call": {
+        const outcome = await proposeCall({
+          account,
+          business: input.business,
+          phone: input.phone,
+          task: input.task,
+          language: input.language,
+        });
+        if (!outcome.ok) return { content: outcome.message, isError: true };
+        return {
+          content: JSON.stringify({
+            shown: true,
+            callId: outcome.task.id,
+            note: "The member now sees a card with the business, the number and a Call button. In one short sentence say you can call for them right now in the business's language and ask whether you should. If they say yes in words, call start_call with this callId.",
+          }),
+          callTask: outcome.task,
+        };
+      }
+
+      case "start_call": {
+        const task = await startCall(account, String(input.callId ?? ""));
+        if (!task) return { content: "No such call. Use the callId from propose_call.", isError: true };
+        const said =
+          task.status === "calling"
+            ? "Calling now. The member sees the result on the card in a moment; tell them you are on the phone for them."
+            : task.status === "not_configured"
+              ? "Calls by TheONE POWER AI are not switched on yet on this server. Tell the member kindly and offer the number so they can call, or another way."
+              : "The call could not be placed. Tell the member kindly and offer the number so they can call.";
+        return { content: said, callTask: task };
       }
 
       case "confirm_plan": {

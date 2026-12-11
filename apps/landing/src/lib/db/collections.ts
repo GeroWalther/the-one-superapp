@@ -114,10 +114,35 @@ export type AccountDoc = {
    * their original enrolment answers.
    */
   profile?: MemberProfile;
+  /** TheONE SOS: who to tell and what a doctor may see in an emergency. */
+  sos?: SosSettings;
+  /** Days TheONE POWER AI keeps in mind to think ahead (anniversary, birthdays). */
+  importantDates?: ImportantDate[];
 
   createdAt: Date;
   updatedAt: Date;
   lastLoginAt: Date | null;
+};
+
+export type SosContact = { name: string; phone: string };
+
+export type SosSettings = {
+  contacts: SosContact[];
+  /** Shared with the doctor only when `shareHealth` is on. */
+  health: {
+    allergies: string;
+    medications: string;
+    conditions: string;
+    bloodType: string;
+  };
+  shareHealth: boolean;
+  updatedAt: Date;
+};
+
+export type ImportantDate = {
+  label: string;
+  /** "MM-DD" for every year, or "YYYY-MM-DD" for once. */
+  date: string;
 };
 
 export type MemberProfile = {
@@ -472,6 +497,46 @@ export type CallDoc = {
   endedAt: Date | null;
 };
 
+/** One TheONE SOS: where the member was, who was reached. */
+export type SosDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  latitude: number | null;
+  longitude: number | null;
+  city: string | null;
+  country: string | null;
+  note: string;
+  clinicPartnerId: ObjectId | null;
+  conversationIds: ObjectId[];
+  notifiedAccountIds: ObjectId[];
+  createdAt: Date;
+};
+
+/** TheONE POWER AI's thoughts ahead for one member, one language, one day. */
+export type ForesightDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  language: string;
+  day: string;
+  items: { section: string; text: string; prompt: string }[];
+  createdAt: Date;
+};
+
+/** A call TheONE POWER AI makes for the member (TheONE WISH). */
+export type CallTaskDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  business: string;
+  phone: string;
+  task: string;
+  language: string;
+  status: "proposed" | "calling" | "done" | "failed" | "not_configured";
+  providerId: string | null;
+  outcome: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 /** How far a member is in TheONE LONGEVITY COURSE: lesson keys done. */
 export type LongevityCourseDoc = {
   _id: ObjectId;
@@ -600,6 +665,12 @@ async function ensureIndexes(): Promise<void> {
   const db = await getDb();
 
   await Promise.all([
+    db.collection<SosDoc>("sosEvents").createIndexes([{ key: { accountId: 1, createdAt: -1 } }]),
+    db.collection<ForesightDoc>("foresight").createIndexes([
+      { key: { accountId: 1, language: 1, day: 1 }, unique: true },
+      { key: { createdAt: 1 }, expireAfterSeconds: 60 * 60 * 24 * 7 },
+    ]),
+    db.collection<CallTaskDoc>("callTasks").createIndexes([{ key: { accountId: 1, createdAt: -1 } }]),
     db.collection<ApplicationDoc>("applications").createIndexes([
       { key: { status: 1, createdAt: -1 } },
       { key: { email: 1 } },
@@ -742,6 +813,9 @@ export const longevityCourse = () => collection<LongevityCourseDoc>("longevityCo
 export const theoneAge = () => collection<TheoneAgeDoc>("theoneAge");
 export const plans = () => collection<PlanDoc>("plans");
 export const calls = () => collection<CallDoc>("calls");
+export const sosEvents = () => collection<SosDoc>("sosEvents");
+export const foresight = () => collection<ForesightDoc>("foresight");
+export const callTasks = () => collection<CallTaskDoc>("callTasks");
 export const propertySales = () => collection<PropertySaleDoc>("propertySales");
 export const propertySearches = () => collection<PropertySearchDoc>("propertySearches");
 export const matchProfiles = () => collection<MatchProfileDoc>("matchProfiles");

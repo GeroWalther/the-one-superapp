@@ -13,7 +13,7 @@ final class TheONEUITests: XCTestCase {
         app = XCUIApplication()
         // The app follows the phone's language. MATCH is checked as a German
         // phone, the Japanese walkthrough as a Japanese one, the rest as is.
-        if name.contains("testMatchFlow") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testCallSignIn") || name.contains("testOneSentencePlan") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
+        if name.contains("testMatchFlow") || name.contains("testWeather") || name.contains("testBoutiqueBeauty5") || name.contains("testPowerAIEmail") || name.contains("testSkinAnalysis") || name.contains("testSelection") || name.contains("testHomeFunctions") || name.contains("testLongevityCheck") || name.contains("testTheONEAge") || name.contains("testCallSignIn") || name.contains("testOneSentencePlan") || name.contains("testSOSAndForesight") || name.contains("testRealEstate") || name.contains("testBeauty5") || name.contains("testPersonalCare") || name.contains("testSelectionBrands") || name.contains("testPowerAIEmail") {
             app.launchArguments += ["-AppleLanguages", "(de)", "-AppleLocale", "de_DE"]
         } else if name.contains("testJapaneseMember") || name.contains("testLiveInterpreter") {
             app.launchArguments += ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
@@ -290,6 +290,41 @@ final class TheONEUITests: XCTestCase {
         let error = app.staticTexts["Those details do not match an account."]
         XCTAssertTrue(error.waitForExistence(timeout: 20), "no error shown for a bad password")
         capture("09-login-error")
+    }
+
+    /// TheONE POWER AI thinks ahead on the start screen, and TheONE SOS opens
+    /// with the emergency number first. Sends no SOS: nothing reaches a clinic.
+    func testSOSAndForesight() throws {
+        assertOnLoginScreen()
+        type("testmember", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: app.navigationBars.firstMatch)
+
+        let foresight = app.otherElements["home.foresight"].exists ? app.otherElements["home.foresight"] : app.descendants(matching: .any)["home.foresight"]
+        XCTAssertTrue(foresight.waitForExistence(timeout: 60), "TheONE POWER AI did not think ahead on the start screen")
+        sleep(2)
+        app.swipeUp()
+        sleep(1)
+        capture("s01-thinks-ahead")
+        app.swipeUp()
+        sleep(1)
+        capture("s02-sos-card")
+
+        let sos = app.buttons["home.sos"]
+        for _ in 0..<4 where !sos.isHittable { app.swipeUp() }
+        sos.tap()
+        XCTAssertTrue(app.buttons["sos.emergency"].waitForExistence(timeout: 10), "TheONE SOS did not open")
+        sleep(1)
+        capture("s03-sos")
+
+        app.buttons["sos.settings"].tap()
+        XCTAssertTrue(app.buttons["sos.save"].waitForExistence(timeout: 10))
+        sleep(1)
+        capture("s04-sos-settings")
     }
 
     /// TheONE MATCH from the empty state to a match: profile, one

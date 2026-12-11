@@ -18,6 +18,7 @@ struct HomeView: View {
         case skin
         case age
         case wish
+        case sos
     }
 
     @State private var showLogin = false
@@ -26,6 +27,8 @@ struct HomeView: View {
     @State private var skinCover = false
     @State private var ageCover = false
     @State private var age = TheONEAgeModel()
+    @State private var sosCover = false
+    private let foresight = ForesightModel.shared
     /// The member area shown over the start screen, opened on this tab.
     @State private var destination: MainTabs.Tab?
     /// Where a tap made while signed out was headed, once the sign-in is done.
@@ -87,6 +90,13 @@ struct HomeView: View {
                             .accessibilityIdentifier("home.greeting")
                     }
 
+                    // TheONE POWER AI thinks ahead: what it offers before the member asks.
+                    if session.account != nil {
+                        ForesightCard(model: foresight) { item in greeter.talk(item.prompt) }
+                            .padding(.horizontal, 20)
+                            .padding(.top, 22)
+                    }
+
                     // The weather where the member is, and what to wear.
                     if session.account != nil {
                         WeatherCard(model: weather)
@@ -108,6 +118,13 @@ struct HomeView: View {
                             .padding(.top, 12)
                     }
 
+                    // TheONE SOS: help anywhere in the world, in the member's language.
+                    if session.account != nil {
+                        TheONESOSCard { open(.sos) }
+                            .padding(.horizontal, 20)
+                            .padding(.top, 12)
+                    }
+
                     functions
                         .padding(.top, 30)
 
@@ -125,6 +142,9 @@ struct HomeView: View {
                     greeter.talk(tr("I have just done my TheONE SKIN SCAN. What do you recommend for me?"))
                 }
             }
+            .fullScreenCover(isPresented: $sosCover) {
+                SOSView()
+            }
             .fullScreenCover(isPresented: $ageCover, onDismiss: { Task { await age.load() } }) {
                 TheONEAgeView(model: age) { words in greeter.talk(words) }
             }
@@ -133,7 +153,8 @@ struct HomeView: View {
                 if session.account != nil {
                     async let forecast: Void = weather.load()
                     async let biological: Void = age.load()
-                    _ = await (forecast, biological)
+                    async let ahead: Void = foresight.load()
+                    _ = await (forecast, biological, ahead)
                 }
             }
             .animation(.easeIn(duration: 0.6), value: greeter.text)
@@ -180,6 +201,7 @@ struct HomeView: View {
                 areaCover = nil
                 skinCover = false
                 ageCover = false
+                sosCover = false
             }
         }
     }
@@ -240,6 +262,7 @@ struct HomeView: View {
         areaCover = nil
         skinCover = false
         ageCover = false
+        sosCover = false
         Task {
             try? await Task.sleep(for: .milliseconds(450))
             destination = .assistant
@@ -253,6 +276,7 @@ struct HomeView: View {
         case .area(let area): areaCover = area
         case .skin: skinCover = true
         case .age: ageCover = true
+        case .sos: sosCover = true
         case .wish:
             // POWER AI asks, aloud and in writing; the member answers in one sentence.
             greeter.say(TheONEWishCard.question)

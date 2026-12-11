@@ -94,6 +94,13 @@ final class AssistantModel {
                         turns[replyIndex].plan = plan
                     }
 
+                case "callTask":
+                    // TheONE WISH calls for the member: the call as a card.
+                    if let object = event["task"], let task = CallTask.from(object) {
+                        turns[replyIndex].callTask = task
+                        if task.status == "calling" { followCall(task.id) }
+                    }
+
                 case "done":
                     turns[replyIndex].runningTool = nil
                     if speakReplies {
@@ -137,6 +144,40 @@ final class AssistantModel {
                 ? tr("Your email is on its way.")
                 : String(format: tr("Your email to %@ is on its way."), name)
         ))
+    }
+
+    /// The member's one tap: TheONE POWER AI phones the business.
+    func startCall(_ turnID: UUID) async {
+        guard let index = turns.firstIndex(where: { $0.id == turnID }),
+              let task = turns[index].callTask, !turns[index].callStarting
+        else { return }
+        turns[index].callStarting = true
+        struct Response: Decodable { let task: CallTask }
+        do {
+            let response: Response = try await APIClient.shared.send("/calltasks/\(task.id)/start", method: "POST")
+            if let i = turns.firstIndex(where: { $0.id == turnID }) {
+                turns[i].callTask = response.task
+                turns[i].callStarting = false
+            }
+            if response.task.status == "calling" { followCall(response.task.id) }
+        } catch {
+            if let i = turns.firstIndex(where: { $0.id == turnID }) { turns[i].callStarting = false }
+            self.error = (error as? APIError)?.errorDescription ?? tr("Something went wrong. Please try again.")
+        }
+    }
+
+    /// Asks every few seconds how the call went, until it is over (ten minutes at most).
+    private func followCall(_ id: String) {
+        Task {
+            struct Response: Decodable { let task: CallTask }
+            let language = MemberLanguage.tag.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "en"
+            for _ in 0..<150 {
+                try? await Task.sleep(for: .seconds(4))
+                guard let response: Response = try? await APIClient.shared.send("/calltasks/\(id)?language=\(language)") else { continue }
+                if let i = turns.firstIndex(where: { $0.callTask?.id == id }) { turns[i].callTask = response.task }
+                if response.task.status != "calling" { return }
+            }
+        }
     }
 
     /// The member's one tap: the plan goes to every partner at once.
@@ -316,7 +357,8 @@ struct AssistantView: View {
                             turn: turn,
                             onChangeEmail: changeEmail,
                             onOpenEmail: { openEmail(turn) },
-                            onConfirmPlan: { Task { await model.confirmPlan(turn.id) } }
+                            onConfirmPlan: { Task { await model.confirmPlan(turn.id) } },
+                            onStartCall: { Task { await model.startCall(turn.id) } }
                         )
                         .id(turn.id)
                     }
@@ -471,6 +513,7 @@ private struct TurnBubble: View {
     var onChangeEmail: () -> Void = {}
     var onOpenEmail: () -> Void = {}
     var onConfirmPlan: () -> Void = {}
+    var onStartCall: () -> Void = {}
 
     var body: some View {
         VStack(alignment: turn.role == .user ? .trailing : .leading, spacing: 6) {
@@ -512,6 +555,10 @@ private struct TurnBubble: View {
             if let plan = turn.plan {
                 PlanCard(plan: plan, sending: turn.planSending, onConfirm: onConfirmPlan)
             }
+
+            if let task = turn.callTask {
+                CallTaskCard(task: task, starting: turn.callStarting, onCall: onStartCall)
+            }
         }
         .frame(maxWidth: .infinity, alignment: turn.role == .user ? .trailing : .leading)
     }
@@ -527,6 +574,7 @@ private struct TurnBubble: View {
         case "search_selection": "Choosing the best for you…"
         case "propose_plan": "Putting your plan together…"
         case "confirm_plan": "Sending your plan…"
+        case "propose_call", "start_call": "Preparing the call…"
         default: "Working…"
         }
     }
