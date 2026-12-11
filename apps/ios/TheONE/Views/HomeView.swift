@@ -248,15 +248,14 @@ private struct SOSBar: View {
                     .foregroundStyle(Self.bordeaux)
                     .frame(width: 44, height: 44)
                     .background(Circle().fill(.white))
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: "TheONE SOS")
                         .font(.theone(16, weight: .semibold))
                         .tracking(0.8)
                     Text(verbatim: "Help anywhere in the world. In your language.") // always in English
-                        .font(.theone(12.5))
-                        .opacity(0.9)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .font(.theone(15, weight: .medium))
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .foregroundStyle(.white)
                 Spacer(minLength: 0)
