@@ -605,6 +605,30 @@ export type PageViewDoc = {
  * time ("task"). Times are stored as instants; `timeZone` is where the member
  * meant them, so "10:00" stays 10:00 for them wherever the server runs.
  */
+/**
+ * James's memory: one thing a member told him that still matters later (a
+ * preference, a person, an allergy, a date). He keeps it, uses it in every
+ * conversation, and forgets it when they ask.
+ */
+export type MemoryCategory =
+  | "preference"
+  | "person"
+  | "health"
+  | "date"
+  | "place"
+  | "goal"
+  | "other";
+
+export type MemberMemoryDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  /** The fact in one short sentence, in the member's language. */
+  text: string;
+  category: MemoryCategory;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 export type AgendaKind = "event" | "task";
 
 export type AgendaItemDoc = {
@@ -803,6 +827,8 @@ async function ensureIndexes(): Promise<void> {
       { key: { published: 1, concerns: 1 } },
     ]),
 
+    db.collection<MemberMemoryDoc>("memberMemories").createIndex({ accountId: 1, updatedAt: -1 }),
+
     db.collection<AgendaItemDoc>("agenda").createIndexes([
       { key: { accountId: 1, kind: 1, startsAt: 1 } },
       { key: { accountId: 1, done: 1 } },
@@ -868,5 +894,6 @@ export const appointmentRequests = () =>
 export const refreshTokens = () => collection<RefreshTokenDoc>("refreshTokens");
 export const pageViews = () => collection<PageViewDoc>("pageViews");
 export const agenda = () => collection<AgendaItemDoc>("agenda");
+export const memberMemories = () => collection<MemberMemoryDoc>("memberMemories");
 export const blocks = () => collection<BlockDoc>("blocks");
 export const reports = () => collection<ReportDoc>("reports");
