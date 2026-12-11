@@ -815,9 +815,11 @@ final class TheONEUITests: XCTestCase {
         // Two contacts: one on TheONE, one reached by text message.
         app.buttons["sos.settings"].tap()
         XCTAssertTrue(app.buttons["sos.save"].waitForExistence(timeout: 10))
-        let contacts = [("Jonas", "+49 170 1234567"), ("Mama", "+41 79 555 12 34")]
+        let contacts = [("Jonas", "00491701234567"), ("Mama", "0041795551234")]
         for (name, phone) in contacts {
-            app.buttons["Kontakt hinzufügen"].tap()
+            let add = app.buttons["sos.addContact"]
+            XCTAssertTrue(add.waitForExistence(timeout: 10), "no add contact button")
+            add.tap()
             let names = app.textFields.matching(NSPredicate(format: "placeholderValue == %@", "Name"))
             type(name, into: names.element(boundBy: names.count - 1))
             let numbers = app.textFields.matching(NSPredicate(format: "placeholderValue CONTAINS %@", "Ländervorwahl"))
@@ -831,9 +833,17 @@ final class TheONEUITests: XCTestCase {
         sleep(1)
         capture("s03-settings")
         app.buttons["sos.save"].tap()
+        sleep(3)
+        capture("s03b-after-save")
         XCTAssertTrue(app.buttons["sos.send"].waitForExistence(timeout: 15), "the settings were not saved")
 
-        type("Starke Schmerzen im Knöchel nach einem Sturz", into: app.textFields["sos.note"])
+        sleep(2)
+        let note = app.textFields["sos.note"]
+        note.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(1)
+        app.typeText("Starke Schmerzen im Knöchel nach einem Sturz")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+        sleep(1)
         app.buttons["sos.send"].tap()
         dismissSystemPrompts()
         let informed = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Jonas")).firstMatch

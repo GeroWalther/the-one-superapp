@@ -6,9 +6,18 @@ import SwiftUI
 
 struct SOSSettings: Codable, Sendable, Equatable {
     struct Contact: Codable, Sendable, Equatable, Identifiable {
+        /// Stable while typing: a row keyed by its text would be rebuilt on
+        /// every keystroke and lose the keyboard.
+        var id = UUID()
         var name: String
         var phone: String
-        var id: String { name + phone }
+
+        init(name: String, phone: String) {
+            self.name = name
+            self.phone = phone
+        }
+
+        private enum CodingKeys: String, CodingKey { case name, phone }
     }
     struct Health: Codable, Sendable, Equatable {
         var allergies = ""
@@ -425,6 +434,7 @@ struct SOSSettingsView: View {
                     .onDelete { model.settings.contacts.remove(atOffsets: $0) }
                     if model.settings.contacts.count < 3 {
                         Button(tr("Add contact")) { model.settings.contacts.append(.init(name: "", phone: "")) }
+                            .accessibilityIdentifier("sos.addContact")
                     }
                 } header: {
                     Text(tr("Emergency contacts"))
@@ -444,11 +454,12 @@ struct SOSSettingsView: View {
                     Text(tr("Only shared when you send TheONE SOS and this switch is on."))
                 }
 
-                if let error = model.error {
-                    Text(error).foregroundStyle(.red)
-                }
             }
             .navigationTitle(Text(verbatim: "TheONE SOS"))
+            // Shown above the keyboard, so a wrong number is never missed.
+            .alert(model.error ?? "", isPresented: Binding(get: { model.error != nil }, set: { if !$0 { model.error = nil } })) {
+                Button(tr("OK"), role: .cancel) {}
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(tr("Cancel")) { dismiss() } }
