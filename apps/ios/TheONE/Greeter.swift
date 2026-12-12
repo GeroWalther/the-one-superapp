@@ -55,7 +55,7 @@ final class Greeter {
         switch await fetch(hour: hour, matches: matches.map(\.firstName)) {
         case .first?:
             // The very first sign-in: James welcomes the member, once.
-            words = Self.welcome(partner: account.role == "partner")
+            words = Self.welcome()
             if !matches.isEmpty { words += " " + Self.matchNews(matches) }
         case .words(let fetched)?:
             words = fetched
@@ -143,13 +143,12 @@ final class Greeter {
         case words(String)
     }
 
-    /// Said once, at the member's very first sign-in: the welcome, then
-    /// James asks what he can do ("Was kann ich für dich tun?", business
-    /// partners "Was kann ich für Sie tun?").
-    static func welcome(partner: Bool) -> String {
-        partner
-            ? tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am at your service.") + " " + tr("How may I help you?")
-            : tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am here for you.") + " " + tr("What can I do for you?")
+    /// Said once, at the very first sign-in: the welcome, then James asks
+    /// what he can do. Always in the familiar form ("du"), for members and
+    /// business partners alike, so it feels personal from the first word
+    /// (owner's choice, 12 Dec 2026).
+    static func welcome() -> String {
+        tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am here for you.") + " " + tr("What can I do for you?")
     }
 
     private func fetch(hour: Int, matches: [String]) async -> Hello? {
