@@ -160,12 +160,14 @@ final class SpeechController: NSObject {
     private var currentTurn: UUID?
     private var player: AVAudioPlayer?
 
-    /// POWER AI's voice from the server, or nil after a few seconds without it.
+    /// James' voice from the server, or nil when it does not come within 30 s.
     private static func cloudVoice(for text: String, speaker: String) async -> Data? {
         guard await APIClient.shared.hasSession else { return nil }
         return await withTaskGroup(of: Data?.self) { group in
             group.addTask { try? await APIClient.shared.sendRaw("/voice/speak", method: "POST", body: ["text": text, "speaker": speaker]) }
-            group.addTask { try? await Task.sleep(for: .seconds(8)); return nil }
+            // James' warm voice takes about 9 s for a long reply: the reply is
+            // already on screen, so waiting for his voice beats the phone's.
+            group.addTask { try? await Task.sleep(for: .seconds(30)); return nil }
             let first = await group.next() ?? nil
             group.cancelAll()
             return first
