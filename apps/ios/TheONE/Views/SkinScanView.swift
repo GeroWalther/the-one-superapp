@@ -130,8 +130,13 @@ struct SkinScanView: View {
                 }
                 Ellipse().stroke(Theme.aqua, style: StrokeStyle(lineWidth: 2, dash: [6, 6]))
             }
-            .frame(width: 260, height: 340)
-            .padding(.top, 24)
+            // As large as the screen allows (owner, 2026-12-12): the face
+            // fills more of the picture, so the skin is read in more detail.
+            .aspectRatio(0.77, contentMode: .fit)
+            .frame(maxWidth: 340, maxHeight: 442)
+            .padding(.horizontal, 24)
+            .padding(.top, 12)
+            .layoutPriority(1)
 
             Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
                 .font(.theone(14))
@@ -173,13 +178,13 @@ struct SkinScanView: View {
                     Image(uiImage: photo)
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 220, height: 290)
+                        .frame(width: 300, height: 390)
                         .clipShape(Ellipse())
                 }
                 ScanRing()
-                    .frame(width: 244, height: 314)
+                    .frame(width: 324, height: 414)
             }
-            .padding(.top, 40)
+            .padding(.top, 24)
 
             Text(tr("POWER AI is scanning your skin…"))
                 .font(.theoneHeading(17))
