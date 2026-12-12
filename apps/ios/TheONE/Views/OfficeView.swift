@@ -107,10 +107,22 @@ struct OfficeView: View {
                 .font(.theone(11.5, weight: .semibold))
                 .tracking(1.6)
                 .foregroundStyle(Theme.petrolLight)
-            Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
-                .font(.theone(16, weight: .medium))
-                .foregroundStyle(Theme.heading)
-                .fixedSize(horizontal: false, vertical: true)
+            // Joana's face beside her, from TheONE's own photo of the woman
+            // with the app (owner, 2026-12-12).
+            HStack(alignment: .center, spacing: 12) {
+                Image("JoanaPortrait")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 58, height: 58)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Theme.aqua.opacity(0.55), lineWidth: 1.5))
+                    .shadow(color: Theme.petrolDeep.opacity(0.18), radius: 5, y: 2)
+                    .accessibilityHidden(true)
+                Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
+                    .font(.theone(16, weight: .medium))
+                    .foregroundStyle(Theme.heading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Text(tr("Just say it: \"Remind me on Friday to call the tax adviser.\" Everything also appears in your iPhone calendar."))
                 .font(.theone(13.5))
                 .foregroundStyle(Theme.inkSoft)
