@@ -1,7 +1,7 @@
 import SwiftUI
 import Charts
 
-/// Health overview in TheONE LONGEVITY: the member's health at a glance, like Apple
+/// TheONE HEALTH in TheONE LONGEVITY: the member's health at a glance, like Apple
 /// Health, in TheONE's design. Read from Apple Health with their permission.
 struct HealthOverviewView: View {
     @Environment(Greeter.self) private var greeter
@@ -18,7 +18,7 @@ struct HealthOverviewView: View {
                 } else if loading && data.isEmpty {
                     ProgressView().tint(Theme.aqua).frame(maxWidth: .infinity).padding(.top, 60)
                 } else if data.values.allSatisfy(\.isEmpty) {
-                    Text(tr("No data from Apple Health yet. Check in the Health app under Sharing, Apps, TheONE that reading is allowed."))
+                    Text(tr("No values yet. In the Health app on your iPhone, check under Sharing, Apps, TheONE that reading is allowed."))
                         .font(.theone(15))
                         .foregroundStyle(Theme.inkSoft)
                         .glassCard()
@@ -29,7 +29,7 @@ struct HealthOverviewView: View {
                         }
                     }
                     Button {
-                        greeter.talk(tr("How are my health values from Apple Health? What should I improve?"))
+                        greeter.talk(tr("How are my values in TheONE HEALTH? What should I improve?"))
                     } label: {
                         Label(tr("Talk it through with James"), systemImage: "bubble.left.and.text.bubble.right")
                             .font(.theone(15, weight: .medium))
@@ -49,7 +49,7 @@ struct HealthOverviewView: View {
             .padding(20)
         }
         .background(HomeBackground())
-        .navigationTitle(tr("Health overview"))
+        .navigationTitle(Text(verbatim: "TheONE HEALTH"))
         .navigationBarTitleDisplayMode(.inline)
         .task { if connected { await refresh() } }
         .refreshable { if connected { await refresh() } }
@@ -74,7 +74,7 @@ struct HealthOverviewView: View {
             Text(tr("Your health at a glance"))
                 .font(.theoneHeading(21))
                 .foregroundStyle(Theme.heading)
-            Text(tr("Steps, sleep, resting heart rate, heart rate variability, VO2max, energy and weight from your iPhone and Apple Watch, in one place. TheONE POWER AI coaches you with your real values."))
+            Text(tr("Steps, sleep, resting heart rate, heart rate variability, VO2max, energy and weight from your iPhone and Watch, in one place. TheONE POWER AI coaches you with your real values."))
                 .font(.theone(15))
                 .foregroundStyle(Theme.ink)
             Text(tr("Only averages reach TheONE, single measurements stay on your iPhone. Never used for advertising."))
@@ -88,7 +88,7 @@ struct HealthOverviewView: View {
                     }
                 }
             } label: {
-                Label(tr("Connect Apple Health"), systemImage: "heart.fill")
+                Label(tr("Connect iPhone and Watch"), systemImage: "heart.fill")
                     .font(.theone(16, weight: .medium))
                     .foregroundStyle(Theme.onAccent)
                     .frame(maxWidth: .infinity)

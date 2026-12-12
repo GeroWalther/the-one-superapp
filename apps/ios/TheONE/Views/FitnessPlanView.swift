@@ -100,7 +100,7 @@ struct FitnessPlanView: View {
             Text(tr("Your fitness plan"))
                 .font(.theoneHeading(21))
                 .foregroundStyle(Theme.heading)
-            Text(tr("Four weeks, made for you: your goal, your days, your place. TheONE also uses your TheONE BODY SCAN and your health overview."))
+            Text(tr("Four weeks, made for you: your goal, your days, your place. TheONE also uses your TheONE BODY SCAN and TheONE HEALTH."))
                 .font(.theone(14))
                 .foregroundStyle(Theme.inkSoft)
 

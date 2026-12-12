@@ -1719,7 +1719,7 @@ final class TheONEUITests: XCTestCase {
 
         openThroughJames("Öffne bitte TheONE LONGEVITY.", area: "longevity")
         XCTAssertTrue(app.buttons["longevity.open"].waitForExistence(timeout: 15))
-        let overview = app.buttons["longevity.overview"]
+        let overview = app.buttons["longevity.health"]
         for _ in 0..<8 where !(app.buttons["longevity.fitness"].exists && app.buttons["longevity.fitness"].isHittable) { app.swipeUp() }
         XCTAssertTrue(overview.exists, "no health overview in TheONE LONGEVITY")
         capture("lh8-longevity-tools")

@@ -50151,118 +50151,118 @@
         }
       }
     },
-    "No data from Apple Health yet. Check in the Health app under Sharing, Apps, TheONE that reading is allowed.": {
+    "No values yet. In the Health app on your iPhone, check under Sharing, Apps, TheONE that reading is allowed.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "尚未从 Apple Health 获取数据。请在“健康”App 中依次前往“共享”、“App”、“TheONE”，确认已允许读取数据。"
+            "value": "暂时还没有数据。请在 iPhone 的“健康”App 中依次前往“共享”、“App”、“TheONE”，确认已允许读取数据。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Данных из Apple Health пока нет. Проверь в приложении «Здоровье» в разделе «Доступ», «Приложения», TheONE, что чтение разрешено."
+            "value": "Значений пока нет. Проверь в приложении «Здоровье» на iPhone в разделе «Доступ», «Приложения», TheONE, что чтение разрешено."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucune donnée d'Apple Health pour l'instant. Vérifie dans l'app Santé, sous Partage, Apps, TheONE, que la lecture est autorisée."
+            "value": "Pas encore de valeurs. Vérifie dans l'app Santé de ton iPhone, sous Partage, Apps, TheONE, que la lecture est autorisée."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay datos de Apple Health. Comprueba en la app Salud, en Compartir, Apps, TheONE, que la lectura esté permitida."
+            "value": "Aún no hay valores. Comprueba en la app Salud de tu iPhone, en Compartir, Apps, TheONE, que la lectura esté permitida."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ancora nessun dato da Apple Health. Verifica nell'app Salute in Condivisione, App, TheONE che la lettura sia consentita."
+            "value": "Ancora nessun valore. Verifica nell'app Salute del tuo iPhone in Condivisione, App, TheONE che la lettura sia consentita."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch keine Daten aus Apple Health. Prüfe in der Health-App unter Teilen, Apps, TheONE, ob das Lesen erlaubt ist."
+            "value": "Noch keine Werte. Prüfe in der Health-App deines iPhones unter Teilen, Apps, TheONE, ob das Lesen erlaubt ist."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Još nema podataka iz Apple Health. U aplikaciji Zdravlje pod Dijeljenje, Aplikacije, TheONE provjeri je li čitanje dopušteno."
+            "value": "Još nema vrijednosti. U aplikaciji Zdravlje na svom iPhoneu pod Dijeljenje, Aplikacije, TheONE provjeri je li čitanje dopušteno."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا توجد بيانات من Apple Health بعد. تحقق في تطبيق الصحة ضمن المشاركة، التطبيقات، TheONE من أن القراءة مسموحة."
+            "value": "لا توجد قيم بعد. تحقق في تطبيق الصحة على iPhone ضمن المشاركة، التطبيقات، TheONE من أن القراءة مسموحة."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health'ten henüz veri yok. Sağlık uygulamasında Paylaşım, Uygulamalar, TheONE altında okumaya izin verildiğini kontrol et."
+            "value": "Henüz değer yok. iPhone'undaki Sağlık uygulamasında Paylaşım, Uygulamalar, TheONE altında okumaya izin verildiğini kontrol et."
           }
         }
       }
     },
-    "How are my health values from Apple Health? What should I improve?": {
+    "How are my values in TheONE HEALTH? What should I improve?": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我在 Apple Health 中的健康数据怎么样？我该改善哪些方面？"
+            "value": "我在 TheONE HEALTH 中的数据怎么样？我该改善哪些方面？"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Как мои показатели в Apple Health? Что мне стоит улучшить?"
+            "value": "Как мои показатели в TheONE HEALTH? Что мне стоит улучшить?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Que disent mes valeurs de santé dans Apple Health ? Que devrais-je améliorer ?"
+            "value": "Que disent mes valeurs dans TheONE HEALTH ? Que devrais-je améliorer ?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Cómo están mis valores de salud de Apple Health? ¿Qué debería mejorar?"
+            "value": "¿Cómo están mis valores en TheONE HEALTH? ¿Qué debería mejorar?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Come sono i miei valori di salute in Apple Health? Cosa dovrei migliorare?"
+            "value": "Come sono i miei valori in TheONE HEALTH? Cosa dovrei migliorare?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie stehen meine Gesundheitswerte aus Apple Health? Was sollte ich verbessern?"
+            "value": "Wie stehen meine Werte in TheONE HEALTH? Was sollte ich verbessern?"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kakve su moje zdravstvene vrijednosti iz Apple Health? Što bih trebao poboljšati?"
+            "value": "Kakve su moje vrijednosti u TheONE HEALTH? Što bih trebao poboljšati?"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "كيف هي قيمي الصحية من Apple Health؟ وما الذي يجب أن أحسّنه؟"
+            "value": "كيف هي قيمي في TheONE HEALTH؟ وما الذي يجب أن أحسّنه؟"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health'teki sağlık değerlerim nasıl? Neyi iyileştirmeliyim?"
+            "value": "TheONE HEALTH'teki değerlerim nasıl? Neyi iyileştirmeliyim?"
           }
         }
       }
@@ -50499,60 +50499,60 @@
         }
       }
     },
-    "Steps, sleep, resting heart rate, heart rate variability, VO2max, energy and weight from your iPhone and Apple Watch, in one place. TheONE POWER AI coaches you with your real values.": {
+    "Steps, sleep, resting heart rate, heart rate variability, VO2max, energy and weight from your iPhone and Watch, in one place. TheONE POWER AI coaches you with your real values.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 iPhone 和 Apple Watch 的步数、睡眠、静息心率、心率变异性、VO2max、能量消耗和体重，集中呈现。TheONE POWER AI 根据你的真实数据为你提供指导。"
+            "value": "来自 iPhone 和 Watch 的步数、睡眠、静息心率、心率变异性、VO2max、能量消耗和体重，集中呈现。TheONE POWER AI 根据你的真实数据为你提供指导。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Шаги, сон, пульс в покое, вариабельность сердечного ритма, VO2max, энергия и вес с твоих iPhone и Apple Watch в одном месте. TheONE POWER AI тренирует тебя на основе твоих реальных показателей."
+            "value": "Шаги, сон, пульс в покое, вариабельность сердечного ритма, VO2max, энергия и вес с твоих iPhone и Watch в одном месте. TheONE POWER AI тренирует тебя на основе твоих реальных показателей."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas, sommeil, fréquence cardiaque au repos, variabilité cardiaque, VO2max, énergie et poids de ton iPhone et de ton Apple Watch, réunis au même endroit. TheONE POWER AI te coache avec tes vraies valeurs."
+            "value": "Pas, sommeil, fréquence cardiaque au repos, variabilité cardiaque, VO2max, énergie et poids de ton iPhone et de ta Watch, réunis au même endroit. TheONE POWER AI te coache avec tes vraies valeurs."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasos, sueño, frecuencia cardíaca en reposo, variabilidad de la frecuencia cardíaca, VO2max, energía y peso de tu iPhone y tu Apple Watch, en un solo lugar. TheONE POWER AI te entrena con tus valores reales."
+            "value": "Pasos, sueño, frecuencia cardíaca en reposo, variabilidad de la frecuencia cardíaca, VO2max, energía y peso de tu iPhone y tu Watch, en un solo lugar. TheONE POWER AI te entrena con tus valores reales."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi, sonno, frequenza cardiaca a riposo, variabilità della frequenza cardiaca, VO2max, energia e peso dal tuo iPhone e Apple Watch, in un unico posto. TheONE POWER AI ti segue con i tuoi valori reali."
+            "value": "Passi, sonno, frequenza cardiaca a riposo, variabilità della frequenza cardiaca, VO2max, energia e peso dal tuo iPhone e Watch, in un unico posto. TheONE POWER AI ti segue con i tuoi valori reali."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schritte, Schlaf, Ruhepuls, Herzratenvariabilität, VO2max, Energie und Gewicht von deinem iPhone und deiner Apple Watch an einem Ort. TheONE POWER AI coacht dich mit deinen echten Werten."
+            "value": "Schritte, Schlaf, Ruhepuls, Herzratenvariabilität, VO2max, Energie und Gewicht von deinem iPhone und deiner Watch an einem Ort. TheONE POWER AI coacht dich mit deinen echten Werten."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Koraci, san, puls u mirovanju, varijabilnost srčanog ritma, VO2max, energija i težina s tvog iPhonea i Apple Watcha na jednom mjestu. TheONE POWER AI vodi te prema tvojim stvarnim vrijednostima."
+            "value": "Koraci, san, puls u mirovanju, varijabilnost srčanog ritma, VO2max, energija i težina s tvog iPhonea i Watcha na jednom mjestu. TheONE POWER AI vodi te prema tvojim stvarnim vrijednostima."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الخطوات، النوم، نبض القلب أثناء الراحة، تباين معدل ضربات القلب، VO2max، الطاقة والوزن من iPhone و Apple Watch في مكان واحد. يدرّبك TheONE POWER AI بناءً على قيمك الحقيقية."
+            "value": "الخطوات، النوم، نبض القلب أثناء الراحة، تباين معدل ضربات القلب، VO2max، الطاقة والوزن من iPhone و Watch في مكان واحد. يدرّبك TheONE POWER AI بناءً على قيمك الحقيقية."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone'undan ve Apple Watch'undan adımlar, uyku, dinlenik nabız, kalp atış hızı değişkenliği, VO2max, enerji ve kilo tek bir yerde. TheONE POWER AI sana gerçek değerlerinle koçluk yapar."
+            "value": "iPhone'undan ve Watch'undan adımlar, uyku, dinlenik nabız, kalp atış hızı değişkenliği, VO2max, enerji ve kilo tek bir yerde. TheONE POWER AI sana gerçek değerlerinle koçluk yapar."
           }
         }
       }
@@ -50615,60 +50615,60 @@
         }
       }
     },
-    "Connect Apple Health": {
+    "Connect iPhone and Watch": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 Apple Health"
+            "value": "连接 iPhone 和 Watch"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Подключить Apple Health"
+            "value": "Подключить iPhone и Watch"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connecter Apple Health"
+            "value": "Connecter iPhone et Watch"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conectar Apple Health"
+            "value": "Conectar iPhone y Watch"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collega Apple Health"
+            "value": "Collega iPhone e Watch"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health verbinden"
+            "value": "iPhone und Watch verbinden"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poveži Apple Health"
+            "value": "Poveži iPhone i Watch"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ربط Apple Health"
+            "value": "ربط iPhone و Watch"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health'i bağla"
+            "value": "iPhone ve Watch'u bağla"
           }
         }
       }
@@ -51253,60 +51253,60 @@
         }
       }
     },
-    "Four weeks, made for you: your goal, your days, your place. TheONE also uses your TheONE BODY SCAN and your health overview.": {
+    "Four weeks, made for you: your goal, your days, your place. TheONE also uses your TheONE BODY SCAN and TheONE HEALTH.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为你量身定制的四周计划：你的目标、你的时间、你的场地。TheONE 还会参考你的 TheONE BODY SCAN 和健康概览。"
+            "value": "为你量身定制的四周计划：你的目标、你的时间、你的场地。TheONE 还会参考你的 TheONE BODY SCAN 和 TheONE HEALTH 数据。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Четыре недели, созданные для тебя: твоя цель, твои дни, твоё место. TheONE также учитывает твой TheONE BODY SCAN и твой обзор здоровья."
+            "value": "Четыре недели, созданные для тебя: твоя цель, твои дни, твоё место. TheONE также учитывает твой TheONE BODY SCAN и TheONE HEALTH."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quatre semaines, conçues pour toi : ton objectif, tes jours, ton lieu. TheONE utilise aussi ton TheONE BODY SCAN et ton aperçu santé."
+            "value": "Quatre semaines, conçues pour toi : ton objectif, tes jours, ton lieu. TheONE utilise aussi ton TheONE BODY SCAN et TheONE HEALTH."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuatro semanas hechas para ti: tu objetivo, tus días, tu lugar. TheONE también tiene en cuenta tu TheONE BODY SCAN y tu resumen de salud."
+            "value": "Cuatro semanas hechas para ti: tu objetivo, tus días, tu lugar. TheONE también tiene en cuenta tu TheONE BODY SCAN y TheONE HEALTH."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quattro settimane su misura per te: il tuo obiettivo, i tuoi giorni, il tuo luogo. TheONE usa anche il tuo TheONE BODY SCAN e la tua panoramica salute."
+            "value": "Quattro settimane su misura per te: il tuo obiettivo, i tuoi giorni, il tuo luogo. TheONE usa anche il tuo TheONE BODY SCAN e TheONE HEALTH."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vier Wochen, für dich gemacht: dein Ziel, deine Tage, dein Ort. TheONE nutzt auch deinen TheONE BODY SCAN und deine Gesundheitsübersicht."
+            "value": "Vier Wochen, für dich gemacht: dein Ziel, deine Tage, dein Ort. TheONE nutzt auch deinen TheONE BODY SCAN und TheONE HEALTH."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Četiri tjedna, izrađeno za tebe: tvoj cilj, tvoji dani, tvoje mjesto. TheONE koristi i tvoj TheONE BODY SCAN i tvoj pregled zdravlja."
+            "value": "Četiri tjedna, izrađeno za tebe: tvoj cilj, tvoji dani, tvoje mjesto. TheONE koristi i tvoj TheONE BODY SCAN i TheONE HEALTH."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أربعة أسابيع مصممة لك: هدفك، أيامك، مكانك. يستخدم TheONE أيضًا TheONE BODY SCAN الخاص بك ونظرتك العامة على الصحة."
+            "value": "أربعة أسابيع مصممة لك: هدفك، أيامك، مكانك. يستخدم TheONE أيضًا TheONE BODY SCAN و TheONE HEALTH الخاصين بك."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sana özel dört hafta: hedefin, günlerin, mekânın. TheONE ayrıca TheONE BODY SCAN ve sağlık özeti verilerini de kullanır."
+            "value": "Sana özel dört hafta: hedefin, günlerin, mekânın. TheONE ayrıca TheONE BODY SCAN ve TheONE HEALTH verilerini de kullanır."
           }
         }
       }
@@ -53283,118 +53283,118 @@
         }
       }
     },
-    "Steps, sleep, heart and fitness from your iPhone and Apple Watch.": {
+    "Steps, sleep, heart and fitness from your iPhone and Watch.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 iPhone 和 Apple Watch 的步数、睡眠、心脏和体能数据。"
+            "value": "来自 iPhone 和 Watch 的步数、睡眠、心脏和体能数据。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Шаги, сон, сердце и форма с твоих iPhone и Apple Watch."
+            "value": "Шаги, сон, сердце и форма с твоих iPhone и Watch."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pas, sommeil, cœur et forme de ton iPhone et de ton Apple Watch."
+            "value": "Pas, sommeil, cœur et forme de ton iPhone et de ta Watch."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pasos, sueño, corazón y forma física de tu iPhone y tu Apple Watch."
+            "value": "Pasos, sueño, corazón y forma física de tu iPhone y tu Watch."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passi, sonno, cuore e forma fisica dal tuo iPhone e Apple Watch."
+            "value": "Passi, sonno, cuore e forma fisica dal tuo iPhone e Watch."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schritte, Schlaf, Herz und Fitness von deinem iPhone und deiner Apple Watch."
+            "value": "Schritte, Schlaf, Herz und Fitness von deinem iPhone und deiner Watch."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Koraci, san, srce i kondicija s tvog iPhonea i Apple Watcha."
+            "value": "Koraci, san, srce i kondicija s tvog iPhonea i Watcha."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الخطوات والنوم والقلب واللياقة من iPhone و Apple Watch."
+            "value": "الخطوات والنوم والقلب واللياقة من iPhone و Watch."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone'undan ve Apple Watch'undan adımlar, uyku, kalp ve kondisyon."
+            "value": "iPhone'undan ve Watch'undan adımlar, uyku, kalp ve kondisyon."
           }
         }
       }
     },
-    "Connect Apple Health and see your health at a glance.": {
+    "Connect your iPhone and see your health at a glance.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 Apple Health，健康状况一目了然。"
+            "value": "连接你的 iPhone，健康状况一目了然。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Подключи Apple Health и смотри на своё здоровье с первого взгляда."
+            "value": "Подключи свой iPhone и смотри на своё здоровье с первого взгляда."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connecte Apple Health et vois ta santé en un coup d'œil."
+            "value": "Connecte ton iPhone et vois ta santé en un coup d'œil."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conecta Apple Health y ve tu salud de un vistazo."
+            "value": "Conecta tu iPhone y ve tu salud de un vistazo."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Collega Apple Health e vedi la tua salute in sintesi."
+            "value": "Collega il tuo iPhone e vedi la tua salute in sintesi."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbinde Apple Health und sieh deine Gesundheit auf einen Blick."
+            "value": "Verbinde dein iPhone und sieh deine Gesundheit auf einen Blick."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poveži Apple Health i vidi svoje zdravlje na prvi pogled."
+            "value": "Poveži svoj iPhone i vidi svoje zdravlje na prvi pogled."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اربط Apple Health وشاهد صحتك بنظرة واحدة."
+            "value": "اربط iPhone وشاهد صحتك بنظرة واحدة."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple Health'i bağla, sağlığını bir bakışta gör."
+            "value": "iPhone'unu bağla, sağlığını bir bakışta gör."
           }
         }
       }

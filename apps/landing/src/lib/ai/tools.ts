@@ -188,7 +188,7 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
           type: "string",
           enum: Object.keys(APP_AREAS),
           description:
-            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK, TheONE LAB RESULTS (blood values), TheONE PREVENTION (check-ups and longevity doctors), the health overview (Apple Health: sleep, steps, heart), TheONE FITNESS and the course. health: prevention and health, doctors and clinics. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
+            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK, TheONE LAB RESULTS (blood values), TheONE PREVENTION (check-ups and longevity doctors), TheONE HEALTH values (sleep, steps, heart from their iPhone and Watch), TheONE FITNESS and the course. health: prevention and health, doctors and clinics. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
         },
       },
       required: ["area"],
@@ -389,7 +389,7 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
   {
     name: "get_health_overview",
     description:
-      "The member's health overview in TheONE LONGEVITY, from Apple Health on their iPhone (only if they connected it): 7 and 30 day averages and the latest value of steps, sleep hours, resting heart rate, heart rate variability (HRV), VO2max, active energy and weight. Call it whenever the member talks about sleep, energy, fitness, steps, heart, stress, recovery, weight or training, so your advice uses their real values.",
+      "The member's TheONE HEALTH values in TheONE LONGEVITY, read from their iPhone and Watch (only if they connected it): 7 and 30 day averages and the latest value of steps, sleep hours, resting heart rate, heart rate variability (HRV), VO2max, active energy and weight. Call it whenever the member talks about sleep, energy, fitness, steps, heart, stress, recovery, weight or training, so your advice uses their real values.",
     input_schema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -401,7 +401,7 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
   {
     name: "create_fitness_plan",
     description:
-      "Makes the member a TheONE FITNESS (four weeks, to lose weight, build muscle or both), personal to their age, TheONE BODY SCAN and health overview, and shows it in TheONE LONGEVITY. Takes about a minute. Call it when the member wants a training or fitness plan, to lose weight with exercise or to build muscle. Ask only what you do not know yet, in one natural question: the goal, how many days a week and where they train (gym, home, outdoor); assume intermediate level and 45 minutes unless they say otherwise. Then call it, and afterwards tell them the plan in two or three sentences and offer to open it with open_in_app (longevity).",
+      "Makes the member a TheONE FITNESS (four weeks, to lose weight, build muscle or both), personal to their age, TheONE BODY SCAN, TheONE HEALTH values and blood values, and shows it in TheONE LONGEVITY. Takes about a minute. Call it when the member wants a training or fitness plan, to lose weight with exercise or to build muscle. Ask only what you do not know yet, in one natural question: the goal, how many days a week and where they train (gym, home, outdoor); assume intermediate level and 45 minutes unless they say otherwise. Then call it, and afterwards tell them the plan in two or three sentences and offer to open it with open_in_app (longevity).",
     input_schema: {
       type: "object",
       properties: {
@@ -879,7 +879,7 @@ export async function runAssistantTool(
         if (!summary) {
           return {
             content:
-              "The member has not connected Apple Health yet. Offer it: in TheONE LONGEVITY they connect it once, then you see their sleep, steps, heart and fitness and can coach with real values. Offer to open it with open_in_app (longevity).",
+              "The member has not connected TheONE HEALTH yet. Offer it: in TheONE LONGEVITY they connect their iPhone once, then you see their sleep, steps, heart and fitness and can coach with real values. Offer to open it with open_in_app (longevity).",
           };
         }
         return { content: JSON.stringify(summary) };
