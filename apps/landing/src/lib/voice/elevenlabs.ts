@@ -58,8 +58,11 @@ export async function synthesize(text: string, speaker: Speaker = "powerai"): Pr
   // The owner chose version "B": the original recording, set calmer, so
   // breath and microphone pops are copied less (2026-11-18).
   const settings = { stability: 0.65, similarity_boost: 0.7, style: 0, use_speaker_boost: true };
+  // 128 kbit/s: at 64 the voice sounded scratchy and tired; the owner chose
+  // the same voice and settings at the higher quality (sample 2, 2026-12-12).
+  const format = "mp3_44100_128";
   const key = createHash("sha256")
-    .update(`${voice}:${model}:${JSON.stringify(settings)}:${words}`)
+    .update(`${voice}:${model}:${format}:${JSON.stringify(settings)}:${words}`)
     .digest("hex");
   const hit = cache.get(key);
   if (hit) {
@@ -69,7 +72,7 @@ export async function synthesize(text: string, speaker: Speaker = "powerai"): Pr
   }
 
   try {
-    const response = await fetch(`${API}/${voice}?output_format=mp3_44100_64`, {
+    const response = await fetch(`${API}/${voice}?output_format=${format}`, {
       method: "POST",
       headers: {
         "xi-api-key": process.env.ELEVENLABS_API_KEY!,
