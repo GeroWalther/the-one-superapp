@@ -135,7 +135,8 @@ struct OfficeView: View {
             }
             .accessibilityElement(children: .combine)
             .padding(.vertical, 2)
-            Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
+            // Her name and role stand above: this line says only what she does.
+            Text(tr("She keeps your diary, tasks and papers in order."))
                 .font(.theone(15, weight: .medium))
                 .foregroundStyle(Theme.heading)
                 .fixedSize(horizontal: false, vertical: true)

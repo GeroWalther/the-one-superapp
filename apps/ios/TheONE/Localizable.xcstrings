@@ -20886,6 +20886,64 @@
         }
       }
     },
+    "She keeps your diary, tasks and papers in order.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie hält deinen Kalender, deine Aufgaben und Unterlagen in Ordnung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle tient ton agenda, tes tâches et tes documents en ordre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiene in ordine la tua agenda, i tuoi impegni e i tuoi documenti."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantiene en orden tu agenda, tus tareas y tus documentos."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ona vodi red u tvom kalendaru, zadacima i dokumentima."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Она держит в порядке твой календарь, задачи и документы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvimini, görevlerini ve belgelerini düzenli tutar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "她帮你把日程、任务和文件打理得井井有条。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحافظ على تنظيم تقويمك ومهامك وأوراقك."
+          }
+        }
+      }
+    },
     "Show password": {
       "extractionState": "manual",
       "localizations": {
