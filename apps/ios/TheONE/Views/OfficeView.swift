@@ -136,14 +136,10 @@ struct OfficeView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(tr("YOUR OFFICE"))
-                .font(.theone(11.5, weight: .semibold))
-                .tracking(1.6)
-                .foregroundStyle(Theme.petrolLight)
-            // Joana, written like James: her face beside her name, role and
-            // what powers her (owner, 2026-12-12), from TheONE's own photo of
-            // the woman with the app.
+        VStack(alignment: .leading, spacing: 14) {
+            // Joana stands freely at the top, exactly like James on his page:
+            // her face beside her name, role and what powers her; the box
+            // with what she does comes separately below (owner, 2026-12-12).
             HStack(alignment: .center, spacing: 14) {
                 Image("JoanaPortrait")
                     .resizable()
@@ -168,25 +164,30 @@ struct OfficeView: View {
                 }
             }
             .accessibilityElement(children: .combine)
-            .padding(.vertical, 2)
-            // Her name and role stand above; the owner's words for what she
-            // does (2026-12-12).
-            Text(tr("She makes calls and writes emails. Just say what you need. Appointments you make also appear in your iPhone calendar."))
-                .font(.theone(15, weight: .medium))
-                .foregroundStyle(Theme.heading)
-                .fixedSize(horizontal: false, vertical: true)
-            Button { talking = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "person.crop.circle.badge.checkmark")
-                    Text(tr("Talk to Joana"))
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(tr("YOUR OFFICE"))
+                    .font(.theone(11.5, weight: .semibold))
+                    .tracking(1.6)
+                    .foregroundStyle(Theme.petrolLight)
+                // The owner's words for what she does (2026-12-12).
+                Text(tr("She makes calls and writes emails. Just say what you need. Appointments you make also appear in your iPhone calendar."))
+                    .font(.theone(15, weight: .medium))
+                    .foregroundStyle(Theme.heading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button { talking = true } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "person.crop.circle.badge.checkmark")
+                        Text(tr("Talk to Joana"))
+                    }
                 }
+                .buttonStyle(PrimaryButtonStyle())
+                .padding(.top, 4)
+                .accessibilityIdentifier("office.talk")
             }
-            .buttonStyle(PrimaryButtonStyle())
-            .padding(.top, 4)
-            .accessibilityIdentifier("office.talk")
+            .padding(16)
+            .background(card)
         }
-        .padding(16)
-        .background(card)
     }
 
     // MARK: - Appointments
