@@ -1,0 +1,546 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCalendarsFullAccessUsageDescription": {
+      "comment": "TheONE OFFICE puts the appointments you and TheONE POWER AI arrange into a TheONE calendar on your iPhone and keeps them up to date.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE trägt die Termine, die du und TheONE POWER AI vereinbaren, in einen TheONE Kalender auf deinem iPhone ein und hält sie aktuell."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE inscrit les rendez-vous que toi et TheONE POWER AI organisez dans un calendrier TheONE sur ton iPhone et les tient à jour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE inserisce gli appuntamenti che tu e TheONE POWER AI fissate in un calendario TheONE sul tuo iPhone e li tiene aggiornati."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE anota las citas que tú y TheONE POWER AI acordáis en un calendario TheONE de tu iPhone y las mantiene al día."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE upisuje termine koje ti i TheONE POWER AI dogovorite u TheONE kalendar na tvom iPhoneu i održava ih ažurnima."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE вносит встречи, которые вы с TheONE POWER AI назначаете, в календарь TheONE на твоём iPhone и поддерживает их в актуальном состоянии."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE, senin ve TheONE POWER AI'ın ayarladığı randevuları iPhone'undaki bir TheONE takvimine ekler ve güncel tutar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE 会把你和 TheONE POWER AI 安排的预约写入你 iPhone 上的 TheONE 日历，并保持更新。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف TheONE OFFICE المواعيد التي ترتبها أنت وTheONE POWER AI إلى تقويم TheONE على جهاز iPhone الخاص بك ويحافظ على تحديثها."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "TheONE uses the camera for TheONE SKIN SCAN and TheONE BODY SCAN, and to scan documents in TheONE OFFICE. Photos are only used for the reading; body photos and scanned documents stay on your iPhone.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE nutzt die Kamera für TheONE SKIN SCAN und TheONE BODY SCAN und zum Scannen von Dokumenten in TheONE OFFICE. Fotos werden nur für die Auswertung genutzt; Körperfotos und gescannte Dokumente bleiben auf deinem iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE utilise l'appareil photo pour TheONE SKIN SCAN et TheONE BODY SCAN, et pour numériser des documents dans TheONE OFFICE. Les photos ne servent qu'à l'analyse ; les photos du corps et les documents numérisés restent sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE usa la fotocamera per TheONE SKIN SCAN e TheONE BODY SCAN e per scansionare documenti in TheONE OFFICE. Le foto servono solo per l'analisi; le foto del corpo e i documenti scansionati restano sul tuo iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE usa la cámara para TheONE SKIN SCAN y TheONE BODY SCAN, y para escanear documentos en TheONE OFFICE. Las fotos solo se usan para el análisis; las fotos del cuerpo y los documentos escaneados se quedan en tu iPhone."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE koristi kameru za TheONE SKIN SCAN i TheONE BODY SCAN te za skeniranje dokumenata u TheONE OFFICE. Fotografije se koriste samo za očitavanje; fotografije tijela i skenirani dokumenti ostaju na tvom iPhoneu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE использует камеру для TheONE SKIN SCAN и TheONE BODY SCAN, а также для сканирования документов в TheONE OFFICE. Фото используются только для анализа; фото тела и отсканированные документы остаются на твоём iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE, kamerayı TheONE SKIN SCAN ve TheONE BODY SCAN için ve TheONE OFFICE'te belge taramak için kullanır. Fotoğraflar yalnızca analiz için kullanılır; vücut fotoğrafları ve taranan belgeler iPhone'unda kalır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 使用相机进行 TheONE SKIN SCAN 和 TheONE BODY SCAN，并在 TheONE OFFICE 中扫描文件。照片仅用于识别分析；身体照片和扫描的文件会保留在你的 iPhone 上。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم TheONE الكاميرا من أجل TheONE SKIN SCAN وTheONE BODY SCAN ولمسح المستندات في TheONE OFFICE. تُستخدم الصور للتحليل فقط؛ وتبقى صور الجسم والمستندات الممسوحة على جهاز iPhone الخاص بك."
+          }
+        }
+      }
+    },
+    "NSContactsUsageDescription": {
+      "comment": "TheONE looks up the email address of the person you asked TheONE POWER AI to write to. Your contacts stay on your iPhone.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE sucht die E-Mail-Adresse der Person heraus, der TheONE POWER AI für dich schreiben soll. Deine Kontakte bleiben auf deinem iPhone."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE recherche l'adresse e-mail de la personne à qui tu as demandé à TheONE POWER AI d'écrire. Tes contacts restent sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE cerca l'indirizzo e-mail della persona a cui hai chiesto a TheONE POWER AI di scrivere. I tuoi contatti restano sul tuo iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE busca la dirección de correo de la persona a la que pediste a TheONE POWER AI que escribiera. Tus contactos se quedan en tu iPhone."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE pronalazi adresu e-pošte osobe kojoj TheONE POWER AI treba napisati poruku za tebe. Tvoji kontakti ostaju na tvom iPhoneu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE находит адрес электронной почты человека, которому ты попросил TheONE POWER AI написать. Твои контакты остаются на твоём iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE, TheONE POWER AI'dan yazmasını istediğin kişinin e-posta adresini bulur. Kişilerin iPhone'unda kalır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 会查找你让 TheONE POWER AI 写信的那个人的电子邮件地址。你的联系人会保留在你的 iPhone 上。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبحث TheONE عن عنوان البريد الإلكتروني للشخص الذي طلبت من TheONE POWER AI أن يكتب إليه. تبقى جهات اتصالك على جهاز iPhone الخاص بك."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "comment": "TheONE HEALTH shows your steps, sleep, resting heart rate, heart rate variability, VO2max, active energy and weight at a glance, and TheONE POWER AI coaches you with them. Only averages reach TheONE; they are never used for advertising.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH zeigt dir Schritte, Schlaf, Ruhepuls, Herzfrequenzvariabilität, VO2max, aktive Energie und Gewicht auf einen Blick, und TheONE POWER AI begleitet dich damit. Nur Durchschnittswerte gelangen zu TheONE; sie werden nie für Werbung genutzt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH affiche en un coup d'œil tes pas, ton sommeil, ta fréquence cardiaque au repos, ta variabilité de la fréquence cardiaque, ta VO2max, ton énergie active et ton poids, et TheONE POWER AI t'accompagne avec ces données. Seules des moyennes parviennent à TheONE ; elles ne sont jamais utilisées à des fins publicitaires."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH mostra a colpo d'occhio passi, sonno, frequenza cardiaca a riposo, variabilità della frequenza cardiaca, VO2max, energia attiva e peso, e TheONE POWER AI ti accompagna con questi dati. A TheONE arrivano solo valori medi; non vengono mai usati per la pubblicità."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH te muestra de un vistazo tus pasos, sueño, frecuencia cardíaca en reposo, variabilidad de la frecuencia cardíaca, VO2máx, energía activa y peso, y TheONE POWER AI te acompaña con ellos. Solo los promedios llegan a TheONE; nunca se usan para publicidad."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH na prvi pogled prikazuje tvoje korake, san, puls u mirovanju, varijabilnost otkucaja srca, VO2max, aktivnu energiju i težinu, a TheONE POWER AI te uz njih vodi. Do TheONE stižu samo prosječne vrijednosti; nikada se ne koriste za oglašavanje."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH наглядно показывает твои шаги, сон, пульс в покое, вариабельность сердечного ритма, VO2max, активную энергию и вес, а TheONE POWER AI помогает тебе на их основе. В TheONE попадают только средние значения; они никогда не используются для рекламы."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH adımlarını, uykunu, dinlenme nabzını, kalp atış hızı değişkenliğini, VO2max değerini, aktif enerjini ve kilonu bir bakışta gösterir; TheONE POWER AI da bunlarla sana koçluk eder. TheONE'a yalnızca ortalama değerler ulaşır; bunlar asla reklam için kullanılmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE HEALTH 让你一目了然地查看步数、睡眠、静息心率、心率变异性、最大摄氧量、活动能量和体重，TheONE POWER AI 会据此为你提供指导。只有平均值会传送到 TheONE，绝不会用于广告。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض TheONE HEALTH خطواتك ونومك ونبض القلب أثناء الراحة وتقلّب معدل ضربات القلب والحد الأقصى لاستهلاك الأكسجين والطاقة النشطة والوزن بنظرة واحدة، ويرافقك TheONE POWER AI بها. لا يصل إلى TheONE سوى المتوسطات، ولا تُستخدم أبدًا للإعلانات."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "TheONE does not write any data to the Health app.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE schreibt keine Daten in die Health App."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE n'écrit aucune donnée dans l'app Santé."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE non scrive alcun dato nell'app Salute."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE no escribe ningún dato en la app Salud."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE ne upisuje nikakve podatke u aplikaciju Zdravlje."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE не записывает никаких данных в приложение «Здоровье»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE, Sağlık uygulamasına hiçbir veri yazmaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 不会向“健康”App 写入任何数据。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يكتب TheONE أي بيانات في تطبيق صحتي."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "TheONE shows the weather where you are and what to wear today, and when you send TheONE SOS it tells the nearest clinic where you are. Your location is only used for this.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE zeigt dir das Wetter an deinem Ort und was du heute anziehen kannst, und wenn du TheONE SOS sendest, teilt es der nächsten Klinik mit, wo du bist. Dein Standort wird nur dafür genutzt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE t'indique la météo là où tu es et quoi porter aujourd'hui, et quand tu envoies TheONE SOS, il indique à la clinique la plus proche où tu te trouves. Ta position n'est utilisée que pour cela."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE ti mostra il meteo dove ti trovi e cosa indossare oggi e, quando invii TheONE SOS, comunica alla clinica più vicina dove sei. La tua posizione viene usata solo per questo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE te muestra el tiempo donde estás y qué ponerte hoy, y cuando envías TheONE SOS le indica a la clínica más cercana dónde estás. Tu ubicación solo se usa para esto."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE ti prikazuje vrijeme na mjestu gdje se nalaziš i što danas odjenuti, a kada pošalješ TheONE SOS, najbližoj klinici javlja gdje si. Tvoja lokacija koristi se samo za to."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE показывает погоду там, где ты находишься, и что надеть сегодня, а когда ты отправляешь TheONE SOS, сообщает ближайшей клинике, где ты. Твоё местоположение используется только для этого."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE, bulunduğun yerdeki havayı ve bugün ne giyeceğini gösterir; TheONE SOS gönderdiğinde de en yakın kliniğe nerede olduğunu bildirir. Konumun yalnızca bunun için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 会显示你所在地的天气和今天的穿衣建议；当你发送 TheONE SOS 时，它会告诉最近的诊所你在哪里。你的位置仅用于这些用途。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض لك TheONE الطقس في مكانك وما يناسبك ارتداؤه اليوم، وعندما ترسل TheONE SOS يُخبر أقرب عيادة بمكانك. يُستخدم موقعك لهذا الغرض فقط."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "comment": "TheONE uses the microphone so you can speak to TheONE POWER AI instead of typing.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE nutzt das Mikrofon, damit du mit TheONE POWER AI sprechen kannst, statt zu tippen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE utilise le micro pour que tu puisses parler à TheONE POWER AI au lieu d'écrire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE usa il microfono perché tu possa parlare con TheONE POWER AI invece di scrivere."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE usa el micrófono para que puedas hablar con TheONE POWER AI en lugar de escribir."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE koristi mikrofon kako bi mogao razgovarati s TheONE POWER AI umjesto tipkanja."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE использует микрофон, чтобы ты мог говорить с TheONE POWER AI, а не печатать."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE, yazmak yerine TheONE POWER AI ile konuşabilmen için mikrofonu kullanır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 使用麦克风，让你可以直接和 TheONE POWER AI 说话，而不用打字。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم TheONE الميكروفون حتى تتمكن من التحدث إلى TheONE POWER AI بدلًا من الكتابة."
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription": {
+      "comment": "TheONE OFFICE puts your tasks into a TheONE list in Reminders, so you are reminded on time.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE trägt deine Aufgaben in eine TheONE Liste in Erinnerungen ein, damit du rechtzeitig erinnert wirst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE place tes tâches dans une liste TheONE de Rappels, pour que tu sois prévenu à temps."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE inserisce i tuoi compiti in un elenco TheONE in Promemoria, così ti viene ricordato tutto in tempo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE pone tus tareas en una lista TheONE de Recordatorios, para que te avise a tiempo."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE upisuje tvoje zadatke u TheONE popis u Podsjetnicima kako bi te na vrijeme podsjetio."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE вносит твои задачи в список TheONE в «Напоминаниях», чтобы ты получал напоминания вовремя."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE, görevlerini Anımsatıcılar'daki bir TheONE listesine ekler; böylece sana zamanında hatırlatılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE OFFICE 会把你的任务放进“提醒事项”中的 TheONE 列表，让你按时收到提醒。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضع TheONE OFFICE مهامك في قائمة TheONE ضمن التذكيرات، حتى يتم تذكيرك في الوقت المناسب."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "comment": "Speech is recognised only on your iPhone so you can talk to TheONE POWER AI. Your voice is never sent to Apple or anyone else.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Sprache wird nur auf deinem iPhone erkannt, damit du mit TheONE POWER AI sprechen kannst. Deine Stimme wird nie an Apple oder andere gesendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta voix est reconnue uniquement sur ton iPhone pour que tu puisses parler à TheONE POWER AI. Elle n'est jamais envoyée à Apple ni à personne d'autre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciò che dici viene riconosciuto solo sul tuo iPhone, così puoi parlare con TheONE POWER AI. La tua voce non viene mai inviata ad Apple né ad altri."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu voz se reconoce solo en tu iPhone para que puedas hablar con TheONE POWER AI. Nunca se envía a Apple ni a nadie más."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj govor prepoznaje se samo na tvom iPhoneu kako bi mogao razgovarati s TheONE POWER AI. Tvoj glas nikada se ne šalje Appleu ni bilo kome drugome."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Речь распознаётся только на твоём iPhone, чтобы ты мог говорить с TheONE POWER AI. Твой голос никогда не отправляется ни в Apple, ни кому-либо ещё."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE POWER AI ile konuşabilmen için konuşman yalnızca iPhone'unda tanınır. Sesin asla Apple'a veya başka birine gönderilmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音只在你的 iPhone 上识别，让你可以和 TheONE POWER AI 交谈。你的声音绝不会发送给 Apple 或任何其他人。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتم التعرّف على كلامك على جهاز iPhone الخاص بك فقط حتى تتمكن من التحدث إلى TheONE POWER AI. لا يُرسل صوتك أبدًا إلى Apple أو إلى أي جهة أخرى."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
