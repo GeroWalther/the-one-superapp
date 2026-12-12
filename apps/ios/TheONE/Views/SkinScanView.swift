@@ -117,7 +117,7 @@ struct SkinScanView: View {
     }
 
     private var capture: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 14) {
             ZStack {
                 if camera.isAvailable {
                     CameraPreview(session: camera.session)
@@ -130,12 +130,13 @@ struct SkinScanView: View {
                 }
                 Ellipse().stroke(Theme.aqua, style: StrokeStyle(lineWidth: 2, dash: [6, 6]))
             }
-            // As large as the screen allows (owner, 2026-12-12): the face
-            // fills more of the picture, so the skin is read in more detail.
-            .aspectRatio(0.77, contentMode: .fit)
-            .frame(maxWidth: 340, maxHeight: 442)
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
+            // As large as the screen allows (owner, 2026-12-12, larger again
+            // 2026-12-13): no size cap, only a slim margin, so the face fills
+            // more of the picture and the skin is read in more detail.
+            .aspectRatio(0.74, contentMode: .fit)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 8)
+            .padding(.top, 6)
             .layoutPriority(1)
 
             Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
