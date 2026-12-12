@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { fullGerman } from "../ai/language";
 
 /**
  * POWER AI's own voice, from ElevenLabs: the owner's voice, cloned with
@@ -27,7 +28,7 @@ export function isVoiceConfigured(): boolean {
 
 /** What the voice should say: no markdown, names said the way they sound. */
 export function spokenText(text: string): string {
-  return text
+  return fullGerman(text)
     .replace(/\*\*|__|`/g, "")
     .replace(/^#+\s*/gm, "")
     .replace(/^\s*[-•]\s+/gm, "")

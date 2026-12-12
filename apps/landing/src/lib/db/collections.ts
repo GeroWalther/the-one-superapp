@@ -67,8 +67,14 @@ export type ApplicationDoc = {
 
 export type AccountDoc = {
   _id: ObjectId;
-  /** When James first welcomed the member in the app ("Willkommen auf TheONE POWER AI"). */
+  /** Old welcome marker (12 Dec 2026), no longer written: see welcomeSpokenAt. */
   welcomedAt?: Date;
+  /**
+   * When James spoke the welcome ("Welcome to TheONE POWER AI. I am James ...").
+   * Replaces welcomedAt, which was also set for members who only got the
+   * personal greeting: every account hears the welcome once.
+   */
+  welcomeSpokenAt?: Date;
   applicationId: ObjectId | null;
   role: Role;
   status: AccountStatus;

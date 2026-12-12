@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { apiError, authenticateRequest } from "@/lib/api/auth";
 import { ObjectId } from "mongodb";
 import { greeting, isAssistantConfigured, languageTag } from "@/lib/ai/assistant";
-import { accounts, aiThreads } from "@/lib/db/collections";
+import { accounts } from "@/lib/db/collections";
 
 /**
  * The personal greeting the app speaks when a signed-in member opens it.
@@ -12,8 +12,7 @@ import { accounts, aiThreads } from "@/lib/db/collections";
  *
  * At the member's very first sign-in it answers `{ first: true }` instead:
  * the app then says the one welcome ("Welcome to TheONE POWER AI ...") in
- * the phone's language. Members who already talked with James are not
- * welcomed again.
+ * the phone's language, once per account.
  */
 export async function POST(request: Request) {
   const auth = await authenticateRequest(request);
@@ -39,14 +38,17 @@ export async function POST(request: Request) {
         .slice(0, 5)
     : [];
 
+  // Every account hears the welcome exactly once: the first time the app
+  // greets it after this was introduced, whether or not they already talked
+  // with James. welcomeSpokenAt is set atomically, so it never comes twice.
   const accountId = new ObjectId(auth.account.id);
-  const [marked, talkedBefore] = await Promise.all([
-    accounts().then((c) =>
-      c.updateOne({ _id: accountId, welcomedAt: { $exists: false } }, { $set: { welcomedAt: new Date() } }),
+  const marked = await accounts().then((c) =>
+    c.updateOne(
+      { _id: accountId, welcomeSpokenAt: { $exists: false } },
+      { $set: { welcomeSpokenAt: new Date() } },
     ),
-    aiThreads().then((c) => c.countDocuments({ accountId }, { limit: 1 })),
-  ]);
-  if (marked.modifiedCount === 1 && talkedBefore === 0) {
+  );
+  if (marked.modifiedCount === 1) {
     return NextResponse.json({ first: true });
   }
 
