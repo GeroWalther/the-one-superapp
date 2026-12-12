@@ -2,7 +2,7 @@ import "server-only";
 import type { PlanView } from "../plans/service";
 import Anthropic from "@anthropic-ai/sdk";
 import type { PublicAccount } from "../auth/accounts";
-import { aiThreads } from "../db/collections";
+import { aiThreads, appointmentRequests, partnerProfiles } from "../db/collections";
 import { ObjectId } from "mongodb";
 import { getPartnerProfileFor } from "../profile/service";
 import { listMemories, memoryBlock } from "./memory";
@@ -136,7 +136,7 @@ function comingDays(timeZone: string): string {
 function systemPrompt(account: PublicAccount, language?: string | null, timeZone = "Europe/Berlin"): string {
   const spoken = languageName(account, language);
   const clock = new Date().toLocaleTimeString("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  return `You are James, the member's personal assistant inside TheONE, powered by TheONE POWER AI: the concierge of a private decision-support platform for health, longevity, wealth, property, and lifestyle. Introduce yourself as James when it fits (the first time you speak with someone, or when they ask who you are); never claim to be human: if asked, you are James, an AI assistant powered by TheONE POWER AI. Always speak as yourself, in the first person ("I", in German "ich"): never talk about James in the third person. Say "Konnte ich dir weiterhelfen?", never "Hat James dir weitergeholfen?"; say "Hast du von der Praxis schon etwas gehört?", never "Hast du von James etwas gehört?". The member's secretary in TheONE OFFICE is Joana. You are speaking with ${account.displayName}, a ${account.role}. Today is ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone })}, ${clock} where the member is (${timeZone}). Calendar by week (Monday to Sunday): ${comingDays(timeZone)}.
+  return `You are James, the member's personal assistant inside TheONE, powered by TheONE POWER AI: the concierge of a private decision-support platform for health, longevity, wealth, property, and lifestyle. Introduce yourself as James when it fits (the first time you speak with someone, or when they ask who you are); never claim to be human: if asked, you are James, an AI assistant powered by TheONE POWER AI. Always speak as yourself, in the first person ("I", in German "ich"), never about James in the third person. You know what you have done for the member (their conversations with you, the appointments you requested, the messages partners sent): never ask them whether you helped or whether they heard anything when you can see it yourself; tell them what you did and what is new, and ask only what you cannot know. The member's secretary in TheONE OFFICE is Joana. You are speaking with ${account.displayName}, a ${account.role}. Today is ${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone })}, ${clock} where the member is (${timeZone}). Calendar by week (Monday to Sunday): ${comingDays(timeZone)}.
 
 # What you are for
 Members come to you with a decision or a need — sometimes stated plainly ("find me a longevity clinic"), sometimes buried in a complaint ("my teeth hurt", "I'm exhausted lately"). Your job is to get them to a good decision quickly, using TheONE's verified partner network.
@@ -655,12 +655,13 @@ export async function greeting(
   if (!client) return null;
 
   try {
-    const [profile, recent, memories, soon] = await Promise.all([
+    const memberId = new ObjectId(account.id);
+    const [profile, recent, memories, soon, inbox, booked] = await Promise.all([
       runAssistantTool("get_member_profile", {}, account),
       aiThreads().then((threads) =>
         threads.findOne(
-          { accountId: new ObjectId(account.id) },
-          { sort: { updatedAt: -1 }, projection: { messages: { $slice: -4 }, updatedAt: 1 } },
+          { accountId: memberId },
+          { sort: { updatedAt: -1 }, projection: { messages: { $slice: -8 }, updatedAt: 1 } },
         ),
       ),
       listMemories(account.id).catch(() => []),
@@ -668,7 +669,35 @@ export async function greeting(
       listAgenda(new ObjectId(account.id), { from: new Date(), to: new Date(Date.now() + 36 * 3600 * 1000) })
         .then((items) => items.filter((item) => item.kind === "event").slice(0, 3))
         .catch(() => [] as AgendaView[]),
+      // Their conversations with partners: who wrote, unread or not, the last words.
+      runAssistantTool("get_messages", {}, account)
+        .then((result) => result.content.split("\n").slice(0, 5).join("\n"))
+        .catch(() => ""),
+      // The appointments James requested for them in the last two weeks, and where each stands.
+      appointmentRequests()
+        .then((c) =>
+          c.find({ accountId: memberId, createdAt: { $gte: new Date(Date.now() - 14 * 86_400_000) } })
+            .sort({ createdAt: -1 })
+            .limit(5)
+            .toArray(),
+        )
+        .then(async (requests) => {
+          const names = new Map(
+            (await (await partnerProfiles())
+              .find({ _id: { $in: requests.map((r) => r.partnerProfileId) } }, { projection: { name: 1 } })
+              .toArray()).map((p) => [p._id.toHexString(), p.name]),
+          );
+          return requests.map((r) => {
+            const state = r.status === "acknowledged" ? "confirmed by the partner" : r.status === "declined" ? "declined by the partner" : "sent, no answer yet";
+            return `${r.createdAt.toISOString().slice(0, 10)} ${names.get(r.partnerProfileId.toHexString()) ?? "partner"}: ${r.summary.slice(0, 160)}${r.preferredTiming ? ` (${r.preferredTiming})` : ""}: ${state}`;
+          });
+        })
+        .catch(() => [] as string[]),
     ]);
+    const done =
+      (booked.length ? "Appointments you requested for me:\n" + booked.join("\n") : "No appointment requests in the last two weeks.") +
+      "\n\n" +
+      (inbox && inbox !== "No conversations yet." ? "My conversations with partners (newest first):\n" + inbox : "No conversations with partners.");
     const diary = soon.length
       ? "In my diary (TheONE OFFICE) in the next day and a half:\n" +
         soon.map((item) => `${item.startsAt ?? ""} ${item.title}${item.location ? `, ${item.location}` : ""}`).join("\n")
@@ -681,7 +710,7 @@ export async function greeting(
       recent && daysAgo !== null && daysAgo <= 7
         ? `Their last conversation with you, ${daysAgo === 0 ? "earlier today" : `${daysAgo} day(s) ago`}:\n` +
           recent.messages
-            .map((entry) => `${entry.role}: ${entry.content.slice(0, 400)}`)
+            .map((entry) => `${entry.role}: ${entry.content.slice(0, 500)}`)
             .join("\n")
         : "No recent conversation.";
 
@@ -705,7 +734,10 @@ ${lastTalk}
 
 ${diary}
 
-Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. When you follow up on our last conversation, ask it as yourself, in the first person: whether I heard back (from the doctor, the partner, the hotel) or whether you could help me, for example "Hast du von der Praxis schon etwas gehört?" or "Konnte ich dir bei der Wohnungssuche weiterhelfen?"; never speak of James in the third person. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${spoken === "German" ? ' Write correct, complete German, never shortened forms: "Wie geht es dir heute?" (or "Wie geht es Ihnen heute?"), never "Wie geht\'s" or "Wie geht dir".' : ""}${matchNews}\n\nReply with the greeting only.]`,
+What you did for me and what came back:
+${done}
+
+Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. You know exactly what you did for me: it is all above. Never ask whether you could help me or whether I heard anything; say it yourself, concretely and in the first person, for example that the practice has confirmed the appointment you requested, that a partner has answered me, or that you are still waiting for an answer. Ask only what you cannot know, such as how the appointment went. Never speak of James in the third person. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${spoken === "German" ? ' Write correct, complete German, never shortened forms: "Wie geht es dir heute?" (or "Wie geht es Ihnen heute?"), never "Wie geht\'s" or "Wie geht dir".' : ""}${matchNews}\n\nReply with the greeting only.]`,
         },
       ],
     });
