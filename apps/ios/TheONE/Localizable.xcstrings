@@ -12450,6 +12450,64 @@
         }
       }
     },
+    "Joana at her desk in TheONE OFFICE": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana an ihrem Schreibtisch im TheONE OFFICE"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana à son bureau dans TheONE OFFICE"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana alla sua scrivania in TheONE OFFICE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana en su escritorio en TheONE OFFICE"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana za svojim stolom u TheONE OFFICE"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Жоана за своим столом в TheONE OFFICE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana, TheONE OFFICE'teki masasında"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joana 在 TheONE OFFICE 的办公桌前"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جوانا على مكتبها في TheONE OFFICE"
+          }
+        }
+      }
+    },
     "Just looking": {
       "extractionState": "manual",
       "localizations": {
