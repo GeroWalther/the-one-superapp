@@ -87,33 +87,39 @@ export async function synthesize(text: string, speaker: Speaker = "powerai"): Pr
     return hit;
   }
 
-  try {
-    const response = await fetch(`${API}/${voice}?output_format=${format}`, {
-      method: "POST",
-      headers: {
-        "xi-api-key": process.env.ELEVENLABS_API_KEY!,
-        "content-type": "application/json",
-        accept: "audio/mpeg",
-      },
-      body: JSON.stringify({
-        text: said,
-        model_id: model,
-        voice_settings: settings,
-      }),
-      // The warm voice takes its time with long replies (about 9 s for 600
-      // characters); the app waits up to 30 s.
-      signal: AbortSignal.timeout(28_000),
-    });
-    if (!response.ok) {
-      console.error("[voice] ElevenLabs answered", response.status, (await response.text()).slice(0, 200));
-      return null;
+  // The owner wants James' own voice every time, never the phone's: a busy
+  // or failing ElevenLabs is asked once more before giving up.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch(`${API}/${voice}?output_format=${format}`, {
+        method: "POST",
+        headers: {
+          "xi-api-key": process.env.ELEVENLABS_API_KEY!,
+          "content-type": "application/json",
+          accept: "audio/mpeg",
+        },
+        body: JSON.stringify({
+          text: said,
+          model_id: model,
+          voice_settings: settings,
+        }),
+        // The warm voice takes its time with long replies (about 9 s for 600
+        // characters); the app waits up to 45 s.
+        signal: AbortSignal.timeout(40_000),
+      });
+      if (!response.ok) {
+        console.error("[voice] ElevenLabs answered", response.status, (await response.text()).slice(0, 200));
+        if (response.status === 429 || response.status >= 500) continue;
+        return null;
+      }
+      const audio = await response.arrayBuffer();
+      cache.set(key, audio);
+      if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value!);
+      return audio;
+    } catch (error) {
+      console.error("[voice] ElevenLabs failed:", error);
+      if (attempt === 2) return null;
     }
-    const audio = await response.arrayBuffer();
-    cache.set(key, audio);
-    if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value!);
-    return audio;
-  } catch (error) {
-    console.error("[voice] ElevenLabs failed:", error);
-    return null;
   }
+  return null;
 }
