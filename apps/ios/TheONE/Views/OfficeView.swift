@@ -101,7 +101,17 @@ struct OfficeView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     if section != .documents {
-                        Button { adding = true } label: { Image(systemName: "plus") }
+                        // A filled petrol circle, so the + cannot be missed
+                        // (owner, 2026-12-12: "das geht unter").
+                        Button { adding = true } label: {
+                            Image(systemName: "plus")
+                                .font(.system(size: 17, weight: .bold))
+                                .foregroundStyle(Theme.onAccent)
+                                .frame(width: 36, height: 36)
+                                .background(Circle().fill(Theme.petrolDeep))
+                                .shadow(color: Theme.petrolDeep.opacity(0.35), radius: 4, y: 2)
+                        }
+                        .buttonStyle(.plain)
                             .accessibilityLabel(tr("Add"))
                             .accessibilityIdentifier("office.add")
                     }
@@ -391,13 +401,47 @@ struct OfficeView: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.line, lineWidth: 1))
     }
 
+    /// What to do when a list is empty. Where something can be added, the
+    /// hint stands out in aqua with a petrol + and opens the form when
+    /// tapped (owner, 2026-12-12: he had overlooked it).
+    @ViewBuilder
     private func empty(_ text: String) -> some View {
-        Text(text)
-            .font(.theone(14))
-            .foregroundStyle(Theme.inkSoft)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(card)
+        if section == .documents {
+            Text(text)
+                .font(.theone(14))
+                .foregroundStyle(Theme.inkSoft)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(card)
+        } else {
+            Button { adding = true } label: {
+                HStack(alignment: .center, spacing: 12) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Theme.onAccent)
+                        .frame(width: 34, height: 34)
+                        .background(Circle().fill(Theme.petrolDeep))
+                    Text(text)
+                        .font(.theone(15, weight: .semibold))
+                        .foregroundStyle(Theme.heading)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Theme.aquaTint)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Theme.aqua, lineWidth: 1.5)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("office.emptyAdd")
+        }
     }
 }
 
