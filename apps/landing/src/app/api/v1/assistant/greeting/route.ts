@@ -40,10 +40,13 @@ export async function POST(request: Request) {
 
   // Every account hears the welcome exactly once: the first time the app
   // greets it after this was introduced, whether or not they already talked
-  // with James. welcomedAt is set atomically, so it never comes twice.
+  // with James. welcomeSpokenAt is set atomically, so it never comes twice.
   const accountId = new ObjectId(auth.account.id);
   const marked = await accounts().then((c) =>
-    c.updateOne({ _id: accountId, welcomedAt: { $exists: false } }, { $set: { welcomedAt: new Date() } }),
+    c.updateOne(
+      { _id: accountId, welcomeSpokenAt: { $exists: false } },
+      { $set: { welcomeSpokenAt: new Date() } },
+    ),
   );
   if (marked.modifiedCount === 1) {
     return NextResponse.json({ first: true });
