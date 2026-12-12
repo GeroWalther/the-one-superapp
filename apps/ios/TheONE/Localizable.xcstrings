@@ -20886,6 +20886,64 @@
         }
       }
     },
+    "She makes calls and writes emails. Just say what you need. Appointments you make also appear in your iPhone calendar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie erledigt Anrufe und schreibt E-Mails. Sag einfach, was du brauchst. Eingetragene Termine erscheinen auch in deinem iPhone-Kalender."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle passe des appels et écrit des e-mails. Dis simplement ce dont tu as besoin. Les rendez-vous enregistrés apparaissent aussi dans le calendrier de ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fa telefonate e scrive e-mail. Dimmi semplicemente di cosa hai bisogno. Gli appuntamenti inseriti compaiono anche nel calendario del tuo iPhone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace llamadas y escribe correos. Dime simplemente lo que necesitas. Las citas que anotas también aparecen en el calendario de tu iPhone."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obavlja pozive i piše e-poruke. Samo reci što trebaš. Upisani termini pojavljuju se i u kalendaru tvog iPhonea."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Она звонит и пишет письма. Просто скажи, что тебе нужно. Записанные встречи появляются и в календаре твоего iPhone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aramaları yapar ve e-postaları yazar. Sadece neye ihtiyacın olduğunu söyle. Kaydedilen randevular iPhone takviminde de görünür."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "她帮你打电话、写邮件。只要说出你需要什么。记下的预约也会出现在你的 iPhone 日历中。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجري المكالمات وتكتب الرسائل الإلكترونية. قل فقط ما تحتاجه. تظهر المواعيد المسجلة أيضًا في تقويم iPhone الخاص بك."
+          }
+        }
+      }
+    },
     "Show password": {
       "extractionState": "manual",
       "localizations": {

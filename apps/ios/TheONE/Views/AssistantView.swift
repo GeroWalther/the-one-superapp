@@ -556,7 +556,7 @@ struct AssistantView: View {
     /// The secretary introduces herself, with what she does and a few things to say.
     private var secretaryIntro: some View {
         VStack(alignment: .leading, spacing: 12) {
-            nameBlock("Joana", role: tr("Your personal secretary"))
+            nameBlock("Joana", role: tr("Your personal secretary"), portrait: "JoanaPortrait")
             Text(tr("Appointments, reminders, letters and emails: just tell me what needs doing. Everything goes into TheONE OFFICE and your iPhone calendar."))
                 .font(.theone(14))
                 .foregroundStyle(Theme.inkSoft)

@@ -15,6 +15,13 @@ struct OfficeView: View {
             case .documents: tr("Documents")
             }
         }
+        var symbol: String {
+            switch self {
+            case .calendar: "calendar"
+            case .tasks: "checklist"
+            case .documents: "doc.text"
+            }
+        }
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -36,11 +43,38 @@ struct OfficeView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     header
 
-                    Picker("", selection: $section) {
-                        ForEach(Section.allCases) { Text($0.title).tag($0) }
+                    // Three coloured boxes instead of a pale segmented
+                    // control, so they are clearly visible (owner, 2026-12-12):
+                    // the open one deep petrol, the others aqua.
+                    HStack(spacing: 10) {
+                        ForEach(Section.allCases) { item in
+                            let selected = section == item
+                            Button { withAnimation(.easeOut(duration: 0.15)) { section = item } } label: {
+                                VStack(spacing: 6) {
+                                    Image(systemName: item.symbol)
+                                        .font(.system(size: 18, weight: .regular))
+                                    Text(item.title)
+                                        .font(.theone(13.5, weight: .semibold))
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.8)
+                                }
+                                .foregroundStyle(selected ? Theme.onAccent : Theme.petrolDeep)
+                                .frame(maxWidth: .infinity, minHeight: 64)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .fill(selected ? Theme.petrolDeep : Theme.aquaTint)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .stroke(selected ? Theme.petrolDeep : Theme.aqua.opacity(0.6), lineWidth: 1.2)
+                                )
+                                .shadow(color: Theme.petrolDeep.opacity(selected ? 0.25 : 0.08), radius: selected ? 6 : 3, y: 2)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(selected ? .isSelected : [])
+                            .accessibilityIdentifier("office.section.\(item.rawValue)")
+                        }
                     }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("office.sections")
 
                     switch section {
                     case .calendar: appointments
@@ -65,12 +99,12 @@ struct OfficeView: View {
                         .tracking(1.2)
                         .foregroundStyle(Theme.heading)
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    if section != .documents {
-                        Button { adding = true } label: { Image(systemName: "plus") }
-                            .accessibilityLabel(tr("Add"))
-                            .accessibilityIdentifier("office.add")
-                    }
+                if #available(iOS 26, *) {
+                    ToolbarItem(placement: .topBarTrailing) { addButton }
+                        // No glass circle behind it: the button is its own shape.
+                        .sharedBackgroundVisibility(.hidden)
+                } else {
+                    ToolbarItem(placement: .topBarTrailing) { addButton }
                 }
             }
         }
@@ -102,36 +136,58 @@ struct OfficeView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(tr("YOUR OFFICE"))
-                .font(.theone(11.5, weight: .semibold))
-                .tracking(1.6)
-                .foregroundStyle(Theme.petrolLight)
-            Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
-                .font(.theone(16, weight: .medium))
-                .foregroundStyle(Theme.heading)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(tr("Just say it: \"Remind me on Friday to call the tax adviser.\" Everything also appears in your iPhone calendar."))
-                .font(.theone(13.5))
-                .foregroundStyle(Theme.inkSoft)
-                .fixedSize(horizontal: false, vertical: true)
-            Button { talking = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "person.crop.circle.badge.checkmark")
-                    Text(tr("Talk to Joana"))
+        VStack(alignment: .leading, spacing: 14) {
+            // Joana stands freely at the top, exactly like James on his page:
+            // her face beside her name, role and what powers her; the box
+            // with what she does comes separately below (owner, 2026-12-12).
+            HStack(alignment: .center, spacing: 14) {
+                Image("JoanaPortrait")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 68, height: 68)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Theme.aqua.opacity(0.55), lineWidth: 1.5))
+                    .shadow(color: Theme.petrolDeep.opacity(0.18), radius: 6, y: 2)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: "Joana")
+                        .font(.theoneHeading(26))
+                        .foregroundStyle(Theme.heading)
+                    Text(tr("Your personal secretary"))
+                        .font(.theone(15, weight: .medium))
+                        .foregroundStyle(Theme.inkSoft)
+                    Text(verbatim: "powered by TheONE POWER AI")
+                        .font(.theone(11.5, weight: .semibold))
+                        .tracking(1.2)
+                        .foregroundStyle(Theme.petrolLight)
+                        .padding(.top, 2)
                 }
             }
-            .buttonStyle(PrimaryButtonStyle())
-            .padding(.top, 4)
-            .accessibilityIdentifier("office.talk")
-            Text(verbatim: "powered by TheONE POWER AI")
-                .font(.theone(10.5, weight: .semibold))
-                .tracking(1.1)
-                .foregroundStyle(Theme.inkFaint)
-                .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .combine)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(tr("YOUR OFFICE"))
+                    .font(.theone(11.5, weight: .semibold))
+                    .tracking(1.6)
+                    .foregroundStyle(Theme.petrolLight)
+                // The owner's words for what she does (2026-12-12).
+                Text(tr("She makes calls and writes emails. Just say what you need. Appointments you make also appear in your iPhone calendar."))
+                    .font(.theone(15, weight: .medium))
+                    .foregroundStyle(Theme.heading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button { talking = true } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "person.crop.circle.badge.checkmark")
+                        Text(tr("Talk to Joana"))
+                    }
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .padding(.top, 4)
+                .accessibilityIdentifier("office.talk")
+            }
+            .padding(16)
+            .background(card)
         }
-        .padding(16)
-        .background(card)
     }
 
     // MARK: - Appointments
@@ -336,13 +392,66 @@ struct OfficeView: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.line, lineWidth: 1))
     }
 
+    /// Adding by hand, top right: a round + in the deep petrol of the area
+    /// circles on James's page, a fine white +, no glass circle behind it
+    /// (owner, 2026-12-12: no gold, business-like).
+    @ViewBuilder
+    private var addButton: some View {
+        if section != .documents {
+            Button { adding = true } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 18, weight: .light))
+                    .foregroundStyle(.white)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(Theme.petrolDeep))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(tr("Add"))
+            .accessibilityIdentifier("office.add")
+        }
+    }
+
+    /// What to do when a list is empty. Where something can be added, the
+    /// hint stands out in aqua with a petrol + and opens the form when
+    /// tapped (owner, 2026-12-12: he had overlooked it).
+    @ViewBuilder
     private func empty(_ text: String) -> some View {
-        Text(text)
-            .font(.theone(14))
-            .foregroundStyle(Theme.inkSoft)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(card)
+        if section == .documents {
+            Text(text)
+                .font(.theone(14))
+                .foregroundStyle(Theme.inkSoft)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .background(card)
+        } else {
+            Button { adding = true } label: {
+                HStack(alignment: .center, spacing: 12) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 16, weight: .light))
+                        .foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.petrolDeep))
+                    Text(text)
+                        .font(.theone(15, weight: .semibold))
+                        .foregroundStyle(Theme.heading)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(Theme.aquaTint)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .stroke(Theme.aqua, lineWidth: 1.5)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("office.emptyAdd")
+        }
     }
 }
 
