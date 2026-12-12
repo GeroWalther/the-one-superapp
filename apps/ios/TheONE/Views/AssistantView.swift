@@ -11,14 +11,22 @@ final class AssistantModel {
     var speakReplies = true
     /// An area James opened, for the view to show once he has finished.
     var pendingOpen: AppArea?
+    /// A contract, letter or other document waiting to go with the next message.
+    var document: ChatDocument?
+    /// The iPhone is reading a document's text.
+    var readingDocument = false
 
     private var threadId: String?
 
     func send(speech: SpeechController, opening: String? = nil, mode: String? = nil) async {
-        let message = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !message.isEmpty, !isStreaming else { return }
+        let typed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        let attached = document
+        // A document on its own is a request to look at it.
+        let message = typed.isEmpty && attached != nil ? tr("Please look at this document.") : typed
+        guard !message.isEmpty, !isStreaming, !readingDocument else { return }
 
         draft = ""
+        document = nil
         error = nil
         speech.stopSpeaking()
 
@@ -26,7 +34,9 @@ final class AssistantModel {
         if turns.isEmpty, threadId == nil, let opening {
             turns.append(AssistantTurn(role: .assistant, text: opening))
         }
-        turns.append(AssistantTurn(role: .user, text: message))
+        var asked = AssistantTurn(role: .user, text: message)
+        asked.document = attached
+        turns.append(asked)
         turns.append(AssistantTurn(role: .assistant, text: ""))
         let replyIndex = turns.count - 1
         isStreaming = true
@@ -42,7 +52,8 @@ final class AssistantModel {
             // Only a new conversation carries the greeting; an ongoing one
             // already has it on the server.
             opening: threadId == nil ? opening : nil,
-            mode: threadId == nil ? mode : nil
+            mode: threadId == nil ? mode : nil,
+            document: attached
         ) else {
             error = APIError.unauthorized.errorDescription
             return
@@ -52,9 +63,12 @@ final class AssistantModel {
             let (bytes, response) = try await URLSession.shared.bytes(for: request)
 
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-                error = (response as? HTTPURLResponse)?.statusCode == 503
+                let status = (response as? HTTPURLResponse)?.statusCode
+                error = status == 503
                     ? APIError.notConfigured.errorDescription
-                    : APIError.server(tr("The assistant is unavailable.")).errorDescription
+                    : status == 413
+                        ? tr("This document is too long. Please send the pages that matter most.")
+                        : APIError.server(tr("The assistant is unavailable.")).errorDescription
                 turns.removeSubrange(replyIndex...)
                 return
             }
@@ -191,6 +205,18 @@ final class AssistantModel {
         }
     }
 
+    /// Reads a document's text on the iPhone, for the next message.
+    func attach(document read: @escaping () async throws -> ChatDocument) async {
+        readingDocument = true
+        error = nil
+        defer { readingDocument = false }
+        do {
+            document = try await read()
+        } catch {
+            self.error = tr("There is no text in this document that TheONE POWER AI can read. Please scan it again in good light.")
+        }
+    }
+
     func reset() {
         turns = []
         threadId = nil
@@ -207,8 +233,13 @@ struct AssistantView: View {
     @State private var showSkinHistory = false
     /// The area of TheONE James opened, shown over the conversation.
     @State private var areaCover: AppArea?
+    @Environment(\.selectArea) private var selectArea
     @State private var mailRequest: MailRequest?
     @State private var mailFallback: MailRequest?
+    /// Giving TheONE POWER AI a contract or letter: scan, a PDF, or one kept in TheONE OFFICE.
+    @State private var scanningDocument = false
+    @State private var importingDocument = false
+    @State private var choosingKeptDocument = false
     @FocusState private var composerFocused: Bool
     @Environment(\.dismiss) private var dismiss
 
@@ -243,6 +274,24 @@ struct AssistantView: View {
         .fullScreenCover(item: $areaCover) { area in
             areaView(area)
                 .environment(\.closeToHome) { areaCover = nil }
+        }
+        .fullScreenCover(isPresented: $scanningDocument) {
+            DocumentScanner { pages in
+                scanningDocument = false
+                guard !pages.isEmpty else { return }
+                Task { await model.attach { try await DocumentReader.read(images: pages, name: tr("Scanned document")) } }
+            }
+            .ignoresSafeArea()
+        }
+        .fileImporter(isPresented: $importingDocument, allowedContentTypes: [.pdf]) { result in
+            guard case .success(let url) = result else { return }
+            readPDF(url, scoped: true)
+        }
+        .sheet(isPresented: $choosingKeptDocument) {
+            KeptDocumentPicker { document in
+                choosingKeptDocument = false
+                if let document { readPDF(document.url, scoped: false) }
+            }
         }
         .modifier(AssistantSheets(
             showSkin: $showSkin,
@@ -297,6 +346,18 @@ struct AssistantView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
+                        // The bar at the bottom is not shown with James, so
+                        // the other areas are one tap away here.
+                        Section {
+                            ForEach([AppArea.marketplace, .match, .office, .messages, .profile]) { area in
+                                Button {
+                                    if selectArea?(area) != true { open(area) }
+                                } label: {
+                                    Label { Text(verbatim: area.title) } icon: { Image(systemName: area.symbol) }
+                                }
+                                .accessibilityIdentifier("assistant.area.\(area.rawValue)")
+                            }
+                        }
                         Button {
                             showSkin = true
                         } label: {
@@ -315,6 +376,7 @@ struct AssistantView: View {
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
+                    .accessibilityIdentifier("assistant.menu")
                 }
             }
         }
@@ -414,6 +476,24 @@ struct AssistantView: View {
         case .sos: SOSView()
         case .messages: MessagesView()
         case .profile: ProfileView()
+        }
+    }
+
+    /// Reads a PDF's text on the iPhone for the next message.
+    private func readPDF(_ url: URL, scoped: Bool) {
+        Task {
+            await model.attach {
+                // A file from Files is copied first: the permission to read it
+                // ends with this call, the reading does not.
+                guard scoped else { return try await DocumentReader.read(pdf: url) }
+                let access = url.startAccessingSecurityScopedResource()
+                defer { if access { url.stopAccessingSecurityScopedResource() } }
+                let copy = FileManager.default.temporaryDirectory.appendingPathComponent(url.lastPathComponent)
+                try? FileManager.default.removeItem(at: copy)
+                try FileManager.default.copyItem(at: url, to: copy)
+                defer { try? FileManager.default.removeItem(at: copy) }
+                return try await DocumentReader.read(pdf: copy)
+            }
         }
     }
 
@@ -574,15 +654,69 @@ struct AssistantView: View {
     }
 
     private var composer: some View {
-        HStack(alignment: .bottom, spacing: 10) {
+        VStack(spacing: 10) {
+            if model.readingDocument {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small).tint(Theme.aqua)
+                    Text(tr("Reading the document…"))
+                        .font(.theone(13))
+                        .foregroundStyle(Theme.accentText)
+                    Spacer(minLength: 0)
+                }
+                .accessibilityIdentifier("assistant.document.reading")
+            } else if let document = model.document {
+                DocumentChip(name: document.name, pages: document.pages) { model.document = nil }
+            }
+            composerRow
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(.ultraThinMaterial)
+    }
+
+    private var hasSomethingToSend: Bool {
+        !model.draft.trimmingCharacters(in: .whitespaces).isEmpty || model.document != nil
+    }
+
+    private var composerRow: some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            Menu {
+                if DocumentScanner.isAvailable {
+                    Button { scanningDocument = true } label: {
+                        Label(tr("Scan a contract or letter"), systemImage: "doc.viewfinder")
+                    }
+                }
+                Button { importingDocument = true } label: {
+                    Label(tr("Choose a PDF"), systemImage: "doc.richtext")
+                }
+                Button { choosingKeptDocument = true } label: {
+                    Label(tr("From TheONE OFFICE"), systemImage: "folder")
+                }
+                #if DEBUG
+                if let path = ProcessInfo.processInfo.environment["THEONE_TEST_PDF"] {
+                    Button("Test PDF") { readPDF(URL(fileURLWithPath: path), scoped: false) }
+                        .accessibilityIdentifier("assistant.attach.test")
+                }
+                #endif
+            } label: {
+                Image(systemName: "paperclip")
+                    .font(.system(size: 19))
+                    .foregroundStyle(Theme.inkSoft)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(Theme.paperSoft))
+            }
+            .simultaneousGesture(TapGesture().onEnded { speech.stopListening() })
+            .accessibilityLabel(tr("Add a document"))
+            .accessibilityIdentifier("assistant.attach")
+
             Button {
                 speech.stopListening()
                 showSkin = true
             } label: {
                 Image(systemName: "face.smiling")
-                    .font(.system(size: 21))
+                    .font(.system(size: 20))
                     .foregroundStyle(Theme.inkSoft)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 40, height: 40)
                     .background(Circle().fill(Theme.paperSoft))
             }
             .accessibilityLabel(Text(verbatim: "TheONE SKIN SCAN"))
@@ -604,9 +738,9 @@ struct AssistantView: View {
                 }
             } label: {
                 Image(systemName: speech.isListening ? "waveform.circle.fill" : "mic")
-                    .font(.system(size: 21))
+                    .font(.system(size: 20))
                     .foregroundStyle(speech.isListening ? Theme.aqua : Theme.inkSoft)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 40, height: 40)
                     .background(Circle().fill(Theme.paperSoft))
             }
             .accessibilityLabel(tr(speech.isListening ? "Stop dictation" : "Dictate"))
@@ -642,17 +776,14 @@ struct AssistantView: View {
                 Image(systemName: "arrow.up")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Theme.onAccent)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 40, height: 40)
                     .background(Circle().fill(Theme.aqua))
             }
-            .disabled(model.isStreaming || model.draft.trimmingCharacters(in: .whitespaces).isEmpty)
-            .opacity(model.draft.trimmingCharacters(in: .whitespaces).isEmpty ? 0.5 : 1)
+            .disabled(model.isStreaming || model.readingDocument || !hasSomethingToSend)
+            .opacity(hasSomethingToSend ? 1 : 0.5)
             .accessibilityLabel("Send")
             .accessibilityIdentifier("assistant.send")
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .background(.ultraThinMaterial)
     }
 }
 
@@ -674,6 +805,11 @@ private struct TurnBubble: View {
                         .font(.theone(12))
                         .foregroundStyle(Theme.accentText)
                 }
+            }
+
+            if let document = turn.document {
+                DocumentChip(name: document.name, pages: document.pages)
+                    .frame(maxWidth: 300, alignment: .trailing)
             }
 
             if !turn.text.isEmpty {
@@ -763,6 +899,8 @@ private struct TurnBubble: View {
         case "get_match": "Looking at TheONE MATCH…"
         case "get_weather": "Checking the weather…"
         case "update_profile": "Updating your profile…"
+        case "legal_research": "Checking the law…"
+        case "remember": "Making a note…"
         default: "Working…"
         }
     }

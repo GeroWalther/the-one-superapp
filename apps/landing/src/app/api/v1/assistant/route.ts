@@ -1,8 +1,10 @@
 import { validTimeZone } from "@/lib/agenda/service";
 import { ObjectId } from "mongodb";
 import { apiError, authenticateRequest } from "@/lib/api/auth";
-import { aiThreads } from "@/lib/db/collections";
+import { aiThreads, type AiDocument } from "@/lib/db/collections";
 import {
+  DOCUMENT_LIMIT,
+  withDocument,
   isAssistantConfigured,
   languageTag,
   runAssistant,
@@ -24,14 +26,30 @@ export async function POST(request: Request) {
     return apiError("assistant_not_configured", 503);
   }
 
-  let body: { message?: string; threadId?: string; opening?: string; language?: unknown; mode?: unknown; timeZone?: unknown };
+  let body: { message?: string; threadId?: string; opening?: string; language?: unknown; mode?: unknown; timeZone?: unknown; document?: unknown };
   try {
     body = await request.json();
   } catch {
     return apiError("invalid_body", 400);
   }
 
-  const message = body.message?.trim();
+  // A contract, letter or other document: its text, read on the iPhone
+  // (PDF text, or the scanned pages read by the phone's own text recognition).
+  let document: AiDocument | undefined;
+  if (body.document && typeof body.document === "object") {
+    const raw = body.document as { name?: unknown; pages?: unknown; text?: unknown };
+    const text = typeof raw.text === "string" ? raw.text.trim() : "";
+    if (!text) return apiError("empty_document", 400);
+    if (text.length > DOCUMENT_LIMIT) return apiError("document_too_long", 413);
+    const pages = Number(raw.pages);
+    document = {
+      name: (typeof raw.name === "string" && raw.name.trim() ? raw.name.trim() : "Dokument").slice(0, 120),
+      pages: Number.isInteger(pages) && pages > 0 && pages < 1000 ? pages : null,
+      text,
+    };
+  }
+
+  const message = body.message?.trim() || (document ? "Please look at this document." : "");
   if (!message) return apiError("empty_message", 400);
   if (message.length > 4000) return apiError("message_too_long", 400);
 
@@ -45,7 +63,7 @@ export async function POST(request: Request) {
 
   const history: AssistantTurn[] = (thread?.messages ?? []).map((entry) => ({
     role: entry.role,
-    content: entry.content,
+    content: withDocument(entry.content, entry.document),
   }));
 
   // The greeting is kept on the thread, so every later turn still knows how
@@ -86,7 +104,7 @@ export async function POST(request: Request) {
         for await (const event of runAssistant({
           account: auth.account,
           history,
-          message,
+          message: withDocument(message, document),
           opening,
           wish,
           office,
@@ -120,7 +138,7 @@ export async function POST(request: Request) {
           {
             $setOnInsert: {
               accountId,
-              title: message.slice(0, 60),
+              title: (document ? document.name : message).slice(0, 60),
               createdAt: now,
               ...(opening ? { opening } : {}),
               ...(wish ? { mode: "wish" as const } : office ? { mode: "office" as const } : {}),
@@ -128,7 +146,7 @@ export async function POST(request: Request) {
             $push: {
               messages: {
                 $each: [
-                  { role: "user" as const, content: message, createdAt: now },
+                  { role: "user" as const, content: message, ...(document ? { document } : {}), createdAt: now },
                   {
                     role: "assistant" as const,
                     content: finalText + drafted + planned + (noted.length ? `\n\n${noted.join("\n")}` : ""),

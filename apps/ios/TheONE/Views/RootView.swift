@@ -44,9 +44,23 @@ struct MainTabs: View {
         // The system tab bar cuts "TheONE MARKETPLACE" to "TheONE MAR…" and
         // writes in 10 point: it is hidden, and TheONE's own bar below shows
         // every name in full, larger, with "TheONE" set above the name.
+        // The bar sits under the pages rather than over them: a safe area
+        // inset on the TabView does not reach its pages, so the assistant's
+        // input field ended up hidden behind the bar.
+        VStack(spacing: 0) {
         TabView(selection: $selection) {
             AssistantView()
                 .toolbar(.hidden, for: .tabBar)
+                .environment(\.selectArea) { area in
+                    switch area {
+                    case .marketplace: selection = .selection
+                    case .match: selection = .match
+                    case .messages: selection = .messages
+                    case .profile: selection = .profile
+                    default: return false
+                    }
+                    return true
+                }
                 .tag(Tab.assistant)
             // TheONE MARKETPLACE took the place of the plain partner list, which
             // is still one tap away inside it.
@@ -64,10 +78,21 @@ struct MainTabs: View {
                 .tag(Tab.profile)
         }
         .tint(Theme.aqua)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            TheONETabBar(selection: $selection)
+            // While typing, the keyboard needs the room; the bar returns with it gone.
+            // James has the whole screen: the areas are in his menu at the top.
+            if !keyboardShown && selection != .assistant {
+                TheONETabBar(selection: $selection)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            keyboardShown = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            keyboardShown = false
         }
     }
+
+    @State private var keyboardShown = false
 }
 
 /// TheONE's own tab bar: the symbol above, the full name below in a size
@@ -152,5 +177,20 @@ struct TheONETabBar: View {
         .accessibilityLabel(item.brand ? "TheONE \(item.name)" : item.name)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("tab.\(item.id)")
+    }
+}
+
+// MARK: - Moving between areas from James
+
+private struct SelectAreaKey: EnvironmentKey {
+    static let defaultValue: ((AppArea) -> Bool)? = nil
+}
+
+extension EnvironmentValues {
+    /// Set inside the member area: switches to the area's tab and answers true,
+    /// or answers false for an area that has no tab of its own.
+    var selectArea: ((AppArea) -> Bool)? {
+        get { self[SelectAreaKey.self] }
+        set { self[SelectAreaKey.self] = newValue }
     }
 }
