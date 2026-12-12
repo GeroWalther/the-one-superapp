@@ -22,7 +22,7 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>TheONE uses the microphone so you can speak to TheONE POWER AI instead of typing.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Speech is recognised on your device so you can talk to TheONE POWER AI. Audio is not sent to Apple when on-device recognition is available.</string>
+	<string>Speech is recognised only on your iPhone so you can talk to TheONE POWER AI. Your voice is never sent to Apple or anyone else.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<!-- Allows the simulator to reach the local development server.

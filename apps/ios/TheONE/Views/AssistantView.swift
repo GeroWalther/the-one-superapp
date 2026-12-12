@@ -256,6 +256,13 @@ struct AssistantView: View {
         NavigationStack {
             conversation
         }
+        // Speech is recognised only on the iPhone itself; where it cannot be
+        // for this language, nothing was recorded and the member types.
+        .alert(tr("Please type here"), isPresented: $speech.onDeviceUnavailable) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(tr("So that what you say stays private, this iPhone listens only on the device itself, and it cannot do that in this language. Please type your message."))
+        }
         .onChange(of: speech.transcript) { _, new in
             if speech.isListening { model.draft = new }
         }
