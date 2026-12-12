@@ -756,7 +756,7 @@ final class TheONEUITests: XCTestCase {
         sleep(2)
         // A touch on empty space lets the calendar permission prompt be handled.
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.97)).tap()
-        app.segmentedControls["office.sections"].buttons.element(boundBy: 0).tap()
+        app.buttons["office.section.calendar"].tap()
         capture("o01-office")
 
         // An appointment by hand.
@@ -771,7 +771,7 @@ final class TheONEUITests: XCTestCase {
         capture("o03-appointment-listed")
 
         // A task, ticked off.
-        app.segmentedControls["office.sections"].buttons.element(boundBy: 1).tap()
+        app.buttons["office.section.tasks"].tap()
         app.buttons["office.add"].tap()
         XCTAssertTrue(title.waitForExistence(timeout: 10))
         type("Steuerunterlagen sammeln", into: title)
@@ -783,12 +783,12 @@ final class TheONEUITests: XCTestCase {
         sleep(2)
         capture("o05-task-done")
 
-        app.segmentedControls["office.sections"].buttons.element(boundBy: 2).tap()
+        app.buttons["office.section.documents"].tap()
         sleep(1)
         capture("o06-documents")
 
         // The personal secretary in TheONE OFFICE puts a reminder in on its own.
-        app.segmentedControls["office.sections"].buttons.element(boundBy: 1).tap()
+        app.buttons["office.section.tasks"].tap()
         let talk = app.buttons["office.talk"]
         for _ in 0..<4 where !talk.isHittable { app.swipeDown(); sleep(1) }
         talk.tap()

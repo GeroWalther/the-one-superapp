@@ -15,6 +15,13 @@ struct OfficeView: View {
             case .documents: tr("Documents")
             }
         }
+        var symbol: String {
+            switch self {
+            case .calendar: "calendar"
+            case .tasks: "checklist"
+            case .documents: "doc.text"
+            }
+        }
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -36,11 +43,38 @@ struct OfficeView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     header
 
-                    Picker("", selection: $section) {
-                        ForEach(Section.allCases) { Text($0.title).tag($0) }
+                    // Three coloured boxes instead of a pale segmented
+                    // control, so they are clearly visible (owner, 2026-12-12):
+                    // the open one deep petrol, the others aqua.
+                    HStack(spacing: 10) {
+                        ForEach(Section.allCases) { item in
+                            let selected = section == item
+                            Button { withAnimation(.easeOut(duration: 0.15)) { section = item } } label: {
+                                VStack(spacing: 6) {
+                                    Image(systemName: item.symbol)
+                                        .font(.system(size: 18, weight: .regular))
+                                    Text(item.title)
+                                        .font(.theone(13.5, weight: .semibold))
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.8)
+                                }
+                                .foregroundStyle(selected ? Theme.onAccent : Theme.petrolDeep)
+                                .frame(maxWidth: .infinity, minHeight: 64)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .fill(selected ? Theme.petrolDeep : Theme.aquaTint)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .stroke(selected ? Theme.petrolDeep : Theme.aqua.opacity(0.6), lineWidth: 1.2)
+                                )
+                                .shadow(color: Theme.petrolDeep.opacity(selected ? 0.25 : 0.08), radius: selected ? 6 : 3, y: 2)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(selected ? .isSelected : [])
+                            .accessibilityIdentifier("office.section.\(item.rawValue)")
+                        }
                     }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("office.sections")
 
                     switch section {
                     case .calendar: appointments
