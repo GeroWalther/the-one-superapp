@@ -605,6 +605,17 @@ export async function dailyTip(
 }
 
 /**
+ * The greeting is read aloud: "Wie geht's dir" is easily heard as the
+ * wrong "Wie geht dir", so German greetings always use the full form
+ * "Wie geht es dir" / "Wie geht es Ihnen".
+ */
+function fullGerman(text: string): string {
+  return text
+    .replace(/\b(w|W)ie geht['’]?s\b/g, "$1ie geht es")
+    .replace(/\b(w|W)ie geht (dir|Ihnen|euch)\b/g, "$1ie geht es $2");
+}
+
+/**
  * What the app says aloud when a member opens it: their name, the time of day,
  * and a question that invites them to say how they are, or a follow-up on what
  * they last talked about if that was recent.
@@ -699,7 +710,7 @@ ${lastTalk}
 
 ${diary}
 
-Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${matchNews}\n\nReply with the greeting only.]`,
+Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${spoken === "German" ? ' Write correct, complete German, never shortened forms: "Wie geht es dir heute?" (or "Wie geht es Ihnen heute?"), never "Wie geht\'s" or "Wie geht dir".' : ""}${matchNews}\n\nReply with the greeting only.]`,
         },
       ],
     });
@@ -708,7 +719,8 @@ Greet me by my first name, ${account.firstName || account.displayName}, in a way
       (block): block is Anthropic.TextBlock => block.type === "text",
     );
     // Shown under the storm as well as spoken, and TheONE copy uses no dashes.
-    return text?.text.trim().replace(/\s*[–—]\s*/g, ", ") || null;
+    const words = text?.text.trim().replace(/\s*[–—]\s*/g, ", ") || null;
+    return words && spoken === "German" ? fullGerman(words) : words;
   } catch (error) {
     console.error("[assistant] greeting failed:", error);
     return null;
