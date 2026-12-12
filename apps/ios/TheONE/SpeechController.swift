@@ -182,7 +182,11 @@ final class SpeechController: NSObject {
             let player = try AVAudioPlayer(data: audio)
             player.delegate = self
             self.player = player
-            if !player.play() { isSpeaking = false }
+            // Decoded and buffered before it starts, and started a moment
+            // after the audio session woke up: the first word then begins
+            // cleanly instead of catching for a split second.
+            player.prepareToPlay()
+            if !player.play(atTime: player.deviceCurrentTime + 0.15) { isSpeaking = false }
         } catch {
             isSpeaking = false
         }
