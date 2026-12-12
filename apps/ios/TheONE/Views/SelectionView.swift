@@ -1041,7 +1041,7 @@ struct AgePoint: Decodable, Hashable {
 
 /// TheONE LAB RESULTS and TheONE PREVENTION in TheONE LONGEVITY.
 /// Everything for a long, healthy life in TheONE LONGEVITY: blood values,
-/// check-ups, the health overview from Apple Health and TheONE FITNESS.
+/// check-ups, TheONE HEALTH values and TheONE FITNESS.
 struct LongevityToolsCard: View {
     @State private var labs: LabResults?
     @State private var plan: PreventionPlan?
@@ -1071,14 +1071,14 @@ struct LongevityToolsCard: View {
             } label: {
                 AreaToolRow(
                     symbol: "heart.text.square",
-                    title: tr("Health overview"),
+                    title: "TheONE HEALTH",
                     line: connected
-                        ? tr("Steps, sleep, heart and fitness from your iPhone and Apple Watch.")
-                        : tr("Connect Apple Health and see your health at a glance.")
+                        ? tr("Steps, sleep, heart and fitness from your iPhone and Watch.")
+                        : tr("Connect your iPhone and see your health at a glance.")
                 )
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("longevity.overview")
+            .accessibilityIdentifier("longevity.health")
 
             NavigationLink {
                 FitnessPlanView()
