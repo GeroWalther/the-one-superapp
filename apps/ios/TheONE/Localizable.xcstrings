@@ -24661,6 +24661,180 @@
         }
       }
     },
+    "TheONE's premium partners will appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Premium-Partner von TheONE erscheinen hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les partenaires premium de TheONE apparaîtront ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I partner premium di TheONE appariranno qui."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los socios premium de TheONE aparecerán aquí."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium partneri TheONE pojavit će se ovdje."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Премиум-партнёры TheONE появятся здесь."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE'ın premium partnerleri burada görünecek."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 的高级合作伙伴将显示在这里。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيظهر شركاء TheONE المميزون هنا."
+          }
+        }
+      }
+    },
+    "TheONE's premium partners: the very best from every area, in one place.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Premium-Partner von TheONE: die Besten aus jedem Bereich, an einem Ort."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les partenaires premium de TheONE : les meilleurs de chaque domaine, réunis en un seul lieu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I partner premium di TheONE: i migliori di ogni settore, in un unico posto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los socios premium de TheONE: los mejores de cada área, en un solo lugar."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium partneri TheONE: najbolji iz svakog područja, na jednom mjestu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Премиум-партнёры TheONE: лучшие из каждой сферы в одном месте."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE'ın premium partnerleri: her alanın en iyileri, tek bir yerde."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 的高级合作伙伴：各领域的佼佼者，汇聚一处。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شركاء TheONE المميزون: الأفضل من كل مجال، في مكان واحد."
+          }
+        }
+      }
+    },
+    "These are TheONE's premium partners. Tell me what you would like, and I will connect you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das sind die Premium-Partner von TheONE. Sag mir, was du dir wünschst, und ich verbinde dich."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici les partenaires premium de TheONE. Dis-moi ce que tu souhaites, et je te mets en relation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questi sono i partner premium di TheONE. Dimmi cosa desideri e ti metto in contatto."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estos son los socios premium de TheONE. Dime lo que te gustaría y te pongo en contacto."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovo su premium partneri TheONE. Reci mi što želiš i povezat ću te."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это премиум-партнёры TheONE. Скажи, чего ты хочешь, и я свяжу тебя с ними."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlar TheONE'ın premium partnerleri. Ne istediğini söyle, seni onlarla buluşturayım."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些是 TheONE 的高级合作伙伴。告诉我你想要什么，我来为你牵线。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هؤلاء هم شركاء TheONE المميزون. أخبرني بما تريد، وسأوصلك بهم."
+          }
+        }
+      }
+    },
     "Thirteen quick questions about how you live. POWER AI turns them into your longevity score, a four week plan and the clinics and products that fit you.": {
       "extractionState": "manual",
       "localizations": {

@@ -64,7 +64,7 @@ struct SelectionView: View {
                             VStack(alignment: .leading, spacing: 14) {
                                 // TheONE MARKETPLACE is one list of brands under
                                 // its own name, without banners in between.
-                                if area != .selection {
+                                if area != .selection && area != .premium {
                                     sectionBanner(section)
                                 }
                                 ForEach(section.partners) { partner in
@@ -74,7 +74,9 @@ struct SelectionView: View {
                         }
 
                         if feed.sections.isEmpty {
-                            Text(tr("TheONE is choosing the best partners in your city. They will appear here."))
+                            Text(area == .premium
+                                 ? tr("TheONE's premium partners will appear here.")
+                                 : tr("TheONE is choosing the best partners in your city. They will appear here."))
                                 .font(.theoneHeading(15))
                                 .multilineTextAlignment(.center)
                                 .foregroundStyle(Theme.inkSoft)
@@ -515,7 +517,7 @@ struct SelectionView: View {
         VStack(alignment: .leading, spacing: 10) {
             // TheONE MARKETPLACE: each brand its own section, opened by the
             // brand's own picture and name.
-            if area == .selection, let cover = partner.images.first.flatMap(URL.init(string:)) {
+            if area == .selection || area == .premium, let cover = partner.images.first.flatMap(URL.init(string:)) {
                 NavigationLink {
                     PartnerDetailView(partnerId: partner.id)
                 } label: {

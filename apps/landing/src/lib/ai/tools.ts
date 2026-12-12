@@ -57,6 +57,7 @@ export const APP_AREAS = {
   hotels: "TheONE HOTEL & RESORTS",
   travel: "TheONE TRAVEL",
   real_estate: "TheONE REAL ESTATE",
+  premium: "TheONE PREMIUM",
   sos: "TheONE SOS",
   messages: "Messages",
   profile: "Profile",
@@ -188,7 +189,7 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
           type: "string",
           enum: Object.keys(APP_AREAS),
           description:
-            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK, TheONE LAB RESULTS (blood values), TheONE PREVENTION (check-ups and longevity doctors), TheONE HEALTH values (sleep, steps, heart from their iPhone and Watch), TheONE FITNESS and the course. health: prevention and health, doctors and clinics. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
+            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK, TheONE LAB RESULTS (blood values), TheONE PREVENTION (check-ups and longevity doctors), TheONE HEALTH values (sleep, steps, heart from their iPhone and Watch), TheONE FITNESS and the course. health: prevention and health, doctors and clinics. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. premium: TheONE PREMIUM, TheONE's premium partners from every area. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
         },
       },
       required: ["area"],

@@ -6,7 +6,7 @@ import { selectionFeed } from "@/lib/selection/service";
 export async function GET(request: Request) {
   const auth = await authenticateRequest(request);
   if (!auth.ok) return auth.response;
-  // `?area=`: selection (products), longevity, health, hotels, travel (flights), realestate.
+  // `?area=`: selection (products), longevity, health, hotels, travel (flights), realestate, premium.
   const area = new URL(request.url).searchParams.get("area") ?? "selection";
   return NextResponse.json(await selectionFeed(auth.account.id, area));
 }

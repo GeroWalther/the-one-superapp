@@ -480,6 +480,7 @@ struct AssistantView: View {
         case .hotels: SelectionView(area: .hotels)
         case .travel: SelectionView(area: .travel)
         case .realEstate: SelectionView(area: .realestate)
+        case .premium: SelectionView(area: .premium)
         case .sos: SOSView()
         case .messages: MessagesView()
         case .profile: ProfileView()
@@ -665,7 +666,9 @@ struct AssistantView: View {
     /// Every area of TheONE, right under James's greeting: tap one, or just
     /// tell James what you need and he opens it.
     private var areas: some View {
-        let list: [AppArea] = [.longevity, .health, .office, .marketplace, .match, .skinScan, .bodyScan, .age, .hotels, .travel, .realEstate]
+        // TheONE PREMIUM, the paying premium partners, right after TheONE
+        // HEALTH (owner, 2026-12-12).
+        let list: [AppArea] = [.longevity, .health, .premium, .office, .marketplace, .match, .skinScan, .bodyScan, .age, .hotels, .travel, .realEstate]
             .filter { $0 != .match || session.account?.role != "partner" }
         return VStack(alignment: .leading, spacing: 10) {
             // Not upper-cased: TheONE is always written exactly like this.
