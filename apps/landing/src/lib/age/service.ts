@@ -97,6 +97,11 @@ export function computeLevers(input: {
     .slice(0, 3);
 }
 
+/** The birth year the member gave TheONE AGE or TheONE MATCH, if any. */
+export async function getBirthYear(accountId: string): Promise<number | null> {
+  return ObjectId.isValid(accountId) ? birthYearOf(new ObjectId(accountId)) : null;
+}
+
 async function birthYearOf(accountId: ObjectId): Promise<number | null> {
   const own = await (await theoneAge()).findOne({ accountId });
   if (own) return own.birthYear;

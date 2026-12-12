@@ -519,6 +519,86 @@ export type PlanDoc = {
   sentAt: Date | null;
 };
 
+/** One value from a lab report, exactly as the lab printed it. */
+export type LabMarker = {
+  /** A known key (vitaminD, hba1c, ldl, ...) for the trend over time, or "other". */
+  key: string;
+  name: string;
+  value: number | null;
+  valueText: string;
+  unit: string;
+  refLow: number | null;
+  refHigh: number | null;
+  refText: string;
+  status: "low" | "normal" | "high" | "unknown";
+  note: string;
+};
+
+/**
+ * TheONE LAB RESULTS: one lab report the member added in TheONE LONGEVITY.
+ * Only the values and the reading are kept, never the report's text, names
+ * or addresses. Health data (Art. 9 GDPR), on the member's explicit consent.
+ */
+export type LabReportDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  language: string;
+  /** The day the blood was taken, as printed (YYYY-MM-DD), when found. */
+  takenAt: string | null;
+  markers: LabMarker[];
+  summary: string;
+  focus: string[];
+  seeDoctor: boolean;
+  urgent: boolean;
+  doctorNote: string;
+  createdAt: Date;
+};
+
+/** TheONE PREVENTION: what the plan needs and which check-ups the member has done. */
+export type PreventionDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  sex: "woman" | "man" | null;
+  /** Check-up key → the day it was last done (YYYY-MM-DD). */
+  done: Record<string, string>;
+  updatedAt: Date;
+};
+
+/**
+ * TheONE HEALTH overview: averages the member's iPhone computed from Apple
+ * Health, with their permission. Never single measurements.
+ */
+export type HealthSummaryDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  /** Metric → { avg7, avg30, latest, unit }. */
+  metrics: Record<string, { avg7: number | null; avg30: number | null; latest: number | null; unit: string }>;
+  updatedAt: Date;
+};
+
+/** A fitness plan TheONE POWER AI made for the member. */
+export type FitnessPlanDoc = {
+  _id: ObjectId;
+  accountId: ObjectId;
+  language: string;
+  input: { goal: string; level: string; days: number; place: string; minutes: number; note: string };
+  title: string;
+  summary: string;
+  weeks: {
+    week: number;
+    focus: string;
+    sessions: {
+      day: string;
+      title: string;
+      exercises: { name: string; sets: string; reps: string; rest: string; note: string }[];
+      cardio: string;
+    }[];
+  }[];
+  nutrition: string[];
+  safety: string;
+  createdAt: Date;
+};
+
 /** How far a member is in TheONE LONGEVITY COURSE: lesson keys done. */
 export type LongevityCourseDoc = {
   _id: ObjectId;
@@ -826,6 +906,10 @@ async function ensureIndexes(): Promise<void> {
     db.collection<LongevityCourseDoc>("longevityCourse").createIndex({ accountId: 1 }, { unique: true }),
 
     db.collection<TheoneAgeDoc>("theoneAge").createIndex({ accountId: 1 }, { unique: true }),
+    db.collection<LabReportDoc>("labReports").createIndex({ accountId: 1, createdAt: -1 }),
+    db.collection<PreventionDoc>("prevention").createIndex({ accountId: 1 }, { unique: true }),
+    db.collection<HealthSummaryDoc>("healthSummaries").createIndex({ accountId: 1 }, { unique: true }),
+    db.collection<FitnessPlanDoc>("fitnessPlans").createIndex({ accountId: 1, createdAt: -1 }),
     db.collection<PlanDoc>("plans").createIndex({ accountId: 1, createdAt: -1 }),
 
     db.collection<PropertySaleDoc>("propertySales").createIndex({ accountId: 1, createdAt: -1 }),
@@ -893,6 +977,10 @@ export const offerings = () => collection<OfferingDoc>("offerings");
 export const longevityChecks = () => collection<LongevityCheckDoc>("longevityChecks");
 export const longevityCourse = () => collection<LongevityCourseDoc>("longevityCourse");
 export const theoneAge = () => collection<TheoneAgeDoc>("theoneAge");
+export const labReports = () => collection<LabReportDoc>("labReports");
+export const prevention = () => collection<PreventionDoc>("prevention");
+export const healthSummaries = () => collection<HealthSummaryDoc>("healthSummaries");
+export const fitnessPlans = () => collection<FitnessPlanDoc>("fitnessPlans");
 export const plans = () => collection<PlanDoc>("plans");
 export const propertySales = () => collection<PropertySaleDoc>("propertySales");
 export const propertySearches = () => collection<PropertySearchDoc>("propertySearches");
