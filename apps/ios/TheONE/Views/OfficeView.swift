@@ -107,22 +107,38 @@ struct OfficeView: View {
                 .font(.theone(11.5, weight: .semibold))
                 .tracking(1.6)
                 .foregroundStyle(Theme.petrolLight)
-            // Joana's face beside her, from TheONE's own photo of the woman
-            // with the app (owner, 2026-12-12).
-            HStack(alignment: .center, spacing: 12) {
+            // Joana, written like James: her face beside her name, role and
+            // what powers her (owner, 2026-12-12), from TheONE's own photo of
+            // the woman with the app.
+            HStack(alignment: .center, spacing: 14) {
                 Image("JoanaPortrait")
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 58, height: 58)
+                    .frame(width: 68, height: 68)
                     .clipShape(Circle())
                     .overlay(Circle().stroke(Theme.aqua.opacity(0.55), lineWidth: 1.5))
-                    .shadow(color: Theme.petrolDeep.opacity(0.18), radius: 5, y: 2)
+                    .shadow(color: Theme.petrolDeep.opacity(0.18), radius: 6, y: 2)
                     .accessibilityHidden(true)
-                Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
-                    .font(.theone(16, weight: .medium))
-                    .foregroundStyle(Theme.heading)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: "Joana")
+                        .font(.theoneHeading(26))
+                        .foregroundStyle(Theme.heading)
+                    Text(tr("Your personal secretary"))
+                        .font(.theone(15, weight: .medium))
+                        .foregroundStyle(Theme.inkSoft)
+                    Text(verbatim: "powered by TheONE POWER AI")
+                        .font(.theone(11.5, weight: .semibold))
+                        .tracking(1.2)
+                        .foregroundStyle(Theme.petrolLight)
+                        .padding(.top, 2)
+                }
             }
+            .accessibilityElement(children: .combine)
+            .padding(.vertical, 2)
+            Text(tr("Joana, your personal secretary, keeps your diary, tasks and papers in order."))
+                .font(.theone(15, weight: .medium))
+                .foregroundStyle(Theme.heading)
+                .fixedSize(horizontal: false, vertical: true)
             Text(tr("Just say it: \"Remind me on Friday to call the tax adviser.\" Everything also appears in your iPhone calendar."))
                 .font(.theone(13.5))
                 .foregroundStyle(Theme.inkSoft)
@@ -136,11 +152,6 @@ struct OfficeView: View {
             .buttonStyle(PrimaryButtonStyle())
             .padding(.top, 4)
             .accessibilityIdentifier("office.talk")
-            Text(verbatim: "powered by TheONE POWER AI")
-                .font(.theone(10.5, weight: .semibold))
-                .tracking(1.1)
-                .foregroundStyle(Theme.inkFaint)
-                .frame(maxWidth: .infinity)
         }
         .padding(16)
         .background(card)
