@@ -146,8 +146,8 @@ final class Greeter {
     /// Said once, at the member's very first sign-in.
     static func welcome(partner: Bool) -> String {
         partner
-            ? tr("Welcome to TheONE POWER AI. I am your personal assistant and I am at your service.")
-            : tr("Welcome to TheONE POWER AI. I am your personal assistant and I am here for you.")
+            ? tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am at your service.")
+            : tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am here for you.")
     }
 
     private func fetch(hour: Int, matches: [String]) async -> Hello? {
