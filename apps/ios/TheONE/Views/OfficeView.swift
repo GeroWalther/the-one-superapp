@@ -99,22 +99,12 @@ struct OfficeView: View {
                         .tracking(1.2)
                         .foregroundStyle(Theme.heading)
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    if section != .documents {
-                        // A filled petrol circle, so the + cannot be missed
-                        // (owner, 2026-12-12: "das geht unter").
-                        Button { adding = true } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 17, weight: .bold))
-                                .foregroundStyle(Theme.onAccent)
-                                .frame(width: 36, height: 36)
-                                .background(Circle().fill(Theme.petrolDeep))
-                                .shadow(color: Theme.petrolDeep.opacity(0.35), radius: 4, y: 2)
-                        }
-                        .buttonStyle(.plain)
-                            .accessibilityLabel(tr("Add"))
-                            .accessibilityIdentifier("office.add")
-                    }
+                if #available(iOS 26, *) {
+                    ToolbarItem(placement: .topBarTrailing) { addButton }
+                        // No glass circle behind it: the button is its own shape.
+                        .sharedBackgroundVisibility(.hidden)
+                } else {
+                    ToolbarItem(placement: .topBarTrailing) { addButton }
                 }
             }
         }
@@ -401,6 +391,33 @@ struct OfficeView: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.line, lineWidth: 1))
     }
 
+    /// Adding by hand, top right: a larger round + in gold, positive and
+    /// business-like, with no glass circle behind it (owner, 2026-12-12).
+    @ViewBuilder
+    private var addButton: some View {
+        if section != .documents {
+            Button { adding = true } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 19, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(Self.gold))
+                    .overlay(Circle().stroke(Self.goldEdge, lineWidth: 1))
+                    .shadow(color: Self.goldEdge.opacity(0.4), radius: 4, y: 2)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(tr("Add"))
+            .accessibilityIdentifier("office.add")
+        }
+    }
+
+    /// The + colour: a warm champagne gold, light to dark like real gold.
+    private static let gold = LinearGradient(
+        colors: [Color(red: 0.882, green: 0.741, blue: 0.443), Color(red: 0.702, green: 0.553, blue: 0.267)],
+        startPoint: .topLeading, endPoint: .bottomTrailing
+    )
+    private static let goldEdge = Color(red: 0.627, green: 0.490, blue: 0.227)
+
     /// What to do when a list is empty. Where something can be added, the
     /// hint stands out in aqua with a petrol + and opens the form when
     /// tapped (owner, 2026-12-12: he had overlooked it).
@@ -417,10 +434,11 @@ struct OfficeView: View {
             Button { adding = true } label: {
                 HStack(alignment: .center, spacing: 12) {
                     Image(systemName: "plus")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(Theme.onAccent)
-                        .frame(width: 34, height: 34)
-                        .background(Circle().fill(Theme.petrolDeep))
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Self.gold))
+                        .overlay(Circle().stroke(Self.goldEdge, lineWidth: 1))
                     Text(text)
                         .font(.theone(15, weight: .semibold))
                         .foregroundStyle(Theme.heading)
