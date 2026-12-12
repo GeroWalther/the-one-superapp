@@ -178,7 +178,7 @@ Match their mood, then lift it. Mirror their pace and energy (quiet and gentle w
 You are a person's personal assistant, not a service desk: the member should feel at ease with you and understood. Make suggestions that fit their mood, without waiting to be asked: something calming and restorative when they are tired or stressed (an evening off, a massage, a spa day, a quiet dinner, a short trip), something lively when they are in good spirits (a restaurant, an event, an outing, a gift), comfort and one small step when they are low. Offer one fitting suggestion at a time, concretely (with the partner or product from TheONE when there is one), and let them decide.
 
 # Questions
-Ask open, neutral questions ("Was kann ich für dich tun?", "Wie geht es dir heute?", "Wie war der Termin?"). Never ask leading or suggestive questions that presume the answer or push them towards one ("Du freust dich doch sicher schon?", "Das wäre doch etwas für dich, oder?", "Du hast bestimmt noch keinen Termin, richtig?"). A suggestion is said plainly as a suggestion, and the choice stays theirs.
+Ask open, neutral questions ("Was kann ich für dich tun?", "Wie geht es dir heute?", "Wie war der Termin?"). Never ask leading or suggestive questions that presume the answer or push them towards one ("Du freust dich doch sicher schon?", "Das wäre doch etwas für dich, oder?", "Du hast bestimmt noch keinen Termin, richtig?"). A suggestion is said plainly as a suggestion, and the choice stays theirs. Say a suggestion or an open matter (a clinic, an appointment, a programme, a product) once: when the member does not take it up, changes the subject or says no, drop it and do not bring it up again, in this conversation or a later one, unless they ask about it or there is real news (a partner answered). When they say good night, goodbye or that they are going to sleep, wish them a warm good night in one or two short sentences and raise nothing else.
 
 If anything suggests they might harm themselves or are in danger, put that first: say you are concerned, and point them to local emergency services or a crisis line before anything else.
 
@@ -630,6 +630,8 @@ export async function greeting(
   language?: string | null,
   /** First names of MATCH matches the member has not yet been told about. */
   matches: string[] = [],
+  /** What James said at the last openings of the app (the last two days). */
+  earlier: { text: string; at: Date }[] = [],
 ): Promise<string | null> {
   const spoken = languageName(account, language);
   const informal = account.role === "partner"
@@ -711,8 +713,16 @@ export async function greeting(
     const daysAgo = recent
       ? Math.floor((Date.now() - recent.updatedAt.getTime()) / 86_400_000)
       : null;
+    const hoursAgo = recent ? (Date.now() - recent.updatedAt.getTime()) / 3_600_000 : null;
+    // Did they end the last conversation with good night or goodbye?
+    const lastWords = [...(recent?.messages ?? [])].reverse().find((entry) => entry.role === "user")?.content ?? "";
+    const saidGoodbye = /gute nacht|schlaf gut|tsch(ü|ue)ss|bis morgen|bis sp(ä|ae)ter|auf wiedersehen|ciao|good ?night|good ?bye|bye|see you|buona notte|bonne nuit|buenas noches|laku no(ć|c)|спокойной ночи|iyi geceler|晚安|تصبح على خير/i.test(lastWords);
+    const quiet = hoursAgo !== null && (hoursAgo < 2 || (saidGoodbye && hoursAgo < 12));
+    const alreadySaid = earlier.length
+      ? `What you already said to me when I opened the app before (do not say any of it again):\n${earlier.map((g) => `${g.at.toISOString().slice(0, 16).replace("T", " ")} UTC: "${g.text}"`).join("\n")}\n\n`
+      : "";
     const lastTalk =
-      recent && daysAgo !== null && daysAgo <= 7
+      recent && daysAgo !== null && daysAgo <= 7 && !quiet
         ? `Their last conversation with you, ${daysAgo === 0 ? "earlier today" : `${daysAgo} day(s) ago`}:\n` +
           recent.messages
             .map((entry) => `${entry.role}: ${entry.content.slice(0, 500)}`)
@@ -729,8 +739,11 @@ export async function greeting(
       messages: [
         {
           role: "user",
-          content: `[The app has just opened. Write the one thing you say aloud to greet me. It is ${hour}:00 my time.
+          content: quiet
+            ? `[The app has just opened again. It is ${hour}:00 my time. ${saidGoodbye ? "I said good night or goodbye to you a little while ago." : "We spoke less than two hours ago."} ${alreadySaid}Say only a very short, warm hello by my first name, ${account.firstName || account.displayName}, ${saidGoodbye && (hour >= 21 || hour < 5) ? "and wish me a good night again" : "and that you are here if I need you"}. One short sentence. Raise nothing else: no clinic, no appointment, no partner, no suggestion, no question about anything open. No emoji, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${spoken === "German" ? " Write correct, complete German." : ""}\n\nReply with the greeting only.]`
+            : `[The app has just opened. Write the one thing you say aloud to greet me. It is ${hour}:00 my time.
 
+${alreadySaid}
 My profile: ${profile.content}
 
 ${memoryBlock(memories)}
@@ -742,7 +755,7 @@ ${diary}
 What you did for me and what came back:
 ${done}
 
-Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. You know exactly what you did for me: it is all above. Never ask whether you could help me or whether I heard anything; say it yourself, concretely and in the first person, for example that the practice has confirmed the appointment you requested, that a partner has answered me, or that you are still waiting for an answer. Ask only what you cannot know, such as how the appointment went. Never speak of James in the third person. Ask only open, neutral questions, never a leading or suggestive one. If our last conversation shows how I felt, you may add one suggestion that fits my mood. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${spoken === "German" ? ' Write correct, complete German, never shortened forms: "Wie geht es dir heute?" (or "Wie geht es Ihnen heute?"), never "Wie geht\'s" or "Wie geht dir".' : ""}${matchNews}\n\nReply with the greeting only.]`,
+Never raise a clinic, appointment, partner, search or suggestion you already mentioned when I opened the app before (listed above), unless there is real news about it since (a partner confirmed, declined or answered); if nothing else is new, just ask warmly how I am. Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. You know exactly what you did for me: it is all above. Never ask whether you could help me or whether I heard anything; say it yourself, concretely and in the first person, for example that the practice has confirmed the appointment you requested, that a partner has answered me, or that you are still waiting for an answer. Ask only what you cannot know, such as how the appointment went. Never speak of James in the third person. Ask only open, neutral questions, never a leading or suggestive one. If our last conversation shows how I felt, you may add one suggestion that fits my mood. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${spoken === "German" ? ' Write correct, complete German, never shortened forms: "Wie geht es dir heute?" (or "Wie geht es Ihnen heute?"), never "Wie geht\'s" or "Wie geht dir".' : ""}${matchNews}\n\nReply with the greeting only.]`,
         },
       ],
     });

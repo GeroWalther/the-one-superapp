@@ -75,6 +75,12 @@ export type AccountDoc = {
    * personal greeting: every account hears the welcome once.
    */
   welcomeSpokenAt?: Date;
+  /**
+   * The last few greetings James spoke when the app opened, newest last, so
+   * he never raises the same thing again each time the app is reopened
+   * (owner, 12 Dec 2026: the longevity clinic came up eight times).
+   */
+  recentGreetings?: { text: string; at: Date }[];
   applicationId: ObjectId | null;
   role: Role;
   status: AccountStatus;
