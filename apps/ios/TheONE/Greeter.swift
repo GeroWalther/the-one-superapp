@@ -143,11 +143,13 @@ final class Greeter {
         case words(String)
     }
 
-    /// Said once, at the member's very first sign-in.
+    /// Said once, at the member's very first sign-in: the welcome, then
+    /// James asks what he can do ("Was kann ich für dich tun?", business
+    /// partners "Was kann ich für Sie tun?").
     static func welcome(partner: Bool) -> String {
         partner
-            ? tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am at your service.")
-            : tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am here for you.")
+            ? tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am at your service.") + " " + tr("How may I help you?")
+            : tr("Welcome to TheONE POWER AI. I am James, your personal assistant, and I am here for you.") + " " + tr("What can I do for you?")
     }
 
     private func fetch(hour: Int, matches: [String]) async -> Hello? {
