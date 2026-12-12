@@ -52,8 +52,24 @@ export async function POST(request: Request) {
     return NextResponse.json({ first: true });
   }
 
-  const text = await greeting(auth.account, hour, languageTag(body.language), matches);
+  // What James already said at the last openings, so a reopened app does not
+  // bring up the same clinic, appointment or question again.
+  const earlier = await accounts()
+    .then((c) => c.findOne({ _id: accountId }, { projection: { recentGreetings: 1 } }))
+    .then((doc) => (doc?.recentGreetings ?? []).filter((g) => Date.now() - g.at.getTime() < 48 * 3600 * 1000))
+    .catch(() => [] as { text: string; at: Date }[]);
+
+  const text = await greeting(auth.account, hour, languageTag(body.language), matches, earlier);
   if (!text) return apiError("unavailable", 503);
+
+  await accounts()
+    .then((c) =>
+      c.updateOne(
+        { _id: accountId },
+        { $push: { recentGreetings: { $each: [{ text, at: new Date() }], $slice: -4 } } },
+      ),
+    )
+    .catch((error) => console.error("[greeting] not remembered:", error));
 
   return NextResponse.json({ greeting: text });
 }
