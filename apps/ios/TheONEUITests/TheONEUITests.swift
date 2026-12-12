@@ -1652,6 +1652,41 @@ final class TheONEUITests: XCTestCase {
         XCTAssertTrue(app.buttons["age.discuss"].exists)
     }
 
+    /// The very first sign-in: James welcomes the member once, the areas
+    /// follow under the greeting. The next launch greets them personally.
+    func testWelcomeOnce() throws {
+        assertOnLoginScreen()
+        type("testmember", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+
+        let welcome = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Welcome to TheONE POWER AI'")).firstMatch
+        XCTAssertTrue(welcome.waitForExistence(timeout: 20), "no welcome at the very first sign-in")
+        let longevity = app.buttons["assistant.area.longevity"]
+        XCTAssertTrue(longevity.waitForExistence(timeout: 5), "no areas under the greeting")
+        capture("w1-welcome")
+        app.swipeUp()
+        capture("w2-areas")
+        longevity.tap()
+        XCTAssertTrue(app.buttons["longevity.open"].waitForExistence(timeout: 15), "the area did not open")
+        capture("w3-longevity")
+
+        // Next launch: a personal greeting, no welcome again.
+        app.terminate()
+        app.launch()
+        let storm = app.buttons["home.storm"]
+        XCTAssertTrue(storm.waitForExistence(timeout: 20))
+        sleep(12)
+        storm.tap()
+        let greeting = app.descendants(matching: .any)["assistant.greeting"]
+        XCTAssertTrue(greeting.waitForExistence(timeout: 20), "no personal greeting")
+        XCTAssertFalse(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Welcome to TheONE POWER AI'")).firstMatch.exists, "welcomed twice")
+        capture("w4-personal")
+    }
+
     /// TheONE LAB RESULTS and TheONE PREVENTION in TheONE LONGEVITY.
     func testLongevityHealth() throws {
         assertOnLoginScreen()

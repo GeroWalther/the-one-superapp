@@ -1,12 +1,19 @@
 import { NextResponse } from "next/server";
 import { apiError, authenticateRequest } from "@/lib/api/auth";
+import { ObjectId } from "mongodb";
 import { greeting, isAssistantConfigured, languageTag } from "@/lib/ai/assistant";
+import { accounts, aiThreads } from "@/lib/db/collections";
 
 /**
  * The personal greeting the app speaks when a signed-in member opens it.
  * The body carries `hour`, the member's local hour (0 to 23); `language`, the
  * phone's language tag the greeting is spoken in; and `matches`, first names
  * of MATCH matches the member has not been told about yet.
+ *
+ * At the member's very first sign-in it answers `{ first: true }` instead:
+ * the app then says the one welcome ("Welcome to TheONE POWER AI ...") in
+ * the phone's language. Members who already talked with James are not
+ * welcomed again.
  */
 export async function POST(request: Request) {
   const auth = await authenticateRequest(request);
@@ -31,6 +38,17 @@ export async function POST(request: Request) {
         .filter(Boolean)
         .slice(0, 5)
     : [];
+
+  const accountId = new ObjectId(auth.account.id);
+  const [marked, talkedBefore] = await Promise.all([
+    accounts().then((c) =>
+      c.updateOne({ _id: accountId, welcomedAt: { $exists: false } }, { $set: { welcomedAt: new Date() } }),
+    ),
+    aiThreads().then((c) => c.countDocuments({ accountId }, { limit: 1 })),
+  ]);
+  if (marked.modifiedCount === 1 && talkedBefore === 0) {
+    return NextResponse.json({ first: true });
+  }
 
   const text = await greeting(auth.account, hour, languageTag(body.language), matches);
   if (!text) return apiError("unavailable", 503);

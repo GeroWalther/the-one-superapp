@@ -53572,6 +53572,180 @@
           }
         }
       }
+    },
+    "Welcome to TheONE POWER AI. I am James, your personal assistant, and I am here for you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen auf TheONE POWER AI. Ich bin James, dein persönlicher Assistent, und stehe dir zur Verfügung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue sur TheONE POWER AI. Je suis James, ton assistant personnel, et je suis là pour toi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benvenuto su TheONE POWER AI. Sono James, il tuo assistente personale, e sono qui per te."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido a TheONE POWER AI. Soy James, tu asistente personal, y estoy aquí para ti."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dobro došao na TheONE POWER AI. Ja sam James, tvoj osobni asistent, i tu sam za tebe."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добро пожаловать в TheONE POWER AI. Я James, твой личный ассистент, и всегда рядом с тобой."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE POWER AI'ya hoş geldin. Ben James, senin kişisel asistanınım ve senin için buradayım."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أهلًا بك في TheONE POWER AI. أنا James، مساعدك الشخصي، وأنا هنا من أجلك."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎来到 TheONE POWER AI。我是 James，你的私人助理，随时为你服务。"
+          }
+        }
+      }
+    },
+    "Welcome to TheONE POWER AI. I am James, your personal assistant, and I am at your service.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen auf TheONE POWER AI. Ich bin James, Ihr persönlicher Assistent, und stehe Ihnen zur Verfügung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue sur TheONE POWER AI. Je suis James, votre assistant personnel, et je suis à votre disposition."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benvenuto su TheONE POWER AI. Sono James, il Suo assistente personale, e sono a Sua disposizione."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenido a TheONE POWER AI. Soy James, su asistente personal, y estoy a su disposición."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dobro došli na TheONE POWER AI. Ja sam James, Vaš osobni asistent, i stojim Vam na raspolaganju."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добро пожаловать в TheONE POWER AI. Я James, ваш личный ассистент, и к вашим услугам."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE POWER AI'ya hoş geldiniz. Ben James, sizin kişisel asistanınızım ve hizmetinizdeyim."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أهلًا بكم في TheONE POWER AI. أنا James، مساعدكم الشخصي، وفي خدمتكم."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎来到 TheONE POWER AI。我是 James，您的私人助理，随时为您服务。"
+          }
+        }
+      }
+    },
+    "Everything in TheONE": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles in TheONE"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout TheONE"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutto TheONE"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo TheONE"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sve u TheONE"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Всё в TheONE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE'da her şey"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل ما في TheONE"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TheONE 的全部功能"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
