@@ -220,6 +220,7 @@ enum AppArea: String, Sendable, Hashable, Identifiable {
     case bodyScan = "body_scan"
     case age, marketplace, match, longevity, health, hotels, travel
     case realEstate = "real_estate"
+    case premium
     case sos, messages, profile
 
     var id: String { rawValue }
@@ -237,6 +238,7 @@ enum AppArea: String, Sendable, Hashable, Identifiable {
         case .hotels: Area.hotels.name
         case .travel: Area.travel.name
         case .realEstate: Area.realestate.name
+        case .premium: Area.premium.name
         case .sos: "TheONE SOS"
         case .messages: tr("Messages")
         case .profile: tr("Profile")
@@ -256,6 +258,7 @@ enum AppArea: String, Sendable, Hashable, Identifiable {
         case .hotels: Area.hotels.symbol
         case .travel: Area.travel.symbol
         case .realEstate: Area.realestate.symbol
+        case .premium: Area.premium.symbol
         case .sos: "cross.case"
         case .messages: "bubble.left.and.bubble.right"
         case .profile: "person"

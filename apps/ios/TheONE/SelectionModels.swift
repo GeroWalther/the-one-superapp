@@ -190,7 +190,7 @@ struct SelectionSection: Codable, Sendable, Hashable, Identifiable {
 /// Each TheONE function with its own area. The names are TheONE names:
 /// English, with TheONE in front, in every language.
 enum Area: String, Identifiable, CaseIterable, Sendable {
-    case selection, longevity, health, hotels, travel, realestate
+    case selection, longevity, health, hotels, travel, realestate, premium
     var id: Self { self }
 
     var name: String {
@@ -201,6 +201,7 @@ enum Area: String, Identifiable, CaseIterable, Sendable {
         case .hotels: "TheONE HOTEL & RESORTS"
         case .travel: "TheONE TRAVEL"
         case .realestate: "TheONE REAL ESTATE"
+        case .premium: "TheONE PREMIUM"
         }
     }
 
@@ -212,6 +213,7 @@ enum Area: String, Identifiable, CaseIterable, Sendable {
         case .hotels: tr("The finest hotels and resorts, chosen for you.")
         case .travel: tr("Flights with TheONE airline partners and your private travel concierge, chosen for you.")
         case .realestate: tr("The best brokers in the world with their exceptional estates, and your own property sold with them.")
+        case .premium: tr("TheONE's premium partners: the very best from every area, in one place.")
         }
     }
 
@@ -224,6 +226,7 @@ enum Area: String, Identifiable, CaseIterable, Sendable {
         case .hotels: tr("Tell me where you would like to rest, and I will find the perfect place for you.")
         case .travel: tr("Tell me where you would like to go, and I will take care of your flight and everything around it.")
         case .realestate: tr("Are you looking for a home, or would you like to sell your property? I will connect you with the best brokers in the world.")
+        case .premium: tr("These are TheONE's premium partners. Tell me what you would like, and I will connect you.")
         }
     }
 
@@ -235,6 +238,7 @@ enum Area: String, Identifiable, CaseIterable, Sendable {
         case .hotels: "bed.double"
         case .travel: "airplane"
         case .realestate: "house"
+        case .premium: "crown"
         }
     }
 }

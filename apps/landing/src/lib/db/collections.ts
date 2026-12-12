@@ -278,6 +278,13 @@ export type PartnerProfileDoc = {
   images: string[];
   /** Hidden partners keep their data but disappear from search. */
   published: boolean;
+  /**
+   * A paying premium partner: shown in TheONE PREMIUM while they pay for it
+   * (owner, 2026-12-12: "nur zahlende Partner"). Set with scripts/set-premium.mjs.
+   */
+  premium?: boolean;
+  /** Place in TheONE PREMIUM, lowest first; the rest follow by name. */
+  premiumOrder?: number;
   createdAt: Date;
   updatedAt: Date;
 };

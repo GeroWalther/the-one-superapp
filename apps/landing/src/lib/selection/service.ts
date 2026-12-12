@@ -30,6 +30,8 @@ type Section = {
   kinds?: readonly OfferingDoc["kind"][];
   /** How many partners at most; three unless the area is exclusive. */
   limit?: number;
+  /** Only paying premium partners, from every area, with or without offerings yet. */
+  premium?: boolean;
 };
 
 /**
@@ -65,6 +67,9 @@ export const AREAS: Record<string, readonly Section[]> = {
   // in the member's city first. Selling a home goes through the brokers for
   // its own place (realestate/service.ts), not through this list.
   realestate: [{ key: "estates", categories: ["realEstate"], local: true, kinds: ["property"], limit: 8 }],
+  // TheONE PREMIUM: only partners who pay for it, from every area, the
+  // owner's order first.
+  premium: [{ key: "premium", categories: [], local: false, premium: true, limit: 100 }],
 };
 
 const PER_SECTION = 3;
@@ -170,7 +175,7 @@ export async function selectionFeed(accountId: string, area = "selection"): Prom
       );
     const fits = partners.filter(
       (p) =>
-        offered(p).length > 0 &&
+        (section.premium ? p.premium === true : offered(p).length > 0) &&
         (section.categories.length === 0 || section.categories.includes(p.category)) &&
         (!section.focus || section.focus.includes(p.focusArea)),
     );
@@ -179,8 +184,8 @@ export async function selectionFeed(accountId: string, area = "selection"): Prom
     const ranked = fits.sort((a, b) => {
       const ah = section.local && city && a.city.trim().toLowerCase() === city ? 0 : 1;
       const bh = section.local && city && b.city.trim().toLowerCase() === city ? 0 : 1;
-      const ao = a.sortOrder ?? Number.MAX_SAFE_INTEGER;
-      const bo = b.sortOrder ?? Number.MAX_SAFE_INTEGER;
+      const ao = (section.premium ? a.premiumOrder : a.sortOrder) ?? Number.MAX_SAFE_INTEGER;
+      const bo = (section.premium ? b.premiumOrder : b.sortOrder) ?? Number.MAX_SAFE_INTEGER;
       return ah - bh || ao - bo || a.name.localeCompare(b.name);
     });
     return {
