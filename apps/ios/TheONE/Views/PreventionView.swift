@@ -95,6 +95,7 @@ enum PreventionText {
 /// TheONE PREVENTION: the check-ups that matter at the member's age, when
 /// each is due, and longevity doctors TheONE recommends to book with.
 struct PreventionView: View {
+    @Environment(Greeter.self) private var greeter
     @State private var plan: PreventionPlan?
     @State private var error: String?
     @State private var birthYear = Calendar.current.component(.year, from: .now) - 45
@@ -111,6 +112,18 @@ struct PreventionView: View {
                         setup(plan)
                     } else {
                         intro
+                        Button {
+                            greeter.talk(tr("Which check-ups are due for me, and which doctor would you recommend?"))
+                        } label: {
+                            Label(tr("Talk it through with James"), systemImage: "bubble.left.and.text.bubble.right")
+                                .font(.theone(15, weight: .medium))
+                                .foregroundStyle(Theme.accentText)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 13)
+                                .background(Capsule().stroke(Theme.aqua, lineWidth: 1.2))
+                        }
+                        .padding(.horizontal, 20)
+                        .accessibilityIdentifier("prevention.james")
                         ForEach(plan.items) { item in itemCard(item, plan: plan) }
                         doctorsSection(plan)
                         Text(tr("Guidance based on the usual screening programmes; your doctor decides what is right for you."))

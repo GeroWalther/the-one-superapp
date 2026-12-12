@@ -45,6 +45,8 @@ final class SpeechController: NSObject {
 
     func startListening() {
         guard !isListening else { return }
+        // The member is about to speak: no voice talks over them.
+        Self.current?.stopSpeaking()
         // Listening follows the phone's language, so a Japanese member is
         // understood in Japanese; English where the phone's is not supported.
         let recogniser = SFSpeechRecognizer(locale: Locale(identifier: MemberLanguage.tag))
@@ -117,6 +119,11 @@ final class SpeechController: NSObject {
     /// reply in Japanese is spoken by a Japanese voice.
     func speak(_ text: String, respectSilentSwitch: Bool = false) {
         guard !text.isEmpty else { return }
+        // TheONE has one voice: whoever spoke before (the greeting, an area's
+        // question, James in the conversation) falls silent, so two voices
+        // never talk over each other.
+        if let other = Self.current, other !== self { other.stopSpeaking() }
+        Self.current = self
         stopSpeaking()
         isSpeaking = true
 
@@ -138,6 +145,9 @@ final class SpeechController: NSObject {
     /// Who is talking: the personal secretary in TheONE OFFICE has her own
     /// voice; everywhere else TheONE POWER AI speaks.
     var speaker = "powerai"
+
+    /// The voice that spoke last, anywhere in the app.
+    private static weak var current: SpeechController?
 
     /// Which `speak` is current; an older one finishing late stays quiet.
     private var currentTurn: UUID?

@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 import type { PublicAccount } from "../auth/accounts";
 import { getBirthYear } from "../age/service";
 import { listBodyScans } from "../body/service";
-import { fitnessPlans, matchProfiles, prevention, type FitnessPlanDoc } from "../db/collections";
+import { fitnessPlans, labReports, matchProfiles, prevention, type FitnessPlanDoc } from "../db/collections";
 import { getHealthSummary } from "./summary";
 
 /**
@@ -150,12 +150,13 @@ export async function createFitnessPlan(input: {
   if (today >= MAX_PLANS_PER_DAY) return { ok: false, reason: "too_many" };
 
   // What TheONE already knows, so the member never has to repeat it.
-  const [birthYear, prev, match, scans, health] = await Promise.all([
+  const [birthYear, prev, match, scans, health, lab] = await Promise.all([
     getBirthYear(input.account.id),
     (await prevention()).findOne({ accountId }, { projection: { sex: 1 } }),
     (await matchProfiles()).findOne({ accountId }, { projection: { gender: 1 } }),
     listBodyScans(input.account.id, 1),
     getHealthSummary(input.account.id),
+    (await labReports()).findOne({ accountId }, { sort: { takenAt: -1 }, projection: { takenAt: 1, markers: 1 } }),
   ]);
   const about = {
     age: birthYear ? new Date().getUTCFullYear() - birthYear : null,
@@ -165,6 +166,12 @@ export async function createFitnessPlan(input: {
     stepsPerDay: health?.metrics.steps?.avg7 ?? null,
     sleepHours: health?.metrics.sleepHours?.avg7 ?? null,
     restingHeartRate: health?.metrics.restingHeartRate?.avg7 ?? null,
+    // Blood values outside the lab's range from TheONE LAB RESULTS, so the
+    // training and food fit them (e.g. more zone 2 and fewer sugars for a
+    // high HbA1c).
+    labValuesOutsideRange: (lab?.markers ?? [])
+      .filter((m) => m.status === "low" || m.status === "high")
+      .map((m) => ({ name: m.name, value: m.valueText, unit: m.unit, status: m.status })),
   };
 
   const spoken = languageName(input.language, input.account.locale);
@@ -180,6 +187,7 @@ Make a four week plan that truly fits them:
 - Progress over the four weeks (more reps, weight or sets; week 4 may be lighter for recovery). Each session: a short title, the exercises with sets, reps (or time), rest and one short technique note, and cardio (or "" if none). day: "Day 1", "Day 2", ... in ${spoken}.
 - nutrition: four to six concrete points (protein around 1.6 to 2 g per kg body weight per day, vegetables, enough water, for losing weight a moderate deficit of about 300 to 500 kcal, sleep). No supplements beyond protein and creatine as optional, no crash diets, no fasting for days.
 - safety: one short sentence: warm up, stop on pain, and see a doctor before starting if they have heart, joint or other health problems or have not trained for years. If their note mentions pain, an injury, pregnancy or an illness, adapt the plan carefully and say to clear it with their doctor first.
+- If "What TheONE knows" lists labValuesOutsideRange (blood values outside the lab's range from TheONE LAB RESULTS), let them shape the plan gently: for example more zone 2 cardio, steps after meals and fewer sugars for high blood sugar or HbA1c; more fibre and less saturated fat for high LDL. Mention it in one sentence in the summary or nutrition, never diagnose, never name a disease, no medication or doses, and say to talk it through with their doctor.
 - title: short and motivating. summary: two or three warm sentences on why this plan fits them.
 - Never use dashes; use a comma or a colon. Write TheONE exactly like this.`;
 

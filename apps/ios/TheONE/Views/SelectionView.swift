@@ -36,9 +36,6 @@ struct SelectionView: View {
                         LongevityToolsCard()
                         courseCard
                     }
-                    if area == .health {
-                        HealthToolsCard()
-                    }
                     if area == .realestate {
                         findCard
                         sellCard
@@ -1043,9 +1040,13 @@ struct AgePoint: Decodable, Hashable {
 }
 
 /// TheONE LAB RESULTS and TheONE PREVENTION in TheONE LONGEVITY.
+/// Everything for a long, healthy life in TheONE LONGEVITY: blood values,
+/// check-ups, the health overview from Apple Health and TheONE FITNESS.
 struct LongevityToolsCard: View {
     @State private var labs: LabResults?
     @State private var plan: PreventionPlan?
+    @AppStorage("health.connected") private var connected = false
+    @State private var hasPlan = false
 
     var body: some View {
         VStack(spacing: 12) {
@@ -1064,11 +1065,42 @@ struct LongevityToolsCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("longevity.prevention")
+
+            NavigationLink {
+                HealthOverviewView()
+            } label: {
+                AreaToolRow(
+                    symbol: "heart.text.square",
+                    title: tr("Health overview"),
+                    line: connected
+                        ? tr("Steps, sleep, heart and fitness from your iPhone and Apple Watch.")
+                        : tr("Connect Apple Health and see your health at a glance.")
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("longevity.overview")
+
+            NavigationLink {
+                FitnessPlanView()
+            } label: {
+                AreaToolRow(
+                    symbol: "figure.strengthtraining.traditional",
+                    title: "TheONE FITNESS",
+                    line: hasPlan
+                        ? tr("Your training for this week.")
+                        : tr("Lose weight, build muscle: your personal four week plan.")
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("longevity.fitness")
         }
         .padding(.horizontal, 20)
         .task {
             labs = try? await APIClient.shared.send("/longevity/labs")
             plan = try? await APIClient.shared.send("/longevity/prevention")
+            struct Response: Decodable { let plan: FitnessPlan? }
+            let response: Response? = try? await APIClient.shared.send("/health/fitness")
+            hasPlan = response?.plan != nil
         }
     }
 
@@ -1126,46 +1158,3 @@ struct AreaToolRow: View {
     }
 }
 
-/// TheONE HEALTH overview (like Apple Health) and TheONE FITNESS in TheONE HEALTH.
-struct HealthToolsCard: View {
-    @AppStorage("health.connected") private var connected = false
-    @State private var hasPlan = false
-
-    var body: some View {
-        VStack(spacing: 12) {
-            NavigationLink {
-                HealthOverviewView()
-            } label: {
-                AreaToolRow(
-                    symbol: "heart.text.square",
-                    title: tr("Health overview"),
-                    line: connected
-                        ? tr("Steps, sleep, heart and fitness from your iPhone and Apple Watch.")
-                        : tr("Connect Apple Health and see your health at a glance.")
-                )
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("health.overview")
-
-            NavigationLink {
-                FitnessPlanView()
-            } label: {
-                AreaToolRow(
-                    symbol: "figure.strengthtraining.traditional",
-                    title: "TheONE FITNESS",
-                    line: hasPlan
-                        ? tr("Your training for this week.")
-                        : tr("Lose weight, build muscle: your personal four week plan.")
-                )
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("health.fitness")
-        }
-        .padding(.horizontal, 20)
-        .task {
-            struct Response: Decodable { let plan: FitnessPlan? }
-            let response: Response? = try? await APIClient.shared.send("/health/fitness")
-            hasPlan = response?.plan != nil
-        }
-    }
-}

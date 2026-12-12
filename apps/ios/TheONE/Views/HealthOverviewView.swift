@@ -1,7 +1,7 @@
 import SwiftUI
 import Charts
 
-/// TheONE HEALTH overview: the member's health at a glance, like Apple
+/// Health overview in TheONE LONGEVITY: the member's health at a glance, like Apple
 /// Health, in TheONE's design. Read from Apple Health with their permission.
 struct HealthOverviewView: View {
     @Environment(Greeter.self) private var greeter
@@ -29,7 +29,7 @@ struct HealthOverviewView: View {
                         }
                     }
                     Button {
-                        greeter.talk(tr("How are my health values from TheONE HEALTH? What should I improve?"))
+                        greeter.talk(tr("How are my health values from Apple Health? What should I improve?"))
                     } label: {
                         Label(tr("Talk it through with James"), systemImage: "bubble.left.and.text.bubble.right")
                             .font(.theone(15, weight: .medium))
@@ -49,7 +49,7 @@ struct HealthOverviewView: View {
             .padding(20)
         }
         .background(HomeBackground())
-        .navigationTitle(Text(verbatim: "TheONE HEALTH"))
+        .navigationTitle(tr("Health overview"))
         .navigationBarTitleDisplayMode(.inline)
         .task { if connected { await refresh() } }
         .refreshable { if connected { await refresh() } }

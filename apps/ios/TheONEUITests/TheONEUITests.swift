@@ -1652,7 +1652,7 @@ final class TheONEUITests: XCTestCase {
         XCTAssertTrue(app.buttons["age.discuss"].exists)
     }
 
-    /// TheONE LAB RESULTS, TheONE PREVENTION, the TheONE HEALTH overview and TheONE FITNESS.
+    /// TheONE LAB RESULTS and TheONE PREVENTION in TheONE LONGEVITY.
     func testLongevityHealth() throws {
         assertOnLoginScreen()
         type("testmember2", into: app.textFields.firstMatch)
@@ -1701,7 +1701,7 @@ final class TheONEUITests: XCTestCase {
 
     }
 
-    /// The TheONE HEALTH overview (like Apple Health) and TheONE FITNESS.
+    /// The health overview (like Apple Health) and TheONE FITNESS, both in TheONE LONGEVITY.
     func testHealthFitness() throws {
         assertOnLoginScreen()
         type("testmember2", into: app.textFields.firstMatch)
@@ -1717,15 +1717,17 @@ final class TheONEUITests: XCTestCase {
             sleep(1)
         }
 
-        openThroughJames("Öffne bitte TheONE HEALTH.", area: "health")
-        let overview = app.buttons["health.overview"]
-        XCTAssertTrue(overview.waitForExistence(timeout: 15), "no TheONE HEALTH tools")
-        capture("lh8-health")
+        openThroughJames("Öffne bitte TheONE LONGEVITY.", area: "longevity")
+        XCTAssertTrue(app.buttons["longevity.open"].waitForExistence(timeout: 15))
+        let overview = app.buttons["longevity.overview"]
+        for _ in 0..<8 where !(app.buttons["longevity.fitness"].exists && app.buttons["longevity.fitness"].isHittable) { app.swipeUp() }
+        XCTAssertTrue(overview.exists, "no health overview in TheONE LONGEVITY")
+        capture("lh8-longevity-tools")
         overview.tap()
         XCTAssertTrue(app.buttons["health.connect"].waitForExistence(timeout: 10))
         capture("lh9-overview")
         back()
-        app.buttons["health.fitness"].tap()
+        app.buttons["longevity.fitness"].tap()
         let session = app.buttons["fitness.session"].firstMatch
         XCTAssertTrue(session.waitForExistence(timeout: 15), "no fitness plan")
         capture("lh10-fitness")

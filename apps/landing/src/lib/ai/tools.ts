@@ -14,10 +14,10 @@ import { offeringsForAdvice } from "../selection/service";
 import { startPropertySale, listPropertySales, startPropertySearch, PROPERTY_TYPES } from "../realestate/service";
 import { COURSE, completeLesson, courseProgress, listLongevityChecks } from "../longevity/service";
 import { listLabReports } from "../longevity/labs";
-import { getPreventionPlan } from "../longevity/prevention";
+import { SCREENINGS, getPreventionPlan, setPreventionDone, setPreventionSex } from "../longevity/prevention";
 import { getHealthSummary } from "../health/summary";
 import { createFitnessPlan, latestFitnessPlan } from "../health/fitness";
-import { getTheoneAge } from "../age/service";
+import { getTheoneAge, isValidBirthYear, setBirthYear } from "../age/service";
 import { forget, listMemories, MEMORY_CATEGORIES, remember } from "./memory";
 import { legalResearch } from "./legal";
 import { confirmPlan, proposePlan, type PlanView } from "../plans/service";
@@ -188,7 +188,7 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
           type: "string",
           enum: Object.keys(APP_AREAS),
           description:
-            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK, TheONE LAB RESULTS (blood values), TheONE PREVENTION (check-ups and longevity doctors) and the course. health: doctors, the TheONE HEALTH overview (Apple Health: sleep, steps, heart) and TheONE FITNESS. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
+            "office: diary, tasks, documents, Joana. skin_scan and body_scan: the camera scans. age: biological age. marketplace: products from the brands TheONE chose. match: TheONE MATCH. longevity: clinics, TheONE LONGEVITY CHECK, TheONE LAB RESULTS (blood values), TheONE PREVENTION (check-ups and longevity doctors), the health overview (Apple Health: sleep, steps, heart), TheONE FITNESS and the course. health: prevention and health, doctors and clinics. hotels: hotels and resorts. travel: flights and travel. real_estate: buy or sell property. sos: emergency help. messages: their conversations with partners and matches. profile: their profile and settings.",
         },
       },
       required: ["area"],
@@ -368,9 +368,28 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
     input_schema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
+    name: "update_prevention",
+    description:
+      "Updates the member's TheONE PREVENTION when they tell you about it in conversation: a check-up they had (key and the date it was done, YYYY-MM-DD; if they only say the month, use the 1st; never a date in the future), whether they are a woman or a man, or their birth year. Only what they told you; ask the date if you do not know it. Afterwards call get_prevention_plan and tell them when that check-up is due next.",
+    input_schema: {
+      type: "object",
+      properties: {
+        key: {
+          type: "string",
+          enum: ["checkup", "dental", "skin", "eyes", "heart", "colon", "gyn", "mammography", "prostate", "aorta", "vaccines"],
+          description: "checkup: longevity check-up with blood values; dental: dentist and cleaning; skin: skin cancer screening; eyes: eye check with eye pressure; heart: heart check with ECG and ultrasound; colon: colonoscopy; gyn: gynaecology; mammography; prostate; aorta: abdominal aorta ultrasound; vaccines: vaccination status.",
+        },
+        done: { type: "string", description: "The date the check-up was done, YYYY-MM-DD." },
+        sex: { type: "string", enum: ["woman", "man"] },
+        birth_year: { type: "integer" },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
     name: "get_health_overview",
     description:
-      "The member's TheONE HEALTH overview from Apple Health on their iPhone (only if they connected it): 7 and 30 day averages and the latest value of steps, sleep hours, resting heart rate, heart rate variability (HRV), VO2max, active energy and weight. Call it whenever the member talks about sleep, energy, fitness, steps, heart, stress, recovery, weight or training, so your advice uses their real values.",
+      "The member's health overview in TheONE LONGEVITY, from Apple Health on their iPhone (only if they connected it): 7 and 30 day averages and the latest value of steps, sleep hours, resting heart rate, heart rate variability (HRV), VO2max, active energy and weight. Call it whenever the member talks about sleep, energy, fitness, steps, heart, stress, recovery, weight or training, so your advice uses their real values.",
     input_schema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -382,7 +401,7 @@ export const ASSISTANT_TOOLS: Anthropic.Tool[] = [
   {
     name: "create_fitness_plan",
     description:
-      "Makes the member a TheONE FITNESS (four weeks, to lose weight, build muscle or both), personal to their age, TheONE BODY SCAN and TheONE HEALTH overview, and shows it in TheONE HEALTH. Takes about a minute. Call it when the member wants a training or fitness plan, to lose weight with exercise or to build muscle. Ask only what you do not know yet, in one natural question: the goal, how many days a week and where they train (gym, home, outdoor); assume intermediate level and 45 minutes unless they say otherwise. Then call it, and afterwards tell them the plan in two or three sentences and offer to open it with open_in_app (health).",
+      "Makes the member a TheONE FITNESS (four weeks, to lose weight, build muscle or both), personal to their age, TheONE BODY SCAN and health overview, and shows it in TheONE LONGEVITY. Takes about a minute. Call it when the member wants a training or fitness plan, to lose weight with exercise or to build muscle. Ask only what you do not know yet, in one natural question: the goal, how many days a week and where they train (gym, home, outdoor); assume intermediate level and 45 minutes unless they say otherwise. Then call it, and afterwards tell them the plan in two or three sentences and offer to open it with open_in_app (longevity).",
     input_schema: {
       type: "object",
       properties: {
@@ -831,12 +850,36 @@ export async function runAssistantTool(
         };
       }
 
+      case "update_prevention": {
+        const changed: string[] = [];
+        if (input.sex === "woman" || input.sex === "man") {
+          await setPreventionSex(account.id, input.sex);
+          changed.push("sex");
+        }
+        if (input.birth_year !== undefined) {
+          if (!isValidBirthYear(input.birth_year)) return { content: "That birth year is not valid. Ask again.", isError: true };
+          await setBirthYear(account.id, input.birth_year);
+          changed.push("birth year");
+        }
+        if (input.key !== undefined) {
+          const key = String(input.key);
+          if (!SCREENINGS.some((s) => s.key === key) || typeof input.done !== "string") {
+            return { content: "Give the check-up and the date it was done (YYYY-MM-DD).", isError: true };
+          }
+          const ok = await setPreventionDone(account.id, key, input.done);
+          if (!ok) return { content: "That date is not valid: it must be a real date, not in the future. Ask the member again.", isError: true };
+          changed.push(`${input.key} done on ${input.done}`);
+        }
+        if (changed.length === 0) return { content: "Nothing to update: give a check-up with its date, the sex or the birth year.", isError: true };
+        return { content: `Saved in TheONE PREVENTION: ${changed.join(", ")}. Now call get_prevention_plan and tell the member what is due next.` };
+      }
+
       case "get_health_overview": {
         const summary = await getHealthSummary(account.id);
         if (!summary) {
           return {
             content:
-              "The member has not connected Apple Health yet. Offer it: in TheONE HEALTH they connect it once, then you see their sleep, steps, heart and fitness and can coach with real values. Offer to open it with open_in_app (health).",
+              "The member has not connected Apple Health yet. Offer it: in TheONE LONGEVITY they connect it once, then you see their sleep, steps, heart and fitness and can coach with real values. Offer to open it with open_in_app (longevity).",
           };
         }
         return { content: JSON.stringify(summary) };
@@ -871,7 +914,7 @@ export async function runAssistantTool(
         return {
           content:
             JSON.stringify(result.plan) +
-            "\nThe plan is saved and shown in TheONE HEALTH. Summarise it in two or three sentences and offer to open it with open_in_app (health).",
+            "\nThe plan is saved and shown in TheONE LONGEVITY. Summarise it in two or three sentences and offer to open it with open_in_app (longevity).",
         };
       }
 

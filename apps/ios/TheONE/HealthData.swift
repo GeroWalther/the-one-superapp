@@ -1,7 +1,7 @@
 import Foundation
 import HealthKit
 
-/// TheONE HEALTH reads the member's own health data from Apple Health, only
+/// TheONE LONGEVITY reads the member's own health data from Apple Health, only
 /// with their permission and only to read. Single measurements stay on the
 /// iPhone; TheONE receives 7 and 30 day averages.
 @MainActor

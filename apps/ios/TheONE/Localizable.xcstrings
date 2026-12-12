@@ -50209,60 +50209,60 @@
         }
       }
     },
-    "How are my health values from TheONE HEALTH? What should I improve?": {
+    "How are my health values from Apple Health? What should I improve?": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我在 TheONE HEALTH 中的健康数据怎么样？我该改善哪些方面？"
+            "value": "我在 Apple Health 中的健康数据怎么样？我该改善哪些方面？"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Как мои показатели в TheONE HEALTH? Что мне стоит улучшить?"
+            "value": "Как мои показатели в Apple Health? Что мне стоит улучшить?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Que disent mes valeurs de santé dans TheONE HEALTH ? Que devrais-je améliorer ?"
+            "value": "Que disent mes valeurs de santé dans Apple Health ? Que devrais-je améliorer ?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Cómo están mis valores de salud de TheONE HEALTH? ¿Qué debería mejorar?"
+            "value": "¿Cómo están mis valores de salud de Apple Health? ¿Qué debería mejorar?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Come sono i miei valori di salute in TheONE HEALTH? Cosa dovrei migliorare?"
+            "value": "Come sono i miei valori di salute in Apple Health? Cosa dovrei migliorare?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie stehen meine Gesundheitswerte aus TheONE HEALTH? Was sollte ich verbessern?"
+            "value": "Wie stehen meine Gesundheitswerte aus Apple Health? Was sollte ich verbessern?"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kakve su moje zdravstvene vrijednosti iz TheONE HEALTH? Što bih trebao poboljšati?"
+            "value": "Kakve su moje zdravstvene vrijednosti iz Apple Health? Što bih trebao poboljšati?"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "كيف هي قيمي الصحية من TheONE HEALTH؟ وما الذي يجب أن أحسّنه؟"
+            "value": "كيف هي قيمي الصحية من Apple Health؟ وما الذي يجب أن أحسّنه؟"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "TheONE HEALTH'teki sağlık değerlerim nasıl? Neyi iyileştirmeliyim?"
+            "value": "Apple Health'teki sağlık değerlerim nasıl? Neyi iyileştirmeliyim?"
           }
         }
       }
@@ -51253,60 +51253,60 @@
         }
       }
     },
-    "Four weeks, made for you: your goal, your days, your place. TheONE also uses your TheONE BODY SCAN and TheONE HEALTH.": {
+    "Four weeks, made for you: your goal, your days, your place. TheONE also uses your TheONE BODY SCAN and your health overview.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "为你量身定制的四周计划：你的目标、你的时间、你的场地。TheONE 还会参考你的 TheONE BODY SCAN 和 TheONE HEALTH 数据。"
+            "value": "为你量身定制的四周计划：你的目标、你的时间、你的场地。TheONE 还会参考你的 TheONE BODY SCAN 和健康概览。"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Четыре недели, созданные для тебя: твоя цель, твои дни, твоё место. TheONE также учитывает твои TheONE BODY SCAN и TheONE HEALTH."
+            "value": "Четыре недели, созданные для тебя: твоя цель, твои дни, твоё место. TheONE также учитывает твой TheONE BODY SCAN и твой обзор здоровья."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quatre semaines, conçues pour toi : ton objectif, tes jours, ton lieu. TheONE utilise aussi ton TheONE BODY SCAN et TheONE HEALTH."
+            "value": "Quatre semaines, conçues pour toi : ton objectif, tes jours, ton lieu. TheONE utilise aussi ton TheONE BODY SCAN et ton aperçu santé."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuatro semanas hechas para ti: tu objetivo, tus días, tu lugar. TheONE también tiene en cuenta tu TheONE BODY SCAN y TheONE HEALTH."
+            "value": "Cuatro semanas hechas para ti: tu objetivo, tus días, tu lugar. TheONE también tiene en cuenta tu TheONE BODY SCAN y tu resumen de salud."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quattro settimane su misura per te: il tuo obiettivo, i tuoi giorni, il tuo luogo. TheONE usa anche il tuo TheONE BODY SCAN e TheONE HEALTH."
+            "value": "Quattro settimane su misura per te: il tuo obiettivo, i tuoi giorni, il tuo luogo. TheONE usa anche il tuo TheONE BODY SCAN e la tua panoramica salute."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vier Wochen, für dich gemacht: dein Ziel, deine Tage, dein Ort. TheONE nutzt auch deinen TheONE BODY SCAN und TheONE HEALTH."
+            "value": "Vier Wochen, für dich gemacht: dein Ziel, deine Tage, dein Ort. TheONE nutzt auch deinen TheONE BODY SCAN und deine Gesundheitsübersicht."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Četiri tjedna, izrađeno za tebe: tvoj cilj, tvoji dani, tvoje mjesto. TheONE koristi i tvoj TheONE BODY SCAN i TheONE HEALTH."
+            "value": "Četiri tjedna, izrađeno za tebe: tvoj cilj, tvoji dani, tvoje mjesto. TheONE koristi i tvoj TheONE BODY SCAN i tvoj pregled zdravlja."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أربعة أسابيع مصممة لك: هدفك، أيامك، مكانك. يستخدم TheONE أيضًا TheONE BODY SCAN و TheONE HEALTH الخاصين بك."
+            "value": "أربعة أسابيع مصممة لك: هدفك، أيامك، مكانك. يستخدم TheONE أيضًا TheONE BODY SCAN الخاص بك ونظرتك العامة على الصحة."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sana özel dört hafta: hedefin, günlerin, mekânın. TheONE ayrıca TheONE BODY SCAN ve TheONE HEALTH verilerini de kullanır."
+            "value": "Sana özel dört hafta: hedefin, günlerin, mekânın. TheONE ayrıca TheONE BODY SCAN ve sağlık özeti verilerini de kullanır."
           }
         }
       }
@@ -53511,6 +53511,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilo ver, kas yap: sana özel dört haftalık plan."
+          }
+        }
+      }
+    },
+    "Which check-ups are due for me, and which doctor would you recommend?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welche Vorsorgeuntersuchungen stehen bei mir an, und welchen Arzt empfiehlst du mir?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quels examens de prévention dois-je faire maintenant, et quel médecin me recommandes-tu ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quali controlli di prevenzione devo fare adesso, e quale medico mi consigli?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué chequeos de prevención me tocan ahora y qué médico me recomiendas?"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koji preventivni pregledi su mi sada na redu i kojeg liječnika mi preporučuješ?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Какие профилактические обследования мне сейчас нужны и какого врача ты мне порекомендуешь?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi check-up'ların zamanı geldi ve bana hangi doktoru önerirsin?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما الفحوصات الوقائية المستحقة لي الآن، وأي طبيب تنصحني به؟"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我现在该做哪些预防检查？你推荐哪位医生？"
           }
         }
       }

@@ -3,7 +3,7 @@ import { ObjectId } from "mongodb";
 import { healthSummaries, type HealthSummaryDoc } from "../db/collections";
 
 /**
- * TheONE HEALTH overview: the averages the member's iPhone computed from
+ * Health overview in TheONE LONGEVITY: the averages the member's iPhone computed from
  * Apple Health (sleep, steps, resting heart rate, heart rate variability,
  * VO2max, active energy, weight), so TheONE POWER AI can coach with real
  * values. Single measurements never leave the iPhone.
