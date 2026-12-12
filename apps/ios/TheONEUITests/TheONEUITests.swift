@@ -1652,6 +1652,88 @@ final class TheONEUITests: XCTestCase {
         XCTAssertTrue(app.buttons["age.discuss"].exists)
     }
 
+    /// TheONE LAB RESULTS, TheONE PREVENTION, the TheONE HEALTH overview and TheONE FITNESS.
+    func testLongevityHealth() throws {
+        assertOnLoginScreen()
+        type("testmember2", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: tabBar)
+        sleep(2)
+
+        func reveal(_ element: XCUIElement) {
+            for _ in 0..<8 where !(element.exists && element.isHittable) { app.swipeUp() }
+        }
+        func back() {
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            sleep(1)
+        }
+
+        openThroughJames("Öffne bitte TheONE LONGEVITY.", area: "longevity")
+        XCTAssertTrue(app.buttons["longevity.open"].waitForExistence(timeout: 15))
+        capture("lh1-longevity")
+        let labs = app.buttons["longevity.labs"]
+        reveal(labs)
+        capture("lh2-tools")
+        labs.tap()
+        let report = app.buttons["labs.report"].firstMatch
+        XCTAssertTrue(report.waitForExistence(timeout: 15), "no lab report listed")
+        capture("lh3-labs")
+        report.tap()
+        sleep(2)
+        capture("lh4-report")
+        app.swipeUp()
+        capture("lh5-report-values")
+        back()
+        back()
+
+        let prevention = app.buttons["longevity.prevention"]
+        reveal(prevention)
+        prevention.tap()
+        XCTAssertTrue(app.buttons["prevention.done.checkup"].waitForExistence(timeout: 15), "no prevention plan")
+        capture("lh6-prevention")
+        for _ in 0..<6 { app.swipeUp() }
+        capture("lh7-doctors")
+        back()
+
+    }
+
+    /// The TheONE HEALTH overview (like Apple Health) and TheONE FITNESS.
+    func testHealthFitness() throws {
+        assertOnLoginScreen()
+        type("testmember2", into: app.textFields.firstMatch)
+        type("TestPassword2026!", into: app.secureTextFields.firstMatch)
+        app.buttons["login.submit"].tap()
+        dismissSystemPrompts()
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 25))
+        dismissSystemPrompts()
+        goHome(leaving: tabBar)
+        sleep(2)
+        func back() {
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            sleep(1)
+        }
+
+        openThroughJames("Öffne bitte TheONE HEALTH.", area: "health")
+        let overview = app.buttons["health.overview"]
+        XCTAssertTrue(overview.waitForExistence(timeout: 15), "no TheONE HEALTH tools")
+        capture("lh8-health")
+        overview.tap()
+        XCTAssertTrue(app.buttons["health.connect"].waitForExistence(timeout: 10))
+        capture("lh9-overview")
+        back()
+        app.buttons["health.fitness"].tap()
+        let session = app.buttons["fitness.session"].firstMatch
+        XCTAssertTrue(session.waitForExistence(timeout: 15), "no fitness plan")
+        capture("lh10-fitness")
+        session.tap()
+        sleep(1)
+        capture("lh11-session")
+    }
+
     func testLongevityCheck() throws {
         assertOnLoginScreen()
         type("testmember", into: app.textFields.firstMatch)

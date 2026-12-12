@@ -13,6 +13,9 @@ struct SelectionView: View {
     @State private var showFind = false
     @State private var showCheck = false
     @State private var lastCheck: LongevityCheck?
+    @State private var checks: [LongevityCheck] = []
+    @State private var ageHistory: [AgePoint] = []
+    @State private var checkReminded = false
     @State private var completedLessons: Set<String> = []
 
     @State private var feed: SelectionFeed?
@@ -30,7 +33,11 @@ struct SelectionView: View {
 
                     if area == .longevity {
                         longevityCheckCard
+                        LongevityToolsCard()
                         courseCard
+                    }
+                    if area == .health {
+                        HealthToolsCard()
                     }
                     if area == .realestate {
                         findCard
@@ -120,6 +127,14 @@ struct SelectionView: View {
                 struct Checks: Decodable { let checks: [LongevityCheck] }
                 if let response: Checks = try? await APIClient.shared.send("/longevity/checks") {
                     lastCheck = response.checks.first
+                    checks = response.checks
+                }
+                struct Age: Decodable {
+                    struct Inner: Decodable { let history: [AgePoint]? }
+                    let age: Inner
+                }
+                if let response: Age = try? await APIClient.shared.send("/age") {
+                    ageHistory = response.age.history ?? []
                 }
             }
             .sheet(isPresented: $showAllPartners) {
@@ -331,6 +346,7 @@ struct SelectionView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                progress(lastCheck)
             }
             Button { showCheck = true } label: {
                 Label(tr("Start TheONE LONGEVITY CHECK"), systemImage: "hourglass")
@@ -349,6 +365,74 @@ struct SelectionView: View {
                 .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.line, lineWidth: 1))
         )
         .padding(.horizontal, 20)
+    }
+
+    /// TheONE LONGEVITY CHECK every three months: what changed since the
+    /// first one, and when the next is due.
+    @ViewBuilder
+    private func progress(_ last: LongevityCheck) -> some View {
+        let first = checks.last
+        let next = LabFormat.date(last.createdAt).map { $0.addingTimeInterval(90 * 86_400) }
+        VStack(alignment: .leading, spacing: 8) {
+            if let first, first.id != last.id {
+                let delta = last.score - first.score
+                Label(tr("Since %@: %@ points", LabFormat.show(first.createdAt), delta >= 0 ? "+\(delta)" : "\(delta)"),
+                      systemImage: delta >= 0 ? "arrow.up.right" : "arrow.down.right")
+                    .font(.theone(14, weight: .medium))
+                    .foregroundStyle(delta >= 0 ? Theme.accentText : LabColors.off)
+            }
+            if ageHistory.count > 1, let start = ageHistory.first, let now = ageHistory.last {
+                let years = start.theoneAge - now.theoneAge
+                if years != 0 {
+                    Label(years > 0
+                          ? tr("TheONE AGE: %@ years younger than on %@", LabFormat.number(years), LabFormat.show(start.at))
+                          : tr("TheONE AGE: %@ years older than on %@", LabFormat.number(-years), LabFormat.show(start.at)),
+                          systemImage: "hourglass")
+                        .font(.theone(14, weight: .medium))
+                        .foregroundStyle(years > 0 ? Theme.accentText : LabColors.off)
+                }
+            }
+            if let next {
+                HStack {
+                    Text(next <= .now
+                         ? tr("Time for your next TheONE LONGEVITY CHECK")
+                         : tr("Next TheONE LONGEVITY CHECK: %@", LabFormat.show(next.formatted(.iso8601.year().month().day()))))
+                        .font(.theone(13))
+                        .foregroundStyle(next <= .now ? LabColors.off : Theme.inkSoft)
+                    Spacer()
+                    if next > .now {
+                        Button {
+                            remindCheck(at: next)
+                        } label: {
+                            Image(systemName: checkReminded ? "bell.fill" : "bell")
+                                .foregroundStyle(Theme.aqua)
+                        }
+                        .disabled(checkReminded)
+                        .accessibilityLabel(tr("Remind me"))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityIdentifier("longevity.progress")
+    }
+
+    private func remindCheck(at date: Date) {
+        let start = Calendar.current.date(bySettingHour: 9, minute: 0, second: 0, of: date) ?? date
+        let json: [String: Any] = [
+            "id": "longevity.check.next",
+            "kind": "task",
+            "title": "TheONE LONGEVITY CHECK",
+            "notes": tr("Three months are up: see how far you have come."),
+            "startsAt": ISO8601DateFormatter().string(from: start),
+            "allDay": true,
+            "remindMinutesBefore": 0,
+        ]
+        guard let item = AgendaItem(json) else { return }
+        Task {
+            await DeviceCalendar.shared.write(item)
+            checkReminded = true
+        }
     }
 
     private var header: some View {
@@ -948,6 +1032,140 @@ struct OfferingDetailView: View {
             chat = (response.conversationId, response.partnerName)
         } catch {
             self.error = (error as? APIError)?.errorDescription ?? tr("Something went wrong. Please try again.")
+        }
+    }
+}
+
+/// One point of TheONE AGE over time.
+struct AgePoint: Decodable, Hashable {
+    let at: String
+    let theoneAge: Double
+}
+
+/// TheONE LAB RESULTS and TheONE PREVENTION in TheONE LONGEVITY.
+struct LongevityToolsCard: View {
+    @State private var labs: LabResults?
+    @State private var plan: PreventionPlan?
+
+    var body: some View {
+        VStack(spacing: 12) {
+            NavigationLink {
+                LabResultsView()
+            } label: {
+                AreaToolRow(symbol: "drop.fill", title: "TheONE LAB RESULTS", line: labLine)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("longevity.labs")
+
+            NavigationLink {
+                PreventionView()
+            } label: {
+                AreaToolRow(symbol: "stethoscope", title: "TheONE PREVENTION", line: preventionLine)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("longevity.prevention")
+        }
+        .padding(.horizontal, 20)
+        .task {
+            labs = try? await APIClient.shared.send("/longevity/labs")
+            plan = try? await APIClient.shared.send("/longevity/prevention")
+        }
+    }
+
+    private var labLine: String {
+        guard let report = labs?.reports.first else {
+            return tr("Your blood values explained, and how they change over the years.")
+        }
+        return report.outOfRange == 0
+            ? tr("Latest: %@, all values within range", LabFormat.show(report.day))
+            : tr("Latest: %@, %d outside the range", LabFormat.show(report.day), report.outOfRange)
+    }
+
+    private var preventionLine: String {
+        guard let plan, plan.birthYear != nil, plan.sex != nil else {
+            return tr("Your check-ups by age, with longevity doctors in Germany, Austria, Switzerland and Dubai.")
+        }
+        let due = plan.items.filter { $0.status == "due" }.count
+        return due == 0 ? tr("All check-ups up to date") : tr("%d check-ups due now", due)
+    }
+
+}
+
+/// One tool inside a TheONE area: symbol, name, one line of status.
+struct AreaToolRow: View {
+    let symbol: String
+    let title: String
+    let line: String
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(systemName: symbol)
+                .font(.system(size: 22, weight: .light))
+                .foregroundStyle(Theme.aqua)
+                .frame(width: 40, height: 40)
+                .background(Circle().fill(Theme.aquaTint))
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: title)
+                    .font(.theone(14, weight: .semibold))
+                    .tracking(1.2)
+                    .foregroundStyle(Theme.accentText)
+                Text(line)
+                    .font(.theone(14))
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").foregroundStyle(Theme.inkFaint)
+        }
+        .padding(18)
+        .background(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Theme.panel.opacity(0.88))
+                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.line, lineWidth: 1))
+        )
+    }
+}
+
+/// TheONE HEALTH overview (like Apple Health) and TheONE FITNESS in TheONE HEALTH.
+struct HealthToolsCard: View {
+    @AppStorage("health.connected") private var connected = false
+    @State private var hasPlan = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            NavigationLink {
+                HealthOverviewView()
+            } label: {
+                AreaToolRow(
+                    symbol: "heart.text.square",
+                    title: tr("Health overview"),
+                    line: connected
+                        ? tr("Steps, sleep, heart and fitness from your iPhone and Apple Watch.")
+                        : tr("Connect Apple Health and see your health at a glance.")
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("health.overview")
+
+            NavigationLink {
+                FitnessPlanView()
+            } label: {
+                AreaToolRow(
+                    symbol: "figure.strengthtraining.traditional",
+                    title: "TheONE FITNESS",
+                    line: hasPlan
+                        ? tr("Your training for this week.")
+                        : tr("Lose weight, build muscle: your personal four week plan.")
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("health.fitness")
+        }
+        .padding(.horizontal, 20)
+        .task {
+            struct Response: Decodable { let plan: FitnessPlan? }
+            let response: Response? = try? await APIClient.shared.send("/health/fitness")
+            hasPlan = response?.plan != nil
         }
     }
 }

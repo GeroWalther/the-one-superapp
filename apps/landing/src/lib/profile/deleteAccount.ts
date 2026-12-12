@@ -24,6 +24,10 @@ import {
   bodyScans,
   sosEvents,
   theoneAge,
+  labReports,
+  prevention,
+  healthSummaries,
+  fitnessPlans,
 } from "../db/collections";
 import { stripe } from "../billing/stripe";
 import { deleteMatchProfile } from "../match/service";
@@ -91,6 +95,10 @@ export async function deleteMemberAccount(accountId: string): Promise<DeleteAcco
     (await longevityChecks()).deleteMany({ accountId: id }),
     (await longevityCourse()).deleteMany({ accountId: id }),
     (await theoneAge()).deleteMany({ accountId: id }),
+    (await labReports()).deleteMany({ accountId: id }),
+    (await prevention()).deleteMany({ accountId: id }),
+    (await healthSummaries()).deleteMany({ accountId: id }),
+    (await fitnessPlans()).deleteMany({ accountId: id }),
     (await plans()).deleteMany({ accountId: id }),
     (await propertySales()).deleteMany({ accountId: id }),
     (await propertySearches()).deleteMany({ accountId: id }),
