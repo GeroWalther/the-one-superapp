@@ -595,20 +595,36 @@ struct AssistantView: View {
         .padding(.bottom, 10)
     }
 
-    /// Who the member is talking to: the name, the role, and what powers it.
-    private func nameBlock(_ name: String, role: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: name)
-                .font(.theoneHeading(26))
-                .foregroundStyle(Theme.heading)
-            Text(role)
-                .font(.theone(15, weight: .medium))
-                .foregroundStyle(Theme.inkSoft)
-            Text(verbatim: "powered by TheONE POWER AI")
-                .font(.theone(11.5, weight: .semibold))
-                .tracking(1.2)
-                .foregroundStyle(Theme.petrolLight)
-                .padding(.top, 2)
+    /// Who the member is talking to: a portrait, the name, the role, and
+    /// what powers it.
+    private func nameBlock(_ name: String, role: String, portrait: String? = nil) -> some View {
+        HStack(alignment: .center, spacing: 14) {
+            // James's face, from TheONE's own photo of the man with the app
+            // (owner, 2026-12-12); "powered by TheONE POWER AI" stays beside
+            // it, so it is always clear James is TheONE's AI assistant.
+            if let portrait {
+                Image(portrait)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 68, height: 68)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Theme.aqua.opacity(0.55), lineWidth: 1.5))
+                    .shadow(color: Theme.petrolDeep.opacity(0.18), radius: 6, y: 2)
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: name)
+                    .font(.theoneHeading(26))
+                    .foregroundStyle(Theme.heading)
+                Text(role)
+                    .font(.theone(15, weight: .medium))
+                    .foregroundStyle(Theme.inkSoft)
+                Text(verbatim: "powered by TheONE POWER AI")
+                    .font(.theone(11.5, weight: .semibold))
+                    .tracking(1.2)
+                    .foregroundStyle(Theme.petrolLight)
+                    .padding(.top, 2)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("assistant.name")
@@ -616,7 +632,7 @@ struct AssistantView: View {
 
     private var assistantIntro: some View {
         VStack(alignment: .leading, spacing: 12) {
-            nameBlock("James", role: tr("Your personal assistant"))
+            nameBlock("James", role: tr("Your personal assistant"), portrait: "JamesPortrait")
 
             if let words = greeter.text {
                 // The greeting from the start screen, as the assistant's
