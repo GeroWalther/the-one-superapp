@@ -17583,6 +17583,64 @@
         }
       }
     },
+    "Please type here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte hier tippen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci d'écrire ici"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi qui, per favore"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribe aquí, por favor"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Molimo, upiši ovdje"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожалуйста, напиши здесь"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lütfen buraya yaz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在这里输入"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يرجى الكتابة هنا"
+          }
+        }
+      }
+    },
     "Plot": {
       "extractionState": "manual",
       "localizations": {
@@ -21709,6 +21767,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kar"
+          }
+        }
+      }
+    },
+    "So that what you say stays private, this iPhone listens only on the device itself, and it cannot do that in this language. Please type your message.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Damit privat bleibt, was du sagst, hört dieses iPhone nur auf dem Gerät selbst zu, und das geht in dieser Sprache nicht. Bitte tippe deine Nachricht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour que ce que tu dis reste privé, cet iPhone n'écoute que sur l'appareil lui-même, ce qui n'est pas possible dans cette langue. Merci d'écrire ton message."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perché ciò che dici resti privato, questo iPhone ascolta solo sul dispositivo stesso, e in questa lingua non è possibile. Scrivi il tuo messaggio, per favore."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para que lo que dices siga siendo privado, este iPhone solo escucha en el propio dispositivo, y en este idioma no es posible. Escribe tu mensaje, por favor."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kako bi ono što kažeš ostalo privatno, ovaj iPhone sluša samo na samom uređaju, a na ovom jeziku to nije moguće. Molimo, upiši svoju poruku."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтобы сказанное тобой оставалось личным, этот iPhone слушает только на самом устройстве, а на этом языке это невозможно. Пожалуйста, напиши своё сообщение."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söylediklerinin gizli kalması için bu iPhone yalnızca cihazın kendisinde dinler ve bu dilde bu mümkün değil. Lütfen mesajını yaz."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为了让你说的话保持私密，这部 iPhone 只在设备本机上聆听，而这种语言无法在本机识别。请输入你的消息。"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حتى يبقى ما تقوله خاصًا، يستمع هذا الـ iPhone على الجهاز نفسه فقط، وهذا غير ممكن بهذه اللغة. يرجى كتابة رسالتك."
           }
         }
       }
@@ -26606,6 +26722,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "TheONE'dan beklentin"
+          }
+        }
+      }
+    },
+    "What can I do for you?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was kann ich für dich tun?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que puis-je faire pour toi ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa posso fare per te?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué puedo hacer por ti?"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Što mogu učiniti za tebe?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чем я могу тебе помочь?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senin için ne yapabilirim?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我能为你做些什么？"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا يمكنني أن أفعل من أجلك؟"
           }
         }
       }

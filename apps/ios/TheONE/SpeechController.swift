@@ -6,8 +6,9 @@ import Speech
 ///
 /// `SFSpeechRecognizer` with `requiresOnDeviceRecognition` keeps audio off
 /// Apple's servers, which matters for a platform where members describe medical
-/// and financial situations out loud. It also means no per-minute vendor cost
-/// and no extra key to manage.
+/// and financial situations out loud. It is required, never just preferred:
+/// where this iPhone cannot recognise the language on the device, nothing is
+/// recorded and the member types instead (owner's decision, 12 Dec 2026).
 @MainActor
 @Observable
 final class SpeechController: NSObject {
@@ -15,6 +16,9 @@ final class SpeechController: NSObject {
     var isListening = false
     var isSpeaking = false
     var permissionDenied = false
+    /// This iPhone cannot recognise the member's language on the device itself:
+    /// nothing was recorded, the app asks them to type instead.
+    var onDeviceUnavailable = false
 
 
     private var recogniser: SFSpeechRecognizer?
@@ -52,6 +56,11 @@ final class SpeechController: NSObject {
         let recogniser = SFSpeechRecognizer(locale: Locale(identifier: MemberLanguage.tag))
             ?? SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
         guard let recogniser, recogniser.isAvailable else { return }
+        // Private or not at all: the audio never goes to Apple's servers.
+        guard recogniser.supportsOnDeviceRecognition else {
+            onDeviceUnavailable = true
+            return
+        }
         self.recogniser = recogniser
 
         stopSpeaking()
@@ -64,10 +73,8 @@ final class SpeechController: NSObject {
 
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
-            // Keeps the audio on the phone. Falls back automatically if the
-            // device cannot do it, which is why this is a preference not a
-            // guarantee.
-            request.requiresOnDeviceRecognition = recogniser.supportsOnDeviceRecognition
+            // Keeps the audio on the phone, always.
+            request.requiresOnDeviceRecognition = true
             self.request = request
 
             let input = engine.inputNode
@@ -182,7 +189,11 @@ final class SpeechController: NSObject {
             let player = try AVAudioPlayer(data: audio)
             player.delegate = self
             self.player = player
-            if !player.play() { isSpeaking = false }
+            // Decoded and buffered before it starts, and started a moment
+            // after the audio session woke up: the first word then begins
+            // cleanly instead of catching for a split second.
+            player.prepareToPlay()
+            if !player.play(atTime: player.deviceCurrentTime + 0.15) { isSpeaking = false }
         } catch {
             isSpeaking = false
         }
