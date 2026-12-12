@@ -52,9 +52,14 @@ final class Greeter {
         // them first thing, as part of the hello, in the member's language.
         let matches = await unannouncedMatches(for: account.id)
         var words: String
-        if let fetched = await fetch(hour: hour, matches: matches.map(\.firstName)) {
+        switch await fetch(hour: hour, matches: matches.map(\.firstName)) {
+        case .first?:
+            // The very first sign-in: James welcomes the member, once.
+            words = Self.welcome(partner: account.role == "partner")
+            if !matches.isEmpty { words += " " + Self.matchNews(matches) }
+        case .words(let fetched)?:
             words = fetched
-        } else {
+        case nil:
             words = Self.fallback(for: account, hour: hour)
             if !matches.isEmpty { words += " " + Self.matchNews(matches) }
         }
@@ -131,18 +136,36 @@ final class Greeter {
         greetedAccountId = nil
     }
 
-    private func fetch(hour: Int, matches: [String]) async -> String? {
-        struct Response: Decodable { let greeting: String }
+    /// What the server says to open with: the one welcome at the very first
+    /// sign-in, or the personal greeting every time after.
+    private enum Hello: Sendable {
+        case first
+        case words(String)
+    }
+
+    /// Said once, at the member's very first sign-in.
+    static func welcome(partner: Bool) -> String {
+        partner
+            ? tr("Welcome to TheONE POWER AI. I am your personal assistant and I am at your service.")
+            : tr("Welcome to TheONE POWER AI. I am your personal assistant and I am here for you.")
+    }
+
+    private func fetch(hour: Int, matches: [String]) async -> Hello? {
+        struct Response: Decodable {
+            let greeting: String?
+            let first: Bool?
+        }
         // A greeting that arrives after the member has moved on is worse than
         // the plain one, so the wait is capped.
-        return await withTaskGroup(of: String?.self) { group in
+        return await withTaskGroup(of: Hello?.self) { group in
             group.addTask {
                 let response: Response? = try? await APIClient.shared.send(
                     "/assistant/greeting",
                     method: "POST",
                     body: ["hour": hour, "language": MemberLanguage.tag, "matches": matches]
                 )
-                return response?.greeting
+                if response?.first == true { return .first }
+                return response?.greeting.map { .words($0) }
             }
             group.addTask {
                 try? await Task.sleep(for: .seconds(6))

@@ -621,6 +621,8 @@ struct AssistantView: View {
                     .foregroundStyle(Theme.inkSoft)
             }
 
+            areas
+
             VStack(alignment: .leading, spacing: 8) {
                 ForEach([
                     "My teeth have been hurting for a week.",
@@ -651,6 +653,51 @@ struct AssistantView: View {
             .padding(.top, 6)
         }
         .padding(.bottom, 10)
+    }
+
+    /// Every area of TheONE, right under James's greeting: tap one, or just
+    /// tell James what you need and he opens it.
+    private var areas: some View {
+        let list: [AppArea] = [.longevity, .health, .office, .marketplace, .match, .skinScan, .bodyScan, .age, .hotels, .travel, .realEstate]
+            .filter { $0 != .match || session.account?.role != "partner" }
+        return VStack(alignment: .leading, spacing: 10) {
+            // Not upper-cased: TheONE is always written exactly like this.
+            Text(tr("Everything in TheONE"))
+                .font(.theone(13, weight: .semibold))
+                .tracking(0.6)
+                .foregroundStyle(Theme.petrolLight)
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                ForEach(list) { area in
+                    Button { open(area) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: area.symbol)
+                                .font(.system(size: 14, weight: .light))
+                                .foregroundStyle(.white)
+                                .frame(width: 30, height: 30)
+                                .background(Circle().fill(Theme.petrolDeep))
+                            Text(verbatim: area.title)
+                                .font(.theone(12.5, weight: .semibold))
+                                .foregroundStyle(Theme.heading)
+                                .multilineTextAlignment(.leading)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.85)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(.white.opacity(0.9))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1))
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("assistant.area.\(area.rawValue)")
+                }
+            }
+        }
+        .padding(.top, 6)
     }
 
     private var composer: some View {

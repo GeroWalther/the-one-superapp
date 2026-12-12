@@ -67,6 +67,8 @@ export type ApplicationDoc = {
 
 export type AccountDoc = {
   _id: ObjectId;
+  /** When James first welcomed the member in the app ("Willkommen auf TheONE POWER AI"). */
+  welcomedAt?: Date;
   applicationId: ObjectId | null;
   role: Role;
   status: AccountStatus;

@@ -8,7 +8,7 @@ import { getPartnerProfileFor } from "../profile/service";
 import { listMemories, memoryBlock } from "./memory";
 import { listSkinScans } from "../skin/service";
 import { ASSISTANT_TOOLS, emailDraftFrom, runAssistantTool, type EmailDraft } from "./tools";
-import type { AgendaView } from "../agenda/service";
+import { listAgenda, type AgendaView } from "../agenda/service";
 
 /**
  * TheONE's concierge, running server-side.
@@ -649,7 +649,7 @@ export async function greeting(
   if (!client) return null;
 
   try {
-    const [profile, recent, memories] = await Promise.all([
+    const [profile, recent, memories, soon] = await Promise.all([
       runAssistantTool("get_member_profile", {}, account),
       aiThreads().then((threads) =>
         threads.findOne(
@@ -658,7 +658,15 @@ export async function greeting(
         ),
       ),
       listMemories(account.id).catch(() => []),
+      // What is in their diary in TheONE OFFICE today and tomorrow.
+      listAgenda(new ObjectId(account.id), { from: new Date(), to: new Date(Date.now() + 36 * 3600 * 1000) })
+        .then((items) => items.filter((item) => item.kind === "event").slice(0, 3))
+        .catch(() => [] as AgendaView[]),
     ]);
+    const diary = soon.length
+      ? "In my diary (TheONE OFFICE) in the next day and a half:\n" +
+        soon.map((item) => `${item.startsAt ?? ""} ${item.title}${item.location ? `, ${item.location}` : ""}`).join("\n")
+      : "Nothing in my diary in the next day and a half.";
 
     const daysAgo = recent
       ? Math.floor((Date.now() - recent.updatedAt.getTime()) / 86_400_000)
@@ -689,7 +697,9 @@ ${memoryBlock(memories)}
 
 ${lastTalk}
 
-Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me is coming up soon (a birthday, a trip, an appointment, an exam), mention that warmly. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${matchNews}\n\nReply with the greeting only.]`,
+${diary}
+
+Greet me by my first name, ${account.firstName || account.displayName}, in a way that fits the time of day. Then either ask warmly how I am, or, if the last conversation left something open (an appointment, a search, a worry), ask about that; or, if something you remember about me or something in my diary is coming up soon (a birthday, a trip, an appointment, an exam, a wish I told you about), mention that warmly. Speak like someone who knows me well: what I do, what I wish for, what matters to me. ${matches.length ? "Three" : "Two"} short sentences at most, natural to hear and warm, no emoji, no lists, no dashes, nothing in brackets. Write it entirely in ${spoken}${informal}.${matchNews}\n\nReply with the greeting only.]`,
         },
       ],
     });
