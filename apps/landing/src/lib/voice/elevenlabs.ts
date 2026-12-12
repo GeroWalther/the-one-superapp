@@ -71,98 +71,6 @@ export async function synthesize(text: string, speaker: Speaker = "powerai"): Pr
     return hit;
   }
 
-  // Long replies are said in short parts of whole sentences: in one long
-  // take the cloned voice drifts and gets scratchy after a few sentences
-  // (owner, 2026-12-12). Each part hears its neighbours so the joins sound
-  // like one breath; parts are made a few at a time and played as one file.
-  const parts = sentenceParts(words);
-  const audio: (ArrayBuffer | null)[] = new Array(parts.length).fill(null);
-  let next = 0;
-  async function worker() {
-    while (next < parts.length) {
-      const i = next++;
-      audio[i] = await speakPart(voice, model, format, settings, parts[i], parts[i - 1], parts[i + 1]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(PARALLEL, parts.length) }, worker));
-  if (audio.some((a) => !a)) return null;
-
-  // Every part comes with its own tag and a header frame naming its own
-  // length; joined as they are, the iPhone would stop after the first part.
-  const frames = audio.map((a) => bareFrames(new Uint8Array(a!)));
-  const joined = new Uint8Array(frames.reduce((n, f) => n + f.byteLength, 0));
-  let at = 0;
-  for (const f of frames) {
-    joined.set(f, at);
-    at += f.byteLength;
-  }
-  const result = joined.buffer as ArrayBuffer;
-  cache.set(key, result);
-  if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value!);
-  return result;
-}
-
-const BITRATES = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
-const SAMPLE_RATES = [44100, 48000, 32000];
-
-/** The MP3's audio frames alone: without the ID3 tag and the Info/Xing header frame. */
-export function bareFrames(mp3: Uint8Array): Uint8Array {
-  let i = 0;
-  if (mp3[0] === 0x49 && mp3[1] === 0x44 && mp3[2] === 0x33) {
-    i = 10 + (((mp3[6] & 127) << 21) | ((mp3[7] & 127) << 14) | ((mp3[8] & 127) << 7) | (mp3[9] & 127));
-  }
-  const mpeg1Layer3 = mp3[i] === 0xff && (mp3[i + 1] & 0xe0) === 0xe0 && ((mp3[i + 1] >> 3) & 3) === 3 && ((mp3[i + 1] >> 1) & 3) === 1;
-  if (mpeg1Layer3) {
-    const head = new TextDecoder("latin1").decode(mp3.subarray(i, i + 60));
-    const bitrate = BITRATES[mp3[i + 2] >> 4];
-    const rate = SAMPLE_RATES[(mp3[i + 2] >> 2) & 3];
-    if ((head.includes("Info") || head.includes("Xing")) && bitrate && rate) {
-      i += Math.floor((144000 * bitrate) / rate) + ((mp3[i + 2] >> 1) & 1);
-    }
-  }
-  return mp3.subarray(i);
-}
-
-/** At most this many characters per part, always cut after a whole sentence. */
-const PART_CHARS = 280;
-/** Parts made at the same time (the ElevenLabs plan allows a few at once). */
-const PARALLEL = 3;
-
-export function sentenceParts(text: string): string[] {
-  const pieces = text.match(/[^.!?…]+(?:[.!?…]+["“”»«)]*|$)\s*/g)?.map((s) => s.trim()).filter(Boolean) ?? [text];
-  // "Dr. Ourian", "z. B.", "12. Dezember": a full stop that ends no sentence.
-  const sentences: string[] = [];
-  for (const piece of pieces) {
-    const last = sentences[sentences.length - 1];
-    if (last && /(?:\b(?:Dr|Prof|Nr|St|ca|bzw|vgl|z|B|u|a|Mr|Mrs|Ms|Hr|Fr)|\d)\.$/.test(last)) {
-      sentences[sentences.length - 1] = `${last} ${piece}`;
-    } else {
-      sentences.push(piece);
-    }
-  }
-  const parts: string[] = [];
-  let current = "";
-  for (const sentence of sentences) {
-    if (current && current.length + 1 + sentence.length > PART_CHARS) {
-      parts.push(current);
-      current = sentence;
-    } else {
-      current = current ? `${current} ${sentence}` : sentence;
-    }
-  }
-  if (current) parts.push(current);
-  return parts;
-}
-
-async function speakPart(
-  voice: string,
-  model: string,
-  format: string,
-  settings: Record<string, unknown>,
-  text: string,
-  previous?: string,
-  following?: string,
-): Promise<ArrayBuffer | null> {
   try {
     const response = await fetch(`${API}/${voice}?output_format=${format}`, {
       method: "POST",
@@ -172,11 +80,9 @@ async function speakPart(
         accept: "audio/mpeg",
       },
       body: JSON.stringify({
-        text,
+        text: words,
         model_id: model,
         voice_settings: settings,
-        ...(previous ? { previous_text: previous } : {}),
-        ...(following ? { next_text: following } : {}),
       }),
       signal: AbortSignal.timeout(20_000),
     });
@@ -184,7 +90,10 @@ async function speakPart(
       console.error("[voice] ElevenLabs answered", response.status, (await response.text()).slice(0, 200));
       return null;
     }
-    return await response.arrayBuffer();
+    const audio = await response.arrayBuffer();
+    cache.set(key, audio);
+    if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value!);
+    return audio;
   } catch (error) {
     console.error("[voice] ElevenLabs failed:", error);
     return null;
