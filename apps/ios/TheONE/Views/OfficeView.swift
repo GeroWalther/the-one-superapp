@@ -391,32 +391,24 @@ struct OfficeView: View {
             .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.line, lineWidth: 1))
     }
 
-    /// Adding by hand, top right: a larger round + in gold, positive and
-    /// business-like, with no glass circle behind it (owner, 2026-12-12).
+    /// Adding by hand, top right: a round + in the deep petrol of the area
+    /// circles on James's page, a fine white +, no glass circle behind it
+    /// (owner, 2026-12-12: no gold, business-like).
     @ViewBuilder
     private var addButton: some View {
         if section != .documents {
             Button { adding = true } label: {
                 Image(systemName: "plus")
-                    .font(.system(size: 19, weight: .semibold))
+                    .font(.system(size: 18, weight: .light))
                     .foregroundStyle(.white)
-                    .frame(width: 42, height: 42)
-                    .background(Circle().fill(Self.gold))
-                    .overlay(Circle().stroke(Self.goldEdge, lineWidth: 1))
-                    .shadow(color: Self.goldEdge.opacity(0.4), radius: 4, y: 2)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(Theme.petrolDeep))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(tr("Add"))
             .accessibilityIdentifier("office.add")
         }
     }
-
-    /// The + colour: a warm champagne gold, light to dark like real gold.
-    private static let gold = LinearGradient(
-        colors: [Color(red: 0.882, green: 0.741, blue: 0.443), Color(red: 0.702, green: 0.553, blue: 0.267)],
-        startPoint: .topLeading, endPoint: .bottomTrailing
-    )
-    private static let goldEdge = Color(red: 0.627, green: 0.490, blue: 0.227)
 
     /// What to do when a list is empty. Where something can be added, the
     /// hint stands out in aqua with a petrol + and opens the form when
@@ -434,11 +426,10 @@ struct OfficeView: View {
             Button { adding = true } label: {
                 HStack(alignment: .center, spacing: 12) {
                     Image(systemName: "plus")
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(.system(size: 16, weight: .light))
                         .foregroundStyle(.white)
-                        .frame(width: 38, height: 38)
-                        .background(Circle().fill(Self.gold))
-                        .overlay(Circle().stroke(Self.goldEdge, lineWidth: 1))
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Theme.petrolDeep))
                     Text(text)
                         .font(.theone(15, weight: .semibold))
                         .foregroundStyle(Theme.heading)
