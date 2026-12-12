@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "office-joana.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

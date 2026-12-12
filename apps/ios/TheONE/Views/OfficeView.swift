@@ -81,6 +81,20 @@ struct OfficeView: View {
                     case .tasks: tasks
                     case .documents: documentList
                     }
+
+                    // TheONE OFFICE itself at the foot of the page: Joana at
+                    // her desk, her face from her portrait (owner, 2026-12-13).
+                    Image("OfficeJoana")
+                        .resizable()
+                        .scaledToFit()
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                                .stroke(Theme.line, lineWidth: 1)
+                        )
+                        .shadow(color: Theme.petrolDeep.opacity(0.12), radius: 8, y: 3)
+                        .padding(.top, 12)
+                        .accessibilityLabel(tr("Joana at her desk in TheONE OFFICE"))
                 }
                 .padding(20)
             }
