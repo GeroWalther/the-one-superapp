@@ -135,14 +135,11 @@ struct OfficeView: View {
             }
             .accessibilityElement(children: .combine)
             .padding(.vertical, 2)
-            // Her name and role stand above: this line says only what she does.
-            Text(tr("She keeps your diary, tasks and papers in order."))
+            // Her name and role stand above; the owner's words for what she
+            // does (2026-12-12).
+            Text(tr("She makes calls and writes emails. Just say what you need. Appointments you make also appear in your iPhone calendar."))
                 .font(.theone(15, weight: .medium))
                 .foregroundStyle(Theme.heading)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(tr("Just say it: \"Remind me on Friday to call the tax adviser.\" Everything also appears in your iPhone calendar."))
-                .font(.theone(13.5))
-                .foregroundStyle(Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             Button { talking = true } label: {
                 HStack(spacing: 8) {
