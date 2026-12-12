@@ -134,18 +134,22 @@ final class SpeechController: NSObject {
         stopSpeaking()
         isSpeaking = true
 
-        // POWER AI's own voice first (the owner's voice, from the server);
-        // the phone's voice when it cannot come in time, so POWER AI is never
-        // silent. A newer `speak` or a `stop` makes an older one give way.
+        // Only James' (or Joana's) own voice, never the phone's: the owner
+        // wants his voice every time (2026-12-12). A failed try is tried once
+        // more; if it still does not come, James stays quiet and the reply is
+        // on screen. A newer `speak` or a `stop` makes an older one give way.
         let turn = UUID()
         currentTurn = turn
         Task { @MainActor in
-            if let audio = await Self.cloudVoice(for: text, speaker: self.speaker), self.currentTurn == turn {
-                self.play(audio, respectSilentSwitch: respectSilentSwitch)
-                return
+            for _ in 0..<2 {
+                guard self.currentTurn == turn else { return }
+                if let audio = await Self.cloudVoice(for: text, speaker: self.speaker) {
+                    guard self.currentTurn == turn else { return }
+                    self.play(audio, respectSilentSwitch: respectSilentSwitch)
+                    return
+                }
             }
-            guard self.currentTurn == turn else { return }
-            self.speakOnPhone(text, respectSilentSwitch: respectSilentSwitch)
+            if self.currentTurn == turn { self.isSpeaking = false }
         }
     }
 
@@ -160,12 +164,15 @@ final class SpeechController: NSObject {
     private var currentTurn: UUID?
     private var player: AVAudioPlayer?
 
-    /// POWER AI's voice from the server, or nil after a few seconds without it.
+    /// James' voice from the server, or nil when it does not come within 45 s.
     private static func cloudVoice(for text: String, speaker: String) async -> Data? {
         guard await APIClient.shared.hasSession else { return nil }
         return await withTaskGroup(of: Data?.self) { group in
             group.addTask { try? await APIClient.shared.sendRaw("/voice/speak", method: "POST", body: ["text": text, "speaker": speaker]) }
-            group.addTask { try? await Task.sleep(for: .seconds(8)); return nil }
+            // James' warm voice takes about 9 s for 600 characters and up to
+            // half a minute for the longest replies; the reply is on screen
+            // meanwhile.
+            group.addTask { try? await Task.sleep(for: .seconds(45)); return nil }
             let first = await group.next() ?? nil
             group.cancelAll()
             return first

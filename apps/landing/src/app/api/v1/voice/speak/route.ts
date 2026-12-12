@@ -2,6 +2,9 @@ import { apiError, authenticateRequest } from "@/lib/api/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isVoiceConfigured, synthesize } from "@/lib/voice/elevenlabs";
 
+// Long replies in James' warm voice can take half a minute, a retry more.
+export const maxDuration = 90;
+
 /**
  * POWER AI's words in POWER AI's voice: MP3 audio for the app to play.
  * 503 when the cloud voice is unavailable; the app then uses the phone's.
