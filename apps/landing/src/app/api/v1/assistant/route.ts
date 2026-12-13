@@ -61,6 +61,29 @@ export async function POST(request: Request) {
       ? await threads.findOne({ _id: new ObjectId(body.threadId), accountId })
       : null;
 
+  // A new conversation still knows the last ones: what was said in the past
+  // week, newest conversations first, so James remembers what has already
+  // been talked about after the app was closed (owner, 2026-12-13).
+  let earlier: string | undefined;
+  if (!thread) {
+    const since = new Date(Date.now() - 7 * 86_400_000);
+    const recent = await threads
+      .find({ accountId, updatedAt: { $gte: since } }, { projection: { messages: 1, updatedAt: 1 } })
+      .sort({ updatedAt: -1 })
+      .limit(3)
+      .toArray();
+    const lines = recent
+      .reverse()
+      .flatMap((t) =>
+        (t.messages ?? []).slice(-12).map(
+          (entry) =>
+            `${entry.createdAt ? new Date(entry.createdAt).toISOString().slice(0, 16).replace("T", " ") + " UTC " : ""}${entry.role === "user" ? "Member" : "You"}: ${entry.content.replace(/\s+/g, " ").slice(0, 400)}`,
+        ),
+      )
+      .slice(-30);
+    earlier = lines.length ? lines.join("\n") : undefined;
+  }
+
   const history: AssistantTurn[] = (thread?.messages ?? []).map((entry) => ({
     role: entry.role,
     content: withDocument(entry.content, entry.document),
@@ -110,6 +133,7 @@ export async function POST(request: Request) {
           office,
           language: languageTag(body.language),
           timeZone: validTimeZone(body.timeZone),
+          earlier,
         })) {
           if (event.type === "done") finalText = event.text;
           if (event.type === "email") {
