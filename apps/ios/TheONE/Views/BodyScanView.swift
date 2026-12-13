@@ -161,7 +161,8 @@ struct BodyScanView: View {
     private var capture: some View {
         ScrollView {
             VStack(spacing: 22) {
-                // The frame the body fills: almost the full width, 3 : 4.
+                // The frame the body fills: the full width and taller, 2 : 3
+                // (owner, 2026-12-13: larger).
                 ZStack {
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .fill(.white.opacity(0.08))
@@ -176,9 +177,9 @@ struct BodyScanView: View {
                     ScanCorners()
                         .stroke(.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
-                .aspectRatio(3 / 4, contentMode: .fit)
-                .padding(.horizontal, 28)
-                .padding(.top, 16)
+                .aspectRatio(2 / 3, contentMode: .fit)
+                .padding(.horizontal, 8)
+                .padding(.top, 8)
                 .accessibilityHidden(true)
 
                 Text(takingSide ? tr("Side view") : tr("Front view"))
