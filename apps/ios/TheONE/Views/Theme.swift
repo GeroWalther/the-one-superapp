@@ -250,3 +250,10 @@ struct ScanHintBox<Content: View>: View {
             )
     }
 }
+
+/// Scores (skin, body, longevity) are shown as percentages, written the way
+/// the member's language writes them, e.g. "56 %" in German (owner,
+/// 2026-12-13: "mach lieber Prozente").
+func scorePercent(_ score: Int) -> String {
+    (Double(score) / 100).formatted(.percent.precision(.fractionLength(0)))
+}

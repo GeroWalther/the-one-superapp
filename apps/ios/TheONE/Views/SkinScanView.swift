@@ -169,11 +169,12 @@ struct SkinScanView: View {
             .accessibilityIdentifier("skin.pick")
 
             ScanHintBox {
-                HStack(alignment: .top, spacing: 12) {
+                // The symbol much larger (owner, 2026-12-13); text as before.
+                HStack(alignment: .center, spacing: 16) {
                     Image(systemName: "sun.max")
-                        .font(.system(size: 17, weight: .light))
+                        .font(.system(size: 30, weight: .regular))
                         .foregroundStyle(Theme.aqua)
-                        .frame(width: 22)
+                        .frame(width: 40)
                     Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
                         .font(.theone(14))
                         .foregroundStyle(Theme.petrolDeep)
@@ -230,11 +231,12 @@ struct SkinScanView: View {
     }
 
     private func point(_ symbol: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        // Symbols larger and clearer throughout the scan (owner, 2026-12-13).
+        HStack(alignment: .center, spacing: 16) {
             Image(systemName: symbol)
-                .font(.system(size: 17, weight: .light))
+                .font(.system(size: 24, weight: .regular))
                 .foregroundStyle(Theme.aqua)
-                .frame(width: 24)
+                .frame(width: 32)
             Text(text)
                 .font(.theone(14.5))
                 .foregroundStyle(Theme.inkSoft)
@@ -316,7 +318,7 @@ struct SkinResultView: View {
                                         .font(.theone(14.5, weight: .medium))
                                         .foregroundStyle(Theme.ink)
                                     Spacer()
-                                    Text("\(score.score)")
+                                    Text(scorePercent(score.score))
                                         .font(.theone(14.5, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                 }
@@ -383,9 +385,9 @@ struct SkinResultView: View {
                                 } label: {
                                     HStack(alignment: .top, spacing: 12) {
                                         Image(systemName: icon(for: partner.category))
-                                            .font(.system(size: 18, weight: .light))
+                                            .font(.system(size: 24, weight: .regular))
                                             .foregroundStyle(Theme.aqua)
-                                            .frame(width: 26)
+                                            .frame(width: 32)
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(partner.name)
                                                 .font(.theone(15.5, weight: .medium))
@@ -414,6 +416,7 @@ struct SkinResultView: View {
                 if scan.seeDoctor, !scan.doctorNote.isEmpty {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "stethoscope")
+                            .font(.system(size: 22, weight: .regular))
                             .foregroundStyle(Theme.aqua)
                         Text(scan.doctorNote)
                             .font(.theone(14))
@@ -463,9 +466,10 @@ struct SkinResultView: View {
         VStack(alignment: .leading, spacing: 14) {
             // Capitals for the heading, but the name keeps its own spelling.
             Text(title.uppercased().replacingOccurrences(of: "THEONE", with: "TheONE"))
-                .font(.theone(11, weight: .medium))
-                .tracking(MemberLanguage.spacing(2.2))
-                .foregroundStyle(Theme.accentText)
+                // Larger and darker, easy to read (owner, 2026-12-13).
+                .font(.theone(15, weight: .semibold))
+                .tracking(MemberLanguage.spacing(1.6))
+                .foregroundStyle(Theme.petrolDeep)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -483,15 +487,15 @@ struct SkinResultView: View {
                 HStack(alignment: .top, spacing: 10) {
                     if numbered {
                         Text("\(index + 1)")
-                            .font(.theone(12, weight: .semibold))
+                            .font(.theone(15, weight: .semibold))
                             .foregroundStyle(Theme.accentText)
-                            .frame(width: 18)
+                            .frame(width: 24)
                     } else if let symbol {
                         Image(systemName: symbol)
-                            .font(.system(size: 11))
+                            .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(Theme.aqua)
-                            .frame(width: 18)
-                            .padding(.top, 3)
+                            .frame(width: 24)
+                            .padding(.top, 1)
                     }
                     Text(item)
                         .font(.theone(14))
@@ -530,8 +534,10 @@ struct ScoreRing: View {
                 )
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 2) {
-                Text("\(score)")
-                    .font(.theone(size * 0.3, weight: .light))
+                Text(scorePercent(score))
+                    .font(.theone(size * 0.27, weight: .light))
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
                     .foregroundStyle(Theme.heading)
                 Text(label)
                     .font(.theone(size * 0.09))
@@ -540,7 +546,7 @@ struct ScoreRing: View {
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(score)")
+        .accessibilityLabel("\(label): \(scorePercent(score))")
     }
 }
 

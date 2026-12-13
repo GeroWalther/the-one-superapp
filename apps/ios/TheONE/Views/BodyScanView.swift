@@ -406,11 +406,13 @@ struct BodyScanView: View {
     }
 
     private func point(_ symbol: String, _ text: String, inHintBox: Bool = false) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        // In the hint box the symbols are much larger (owner, 2026-12-13);
+        // the text stays as it was.
+        HStack(alignment: .center, spacing: 16) {
             Image(systemName: symbol)
-                .font(.system(size: 17, weight: .light))
+                .font(.system(size: inHintBox ? 30 : 24, weight: .regular))
                 .foregroundStyle(Theme.aqua)
-                .frame(width: 24)
+                .frame(width: inHintBox ? 40 : 32)
             Text(text)
                 .font(.theone(14.5))
                 .foregroundStyle(inHintBox ? Theme.petrolDeep : Theme.inkSoft)
@@ -555,7 +557,7 @@ struct BodyResultView: View {
                                         .font(.theone(14.5, weight: .medium))
                                         .foregroundStyle(Theme.ink)
                                     Spacer()
-                                    Text("\(score.score)")
+                                    Text(scorePercent(score.score))
                                         .font(.theone(14.5, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                 }
@@ -590,9 +592,9 @@ struct BodyResultView: View {
                                 } label: {
                                     HStack(alignment: .top, spacing: 12) {
                                         Image(systemName: ["hotel", "resort"].contains(partner.category) ? "bed.double" : (partner.category == "practice" ? "cross.case" : "leaf"))
-                                            .font(.system(size: 18, weight: .light))
+                                            .font(.system(size: 24, weight: .regular))
                                             .foregroundStyle(Theme.aqua)
-                                            .frame(width: 26)
+                                            .frame(width: 32)
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(partner.name)
                                                 .font(.theone(15.5, weight: .medium))
@@ -621,6 +623,7 @@ struct BodyResultView: View {
                 if scan.seeDoctor, !scan.doctorNote.isEmpty {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "stethoscope")
+                            .font(.system(size: 22, weight: .regular))
                             .foregroundStyle(Theme.aqua)
                         Text(scan.doctorNote)
                             .font(.theone(14))
@@ -683,9 +686,10 @@ struct BodyResultView: View {
     private func card<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title.uppercased().replacingOccurrences(of: "THEONE", with: "TheONE"))
-                .font(.theone(11, weight: .medium))
-                .tracking(MemberLanguage.spacing(2.2))
-                .foregroundStyle(Theme.accentText)
+                // Larger and darker, easy to read (owner, 2026-12-13).
+                .font(.theone(15, weight: .semibold))
+                .tracking(MemberLanguage.spacing(1.6))
+                .foregroundStyle(Theme.petrolDeep)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -708,10 +712,10 @@ struct BodyResultView: View {
                             .frame(width: 18)
                     } else {
                         Image(systemName: "sparkle")
-                            .font(.system(size: 11))
+                            .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(Theme.aqua)
-                            .frame(width: 18)
-                            .padding(.top, 3)
+                            .frame(width: 24)
+                            .padding(.top, 1)
                     }
                     Text(item)
                         .font(.theone(14))
@@ -732,9 +736,9 @@ struct BodyReminderCard: View {
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: "calendar.badge.clock")
-                .font(.system(size: 22, weight: .light))
+                .font(.system(size: 26, weight: .regular))
                 .foregroundStyle(Theme.aqua)
-                .frame(width: 28)
+                .frame(width: 34)
             VStack(alignment: .leading, spacing: 4) {
                 Text(tr("Weekly reminder from Joana"))
                     .font(.theone(15, weight: .semibold))
