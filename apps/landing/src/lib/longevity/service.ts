@@ -246,7 +246,7 @@ export async function runLongevityCheck(input: {
   const all = await offeringsForAdvice({
     accountId: input.account.id,
     kinds: ["program", "treatment", "product", "stay"],
-    limit: 200,
+    limit: 500,
   });
   const catalogue = all
     .filter((o) =>
@@ -276,7 +276,7 @@ Rules:
 - summary: two or three warm sentences addressed to the member${informal}, naming their strengths first. focus: the two changes that will make the biggest difference for them, concretely.
 - plan: four weeks, two or three specific steps each, building on each other, realistic for a busy life. Be clear and decisive: one specific thing per step, no "or", no "maybe".
 - When a check-up is due (the last one more than a year ago, or never) and the catalogue has a clinic check-up, pick that check-up and name it in doctorNote as the way to get checked, rather than pointing elsewhere.
-- picks: two or three exact items from the TheONE catalogue below, by exact id: at most one clinic programme, check-up or wellness resort stay and one or two products, each with one sentence on which pillar it serves and why it fits. Only what truly fits; never invent an id; empty if nothing fits.
+- picks: two or three exact items from the TheONE catalogue below, by exact id: at most one clinic programme, check-up or wellness resort stay and one or two products, each with one sentence on which pillar it serves and why it fits. Only what truly fits; never invent an id; empty if nothing fits. Never name or recommend a product or brand that is not in this catalogue: nothing from the internet, a drugstore, a pharmacy or another shop. TheONE recommends only the brands TheONE has chosen for TheONE MARKETPLACE.
 - Write every text in ${spoken}, addressing the member${informal}. Never use dashes; use a comma or a colon. Write TheONE, POWER AI, TheONE LONGEVITY, TheONE MARKETPLACE and TheONE MATCH exactly like this, always with TheONE in front. Never call TheONE "new".`;
 
   let response: Anthropic.Beta.BetaMessage;
