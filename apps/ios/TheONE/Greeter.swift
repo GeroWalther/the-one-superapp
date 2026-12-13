@@ -41,6 +41,16 @@ final class Greeter {
 
     private var greetedAccountId: String?
     private let speech = SpeechController()
+    /// Another voice took over before the greeting was ready (Joana in
+    /// TheONE OFFICE): James then stays quiet instead of talking over her
+    /// (owner, 2026-12-13).
+    private var hushed = false
+
+    /// James falls silent and a greeting still on its way is not said.
+    func hush() {
+        hushed = true
+        speech.stopSpeaking()
+    }
 
     /// Greets `account` unless this launch has already greeted them. Every
     /// opening is greeted; shortly after a conversation the server keeps it
@@ -48,6 +58,7 @@ final class Greeter {
     func greet(_ account: Account) async {
         guard greetedAccountId != account.id else { return }
         greetedAccountId = account.id
+        hushed = false
 
         let hour = Calendar.current.component(.hour, from: Date())
         // Someone said yes back while the member was away: the voice tells
@@ -70,7 +81,7 @@ final class Greeter {
         guard greetedAccountId == account.id else { return }
         wishMode = false
         text = words
-        speech.speak(words, respectSilentSwitch: true)
+        if !hushed { speech.speak(words, respectSilentSwitch: true) }
         markAnnounced(matches.map(\.id), for: account.id)
     }
 

@@ -37,6 +37,7 @@ struct OfficeView: View {
     /// (owner, 2026-12-13).
     @State private var voice = SpeechController()
     @Environment(SessionStore.self) private var session
+    @Environment(Greeter.self) private var greeter
     private var store = OfficeStore.shared
     private var documents = OfficeDocuments.shared
 
@@ -137,6 +138,7 @@ struct OfficeView: View {
         }
         .task {
             voice.speaker = "secretary"
+            greeter.hush()
             voice.speak(joanaHello, respectSilentSwitch: true)
             documents.load()
             await store.load()
