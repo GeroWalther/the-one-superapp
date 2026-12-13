@@ -144,28 +144,16 @@ struct SkinScanView: View {
             .padding(.top, 6)
             .layoutPriority(1)
 
-            ScanHintBox {
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: "sun.max")
-                        .font(.system(size: 17, weight: .light))
-                        .foregroundStyle(Theme.aqua)
-                        .frame(width: 22)
-                    Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
-                        .font(.theone(14))
-                        .foregroundStyle(Theme.petrolDeep)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .padding(.horizontal, 22)
-
             if camera.isAvailable {
                 Button {
                     Task {
                         if let image = await camera.capture() { await analyse(image) }
                     }
                 } label: {
+                    // Deep petrol, so it stands out on the petrol ground
+                    // (owner, 2026-12-13).
                     Circle()
-                        .fill(Theme.aqua)
+                        .fill(Theme.petrolShadow)
                         .frame(width: 72, height: 72)
                         .overlay(Circle().stroke(.white, lineWidth: 4).padding(5))
                 }
@@ -179,6 +167,20 @@ struct SkinScanView: View {
                     .foregroundStyle(.white)
             }
             .accessibilityIdentifier("skin.pick")
+
+            ScanHintBox {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "sun.max")
+                        .font(.system(size: 17, weight: .light))
+                        .foregroundStyle(Theme.aqua)
+                        .frame(width: 22)
+                    Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
+                        .font(.theone(14))
+                        .foregroundStyle(Theme.petrolDeep)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.horizontal, 22)
 
             Spacer()
         }

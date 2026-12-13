@@ -211,12 +211,22 @@ struct PetrolFill: View {
     }
 }
 
-/// The scans' ground while the photo is taken and read: TheONE petrol, light
-/// to deep, top to bottom (owner, 2026-12-13). White, light petrol, a darker
-/// green petrol and molecules were all tried and set aside.
+/// The scans' ground while the photo is taken and read: TheONE petrol, very
+/// dark at the top and lighter and lighter towards the bottom (owner,
+/// 2026-12-13). White, light petrol, a greenish dark and molecules were all
+/// tried and set aside.
 struct ScanBackground: View {
     var body: some View {
-        LinearGradient(colors: [Theme.petrolLight, Theme.petrolDeep], startPoint: .top, endPoint: .bottom)
+        LinearGradient(
+            colors: [
+                Theme.petrolShadow,
+                Theme.petrolDeep,
+                Theme.petrolLight,
+                Color(red: 0.420, green: 0.698, blue: 0.725),
+            ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
             .ignoresSafeArea()
             .accessibilityHidden(true)
     }

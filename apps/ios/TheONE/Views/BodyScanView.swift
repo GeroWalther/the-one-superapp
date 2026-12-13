@@ -159,9 +159,16 @@ struct BodyScanView: View {
 
     private var capture: some View {
         ScrollView {
-            VStack(spacing: 22) {
-                // The frame the body fills: 2 : 3, as large as fits above the
-                // hints and the buttons (owner, 2026-12-13: larger).
+            VStack(spacing: 18) {
+                Text(takingSide ? tr("Side view") : tr("Front view"))
+                    .font(.theone(13, weight: .semibold))
+                    .tracking(MemberLanguage.spacing(2))
+                    .foregroundStyle(.white)
+                    .padding(.top, 8)
+
+                // The frame the body fills: 2 : 3, about half the screen's
+                // height, so the button right under it is always in sight
+                // (owner, 2026-12-13).
                 ZStack {
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .fill(.white.opacity(0.08))
@@ -177,42 +184,14 @@ struct BodyScanView: View {
                         .stroke(.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
                 .aspectRatio(2 / 3, contentMode: .fit)
-                // Tall, but never so tall that the hints slide under the
-                // buttons: about half of the screen's height.
                 .containerRelativeFrame(.vertical) { height, _ in height * 0.5 }
                 .padding(.horizontal, 8)
-                .padding(.top, 8)
                 .accessibilityHidden(true)
 
-                Text(takingSide ? tr("Side view") : tr("Front view"))
-                    .font(.theone(13, weight: .semibold))
-                    .tracking(MemberLanguage.spacing(2))
-                    .foregroundStyle(.white)
-
-                ScanHintBox {
-                    VStack(alignment: .leading, spacing: 12) {
-                        point("tshirt", tr("Fitted sports clothing or swimwear."), inHintBox: true)
-                        if takingSide {
-                            point("person.fill.turn.right", tr("Stand sideways to the camera, upright and relaxed, from head to knees."), inHintBox: true)
-                        } else {
-                            point("figure.stand", tr("Stand upright facing the camera, arms relaxed, from head to knees."), inHintBox: true)
-                        }
-                        point("sun.max", tr("Good light, the same place each time. Use the timer or ask someone to take it."), inHintBox: true)
-                    }
-                }
-                .padding(.horizontal, 22)
-
-            }
-            .padding(.bottom, 12)
-        }
-        // The buttons stay at the bottom of the screen, always in reach,
-        // however tall the frame and the hints are (owner, 2026-12-13: the
-        // take photo button had slid out of sight).
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 12) {
+                // Right under the frame (owner, 2026-12-13): deep petrol with
+                // white letters.
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { showCamera = true } label: {
-                        // Deep petrol with white letters (owner, 2026-12-13).
                         Label(tr("Take photo"), systemImage: "camera")
                             .font(.theone(16, weight: .semibold))
                             .foregroundStyle(.white)
@@ -226,6 +205,7 @@ struct BodyScanView: View {
                             .shadow(color: .black.opacity(0.3), radius: 10, y: 6)
                     }
                     .accessibilityIdentifier("body.camera")
+                    .padding(.horizontal, 22)
                 }
 
                 HStack(spacing: 24) {
@@ -242,21 +222,24 @@ struct BodyScanView: View {
                             step = .details
                         }
                         .font(.theone(14))
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(.white.opacity(0.9))
                     }
                 }
+
+                ScanHintBox {
+                    VStack(alignment: .leading, spacing: 12) {
+                        point("tshirt", tr("Fitted sports clothing or swimwear."), inHintBox: true)
+                        if takingSide {
+                            point("person.fill.turn.right", tr("Stand sideways to the camera, upright and relaxed, from head to knees."), inHintBox: true)
+                        } else {
+                            point("figure.stand", tr("Stand upright facing the camera, arms relaxed, from head to knees."), inHintBox: true)
+                        }
+                        point("sun.max", tr("Good light, the same place each time. Use the timer or ask someone to take it."), inHintBox: true)
+                    }
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 30)
             }
-            .padding(.horizontal, 22)
-            .padding(.top, 14)
-            .padding(.bottom, 8)
-            .background(
-                LinearGradient(
-                    colors: [Theme.petrolDeep.opacity(0), Theme.petrolDeep.opacity(0.92)],
-                    startPoint: .top,
-                    endPoint: .center
-                )
-                .ignoresSafeArea()
-            )
         }
     }
 
