@@ -142,12 +142,6 @@ final class SpeechController: NSObject {
         let turn = UUID()
         currentTurn = turn
         Task { @MainActor in
-            // A short sentence kept on the phone plays at once; anything else
-            // is streamed, so the first words come after about a second.
-            if Self.cachedClip(for: text, speaker: self.speaker) == nil,
-               await self.stream(text, turn: turn, respectSilentSwitch: respectSilentSwitch) {
-                return
-            }
             for _ in 0..<2 {
                 guard self.currentTurn == turn else { return }
                 if let audio = await Self.cloudVoice(for: text, speaker: self.speaker) {
@@ -170,7 +164,6 @@ final class SpeechController: NSObject {
     /// Which `speak` is current; an older one finishing late stays quiet.
     private var currentTurn: UUID?
     private var player: AVAudioPlayer?
-    private var streamPlayer: VoiceStreamPlayer?
 
     /// Short sentences said again and again (Joana's hello in TheONE OFFICE)
     /// are kept on the phone, so they play the moment they are needed
@@ -181,40 +174,6 @@ final class SpeechController: NSObject {
         let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("voice", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder.appendingPathComponent(digest + ".mp3")
-    }
-
-    private static func cachedClip(for text: String, speaker: String) -> Data? {
-        guard let url = cacheURL(for: text, speaker: speaker), let data = try? Data(contentsOf: url), !data.isEmpty else { return nil }
-        return data
-    }
-
-    /// Plays the voice while it is being made. True once sound has started
-    /// (or this turn was stopped); false when nothing came, and the whole
-    /// recording is then fetched the usual way.
-    private func stream(_ text: String, turn: UUID, respectSilentSwitch: Bool) async -> Bool {
-        guard let request = await APIClient.shared.voiceStreamRequest(text: text, speaker: speaker) else { return false }
-        guard currentTurn == turn else { return true }
-        do {
-            try Self.activateSession(respectSilentSwitch: respectSilentSwitch)
-        } catch {
-            return false
-        }
-        let streamer = VoiceStreamPlayer()
-        streamPlayer = streamer
-        return await withCheckedContinuation { (done: CheckedContinuation<Bool, Never>) in
-            let answered = OnceFlag()
-            streamer.play(request, onStart: {
-                if answered.claim() { done.resume(returning: true) }
-            }, onFinish: { played in
-                if answered.claim() { done.resume(returning: played) }
-                Task { @MainActor in
-                    if self.streamPlayer === streamer, self.currentTurn == turn {
-                        self.streamPlayer = nil
-                        if played { self.isSpeaking = false }
-                    }
-                }
-            })
-        }
     }
 
     /// Fetches a short sentence ahead of time, so it is ready to play at once.
@@ -328,8 +287,6 @@ final class SpeechController: NSObject {
         currentTurn = nil
         player?.stop()
         player = nil
-        streamPlayer?.stop()
-        streamPlayer = nil
         let synthesiser = synthesiser
         Self.audio.async {
             if synthesiser.isSpeaking { synthesiser.stopSpeaking(at: .immediate) }
@@ -362,17 +319,5 @@ extension SpeechController: AVSpeechSynthesizerDelegate {
         didCancel utterance: AVSpeechUtterance
     ) {
         Task { @MainActor in self.isSpeaking = false }
-    }
-}
-
-/// Answers a continuation exactly once, whichever callback comes first.
-private final class OnceFlag: @unchecked Sendable {
-    private let lock = NSLock()
-    private var used = false
-    func claim() -> Bool {
-        lock.lock(); defer { lock.unlock() }
-        if used { return false }
-        used = true
-        return true
     }
 }
