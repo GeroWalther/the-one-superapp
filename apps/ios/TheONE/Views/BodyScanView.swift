@@ -212,12 +212,17 @@ struct BodyScanView: View {
             VStack(spacing: 12) {
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { showCamera = true } label: {
+                        // Deep petrol with white letters (owner, 2026-12-13).
                         Label(tr("Take photo"), systemImage: "camera")
                             .font(.theone(16, weight: .semibold))
-                            .foregroundStyle(Theme.petrolDeep)
+                            .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
-                            .background(Capsule().fill(.white))
+                            .background(
+                                Capsule()
+                                    .fill(Theme.petrolShadow)
+                                    .overlay(Capsule().stroke(.white.opacity(0.35), lineWidth: 1))
+                            )
                             .shadow(color: .black.opacity(0.3), radius: 10, y: 6)
                     }
                     .accessibilityIdentifier("body.camera")
