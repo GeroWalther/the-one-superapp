@@ -241,16 +241,23 @@ struct MoleculeBackground: View {
             Canvas { context, size in
                 let sx = size.width / 260, sy = size.height / 540
                 let s = min(sx, sy)
+                // Large molecules (owner, 2026-12-13: they were far too small):
+                // each spread from its centre and every atom drawn bigger.
+                let spread: CGFloat = 1.9, grow: CGFloat = 2.3
                 for molecule in Self.molecules {
-                    let points = molecule.atoms.map { CGPoint(x: $0.0 * sx, y: $0.1 * sy) }
+                    let cx = molecule.atoms.map(\.0).reduce(0, +) / CGFloat(molecule.atoms.count)
+                    let cy = molecule.atoms.map(\.1).reduce(0, +) / CGFloat(molecule.atoms.count)
+                    let points = molecule.atoms.map {
+                        CGPoint(x: (cx + ($0.0 - cx) * spread) * sx, y: (cy + ($0.1 - cy) * spread) * sy)
+                    }
                     for (a, b) in molecule.bonds {
                         var bond = Path()
                         bond.move(to: points[a])
                         bond.addLine(to: points[b])
-                        context.stroke(bond, with: .color(.white.opacity(0.55)), lineWidth: 1.4 * s)
+                        context.stroke(bond, with: .color(.white.opacity(0.6)), lineWidth: 2.6 * s)
                     }
                     for (index, atom) in molecule.atoms.enumerated() {
-                        let r = atom.2 * s
+                        let r = atom.2 * grow * s
                         let rect = CGRect(x: points[index].x - r, y: points[index].y - r, width: 2 * r, height: 2 * r)
                         context.fill(
                             Path(ellipseIn: rect),
@@ -261,7 +268,7 @@ struct MoleculeBackground: View {
                                 endRadius: r * 1.3
                             )
                         )
-                        context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.7)), lineWidth: 0.8 * s)
+                        context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.7)), lineWidth: 1.2 * s)
                     }
                 }
             }
