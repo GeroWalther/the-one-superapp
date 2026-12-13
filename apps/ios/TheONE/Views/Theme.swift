@@ -210,3 +210,43 @@ struct PetrolFill: View {
             .shadow(color: Theme.petrolShadow.opacity(0.4), radius: 10, y: 6)
     }
 }
+
+/// The scans' ground while the photo is taken and read: TheONE petrol, very
+/// dark at the top and lighter and lighter towards the bottom (owner,
+/// 2026-12-13). White, light petrol, a greenish dark and molecules were all
+/// tried and set aside.
+struct ScanBackground: View {
+    var body: some View {
+        LinearGradient(
+            colors: [
+                Theme.petrolShadow,
+                Theme.petrolDeep,
+                Theme.petrolLight,
+                Color(red: 0.420, green: 0.698, blue: 0.725),
+            ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+    }
+}
+
+/// The box that tells the member how to take the photo: light aqua with dark
+/// petrol text, so it stands out on the petrol scan ground (owner,
+/// 2026-12-13: a colour other than white).
+struct ScanHintBox<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(Theme.aquaTint)
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.aqua.opacity(0.6), lineWidth: 1.2))
+                    .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
+            )
+    }
+}

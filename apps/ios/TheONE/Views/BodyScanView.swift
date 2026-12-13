@@ -35,9 +35,8 @@ struct BodyScanView: View {
         NavigationStack {
             ZStack {
                 if scanning {
-                    // While the photo is taken and read: petrol, top to bottom.
-                    LinearGradient(colors: [Theme.petrolLight, Theme.petrolDeep], startPoint: .top, endPoint: .bottom)
-                        .ignoresSafeArea()
+                    // While the photo is taken and read: TheONE petrol.
+                    ScanBackground()
                 } else {
                     HomeBackground()
                 }
@@ -160,80 +159,87 @@ struct BodyScanView: View {
 
     private var capture: some View {
         ScrollView {
-            VStack(spacing: 22) {
-                // The frame the body fills: the full width and taller, 2 : 3
-                // (owner, 2026-12-13: larger).
+            VStack(spacing: 18) {
+                Text(takingSide ? tr("Side view") : tr("Front view"))
+                    .font(.theone(13, weight: .semibold))
+                    .tracking(MemberLanguage.spacing(2))
+                    .foregroundStyle(.white)
+                    .padding(.top, 8)
+
+                // The frame the body fills: 2 : 3, about half the screen's
+                // height, so the button right under it is always in sight
+                // (owner, 2026-12-13).
                 ZStack {
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .fill(.white.opacity(0.08))
-                    Image(systemName: takingSide ? "person.fill.turn.right" : "figure.stand")
+                    // A fine white outline from head to feet, the same for
+                    // women and men (owner, 2026-12-13).
+                    Image(takingSide ? "BodyOutlineSide" : "BodyOutlineFront")
                         .resizable()
                         .scaledToFit()
-                        .fontWeight(.ultraLight)
-                        .foregroundStyle(.white.opacity(0.85))
-                        .padding(.vertical, 40)
+                        .padding(.vertical, 28)
+                        .padding(.horizontal, 20)
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .stroke(.white.opacity(0.9), style: StrokeStyle(lineWidth: 2, dash: [8, 7]))
                     ScanCorners()
                         .stroke(.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
                 .aspectRatio(2 / 3, contentMode: .fit)
+                .containerRelativeFrame(.vertical) { height, _ in height * 0.5 }
                 .padding(.horizontal, 8)
-                .padding(.top, 8)
                 .accessibilityHidden(true)
 
-                Text(takingSide ? tr("Side view") : tr("Front view"))
-                    .font(.theone(13, weight: .semibold))
-                    .tracking(MemberLanguage.spacing(2))
-                    .foregroundStyle(.white)
-
-                VStack(alignment: .leading, spacing: 12) {
-                    point("tshirt", tr("Fitted sports clothing or swimwear."))
-                    if takingSide {
-                        point("person.fill.turn.right", tr("Stand sideways to the camera, upright and relaxed, from head to knees."))
-                    } else {
-                        point("figure.stand", tr("Stand upright facing the camera, arms relaxed, from head to knees."))
-                    }
-                    point("sun.max", tr("Good light, the same place each time. Use the timer or ask someone to take it."))
-                }
-                .padding(18)
-                .background(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(.white.opacity(0.94))
-                )
-                .padding(.horizontal, 22)
-
+                // Right under the frame (owner, 2026-12-13): deep petrol with
+                // white letters.
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { showCamera = true } label: {
                         Label(tr("Take photo"), systemImage: "camera")
                             .font(.theone(16, weight: .semibold))
-                            .foregroundStyle(Theme.petrolDeep)
+                            .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
-                            .background(Capsule().fill(.white))
-                            .shadow(color: Theme.petrolShadow.opacity(0.35), radius: 10, y: 6)
+                            .background(
+                                Capsule()
+                                    .fill(Theme.petrolShadow)
+                                    .overlay(Capsule().stroke(.white.opacity(0.35), lineWidth: 1))
+                            )
+                            .shadow(color: .black.opacity(0.3), radius: 10, y: 6)
                     }
                     .accessibilityIdentifier("body.camera")
                     .padding(.horizontal, 22)
                 }
 
-                PhotosPicker(selection: $picked, matching: .images) {
-                    Label(tr("Choose a photo"), systemImage: "photo.on.rectangle")
-                        .font(.theone(15, weight: .medium))
-                        .foregroundStyle(.white)
-                }
-                .accessibilityIdentifier("body.pick")
-                .padding(.bottom, takingSide ? 0 : 30)
-
-                if takingSide {
-                    Button(tr("Without side view")) {
-                        takingSide = false
-                        step = .details
+                HStack(spacing: 24) {
+                    PhotosPicker(selection: $picked, matching: .images) {
+                        Label(tr("Choose a photo"), systemImage: "photo.on.rectangle")
+                            .font(.theone(15, weight: .medium))
+                            .foregroundStyle(.white)
                     }
-                    .font(.theone(14))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .padding(.bottom, 30)
+                    .accessibilityIdentifier("body.pick")
+
+                    if takingSide {
+                        Button(tr("Without side view")) {
+                            takingSide = false
+                            step = .details
+                        }
+                        .font(.theone(14))
+                        .foregroundStyle(.white.opacity(0.9))
+                    }
                 }
+
+                ScanHintBox {
+                    VStack(alignment: .leading, spacing: 12) {
+                        point("tshirt", tr("Fitted sports clothing or swimwear."), inHintBox: true)
+                        if takingSide {
+                            point("person.fill.turn.right", tr("Stand sideways to the camera, upright and relaxed, from head to knees."), inHintBox: true)
+                        } else {
+                            point("figure.stand", tr("Stand upright facing the camera, arms relaxed, from head to knees."), inHintBox: true)
+                        }
+                        point("sun.max", tr("Good light, the same place each time. Use the timer or ask someone to take it."), inHintBox: true)
+                    }
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 30)
             }
         }
     }
@@ -399,7 +405,7 @@ struct BodyScanView: View {
         }
     }
 
-    private func point(_ symbol: String, _ text: String) -> some View {
+    private func point(_ symbol: String, _ text: String, inHintBox: Bool = false) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
                 .font(.system(size: 17, weight: .light))
@@ -407,7 +413,7 @@ struct BodyScanView: View {
                 .frame(width: 24)
             Text(text)
                 .font(.theone(14.5))
-                .foregroundStyle(Theme.inkSoft)
+                .foregroundStyle(inHintBox ? Theme.petrolDeep : Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
