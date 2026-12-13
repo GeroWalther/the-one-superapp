@@ -35,8 +35,8 @@ struct BodyScanView: View {
         NavigationStack {
             ZStack {
                 if scanning {
-                    // While the photo is taken and read: bright, with molecules
-                    // (owner, 2026-12-13; it was dark petrol before).
+                    // While the photo is taken and read: deep petrol with
+                    // large molecules (owner, 2026-12-13).
                     MoleculeBackground()
                 } else {
                     HomeBackground()
@@ -56,7 +56,7 @@ struct BodyScanView: View {
             // A name, so English in every language.
             .navigationTitle(Text(verbatim: "TheONE BODY SCAN"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarColorScheme(.light, for: .navigationBar)
+            .toolbarColorScheme(scanning ? .dark : .light, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }
@@ -165,17 +165,17 @@ struct BodyScanView: View {
                 // (owner, 2026-12-13: larger).
                 ZStack {
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
-                        .fill(.white.opacity(0.55))
+                        .fill(.white.opacity(0.08))
                     Image(systemName: takingSide ? "person.fill.turn.right" : "figure.stand")
                         .resizable()
                         .scaledToFit()
                         .fontWeight(.ultraLight)
-                        .foregroundStyle(Theme.petrolDeep.opacity(0.55))
+                        .foregroundStyle(.white.opacity(0.85))
                         .padding(.vertical, 40)
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
-                        .stroke(Theme.aqua.opacity(0.8), style: StrokeStyle(lineWidth: 2, dash: [8, 7]))
+                        .stroke(.white.opacity(0.9), style: StrokeStyle(lineWidth: 2, dash: [8, 7]))
                     ScanCorners()
-                        .stroke(Theme.petrolDeep, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                        .stroke(.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
                 .aspectRatio(2 / 3, contentMode: .fit)
                 .padding(.horizontal, 8)
@@ -185,17 +185,17 @@ struct BodyScanView: View {
                 Text(takingSide ? tr("Side view") : tr("Front view"))
                     .font(.theone(13, weight: .semibold))
                     .tracking(MemberLanguage.spacing(2))
-                    .foregroundStyle(Theme.petrolDeep)
+                    .foregroundStyle(.white)
 
                 ScanHintBox {
                     VStack(alignment: .leading, spacing: 12) {
-                        point("tshirt", tr("Fitted sports clothing or swimwear."), onPetrol: true)
+                        point("tshirt", tr("Fitted sports clothing or swimwear."), inHintBox: true)
                         if takingSide {
-                            point("person.fill.turn.right", tr("Stand sideways to the camera, upright and relaxed, from head to knees."), onPetrol: true)
+                            point("person.fill.turn.right", tr("Stand sideways to the camera, upright and relaxed, from head to knees."), inHintBox: true)
                         } else {
-                            point("figure.stand", tr("Stand upright facing the camera, arms relaxed, from head to knees."), onPetrol: true)
+                            point("figure.stand", tr("Stand upright facing the camera, arms relaxed, from head to knees."), inHintBox: true)
                         }
-                        point("sun.max", tr("Good light, the same place each time. Use the timer or ask someone to take it."), onPetrol: true)
+                        point("sun.max", tr("Good light, the same place each time. Use the timer or ask someone to take it."), inHintBox: true)
                     }
                 }
                 .padding(.horizontal, 22)
@@ -204,11 +204,11 @@ struct BodyScanView: View {
                     Button { showCamera = true } label: {
                         Label(tr("Take photo"), systemImage: "camera")
                             .font(.theone(16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(Theme.petrolDeep)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 15)
-                            .background(Capsule().fill(Theme.aqua))
-                            .shadow(color: Theme.petrolShadow.opacity(0.3), radius: 10, y: 6)
+                            .background(Capsule().fill(.white))
+                            .shadow(color: .black.opacity(0.3), radius: 10, y: 6)
                     }
                     .accessibilityIdentifier("body.camera")
                     .padding(.horizontal, 22)
@@ -217,7 +217,7 @@ struct BodyScanView: View {
                 PhotosPicker(selection: $picked, matching: .images) {
                     Label(tr("Choose a photo"), systemImage: "photo.on.rectangle")
                         .font(.theone(15, weight: .medium))
-                        .foregroundStyle(Theme.accentText)
+                        .foregroundStyle(.white)
                 }
                 .accessibilityIdentifier("body.pick")
                 .padding(.bottom, takingSide ? 0 : 30)
@@ -228,7 +228,7 @@ struct BodyScanView: View {
                         step = .details
                     }
                     .font(.theone(14))
-                    .foregroundStyle(Theme.inkSoft)
+                    .foregroundStyle(.white.opacity(0.85))
                     .padding(.bottom, 30)
                 }
             }
@@ -361,19 +361,19 @@ struct BodyScanView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
                     .overlay(
                         ScanCorners()
-                            .stroke(Theme.petrolDeep, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                            .stroke(.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     )
                     .padding(.horizontal, 44)
                     .padding(.top, 20)
             }
-            ProgressView().tint(Theme.aqua)
+            ProgressView().tint(.white)
             Text(tr("TheONE POWER AI is reading your body scan…"))
                 .font(.theoneHeading(17))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(Theme.heading)
+                .foregroundStyle(.white)
             Text(tr("This takes about twenty seconds."))
                 .font(.theone(14))
-                .foregroundStyle(Theme.inkSoft)
+                .foregroundStyle(.white.opacity(0.8))
             Spacer()
         }
         .padding(.horizontal, 24)
@@ -396,15 +396,15 @@ struct BodyScanView: View {
         }
     }
 
-    private func point(_ symbol: String, _ text: String, onPetrol: Bool = false) -> some View {
+    private func point(_ symbol: String, _ text: String, inHintBox: Bool = false) -> some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
                 .font(.system(size: 17, weight: .light))
-                .foregroundStyle(onPetrol ? .white : Theme.aqua)
+                .foregroundStyle(Theme.aqua)
                 .frame(width: 24)
             Text(text)
                 .font(.theone(14.5))
-                .foregroundStyle(onPetrol ? .white : Theme.inkSoft)
+                .foregroundStyle(inHintBox ? Theme.petrolDeep : Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

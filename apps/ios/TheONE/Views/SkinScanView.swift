@@ -25,7 +25,11 @@ struct SkinScanView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                MoleculeBackground()
+                if step == .capture || step == .analysing {
+                    MoleculeBackground()
+                } else {
+                    HomeBackground()
+                }
                 switch step {
                 case .consent:
                     consent
@@ -40,6 +44,7 @@ struct SkinScanView: View {
             // A name, so English in every language.
             .navigationTitle(Text(verbatim: "TheONE SKIN SCAN"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarColorScheme(step == .capture || step == .analysing ? .dark : .light, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Image(systemName: "xmark") }
@@ -143,11 +148,11 @@ struct SkinScanView: View {
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: "sun.max")
                         .font(.system(size: 17, weight: .light))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Theme.aqua)
                         .frame(width: 22)
                     Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
                         .font(.theone(14))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Theme.petrolDeep)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -171,7 +176,7 @@ struct SkinScanView: View {
             PhotosPicker(selection: $picked, matching: .images) {
                 Label(tr("Choose a photo"), systemImage: "photo.on.rectangle")
                     .font(.theone(15, weight: .medium))
-                    .foregroundStyle(Theme.accentText)
+                    .foregroundStyle(.white)
             }
             .accessibilityIdentifier("skin.pick")
 
@@ -197,10 +202,10 @@ struct SkinScanView: View {
 
             Text(tr("POWER AI is scanning your skin…"))
                 .font(.theoneHeading(17))
-                .foregroundStyle(Theme.heading)
+                .foregroundStyle(.white)
             Text(tr("This takes about twenty seconds."))
                 .font(.theone(14))
-                .foregroundStyle(Theme.inkSoft)
+                .foregroundStyle(.white.opacity(0.8))
             Spacer()
         }
     }

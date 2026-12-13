@@ -211,9 +211,9 @@ struct PetrolFill: View {
     }
 }
 
-/// The scans' ground (owner, 2026-12-13): light petrol, a little deeper at
-/// the top, with fine white molecules drawn across it. Not dark petrol and
-/// not white: the owner tried both.
+/// The scans' ground while the photo is taken and read (owner, 2026-12-13):
+/// deep, rich petrol with large white molecules. White and light petrol were
+/// tried and set aside.
 struct MoleculeBackground: View {
     /// Molecules in a 260 × 540 frame, stretched to the screen: atoms
     /// (x, y, radius) and the bonds between them by index.
@@ -231,9 +231,9 @@ struct MoleculeBackground: View {
         ZStack {
             LinearGradient(
                 colors: [
-                    Color(red: 0.635, green: 0.812, blue: 0.827),
-                    Color(red: 0.776, green: 0.890, blue: 0.898),
-                    Color(red: 0.859, green: 0.933, blue: 0.937),
+                    Color(red: 0.047, green: 0.243, blue: 0.267),
+                    Color(red: 0.067, green: 0.306, blue: 0.333),
+                    Color(red: 0.031, green: 0.196, blue: 0.216),
                 ],
                 startPoint: .top,
                 endPoint: .bottom
@@ -254,7 +254,7 @@ struct MoleculeBackground: View {
                         var bond = Path()
                         bond.move(to: points[a])
                         bond.addLine(to: points[b])
-                        context.stroke(bond, with: .color(.white.opacity(0.6)), lineWidth: 2.6 * s)
+                        context.stroke(bond, with: .color(.white.opacity(0.18)), lineWidth: 2.6 * s)
                     }
                     for (index, atom) in molecule.atoms.enumerated() {
                         let r = atom.2 * grow * s
@@ -262,13 +262,13 @@ struct MoleculeBackground: View {
                         context.fill(
                             Path(ellipseIn: rect),
                             with: .radialGradient(
-                                Gradient(colors: [.white.opacity(0.95), Theme.aqua.opacity(0.35)]),
+                                Gradient(colors: [.white.opacity(0.45), Theme.aqua.opacity(0.18)]),
                                 center: CGPoint(x: rect.minX + r * 0.7, y: rect.minY + r * 0.6),
                                 startRadius: 0,
                                 endRadius: r * 1.3
                             )
                         )
-                        context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.7)), lineWidth: 1.2 * s)
+                        context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.3)), lineWidth: 1.2 * s)
                     }
                 }
             }
@@ -277,8 +277,9 @@ struct MoleculeBackground: View {
     }
 }
 
-/// The box that tells the member how to take the photo: petrol, so it stands
-/// out on the bright scan ground (owner, 2026-12-13).
+/// The box that tells the member how to take the photo: light aqua with dark
+/// petrol text, so it stands out on the deep petrol scan ground (owner,
+/// 2026-12-13: a colour other than white).
 struct ScanHintBox<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -288,8 +289,9 @@ struct ScanHintBox<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(LinearGradient(colors: [Theme.petrolLight, Theme.petrolDeep], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .shadow(color: Theme.petrolShadow.opacity(0.3), radius: 10, y: 5)
+                    .fill(Theme.aquaTint)
+                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.aqua.opacity(0.6), lineWidth: 1.2))
+                    .shadow(color: .black.opacity(0.25), radius: 12, y: 6)
             )
     }
 }
