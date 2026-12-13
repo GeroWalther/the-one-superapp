@@ -211,9 +211,9 @@ struct PetrolFill: View {
     }
 }
 
-/// The scans' ground (owner, 2026-12-13): bright, almost white, with a soft
-/// aqua light from the top and fine molecules drawn across it, so SKIN SCAN
-/// and BODY SCAN feel like a clean laboratory rather than a dark room.
+/// The scans' ground (owner, 2026-12-13): light petrol, a little deeper at
+/// the top, with fine white molecules drawn across it. Not dark petrol and
+/// not white: the owner tried both.
 struct MoleculeBackground: View {
     /// Molecules in a 260 × 540 frame, stretched to the screen: atoms
     /// (x, y, radius) and the bonds between them by index.
@@ -230,7 +230,11 @@ struct MoleculeBackground: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [Color(red: 0.925, green: 0.965, blue: 0.969), .white, Color(red: 0.957, green: 0.976, blue: 0.976)],
+                colors: [
+                    Color(red: 0.635, green: 0.812, blue: 0.827),
+                    Color(red: 0.776, green: 0.890, blue: 0.898),
+                    Color(red: 0.859, green: 0.933, blue: 0.937),
+                ],
                 startPoint: .top,
                 endPoint: .bottom
             )
@@ -243,7 +247,7 @@ struct MoleculeBackground: View {
                         var bond = Path()
                         bond.move(to: points[a])
                         bond.addLine(to: points[b])
-                        context.stroke(bond, with: .color(Theme.aqua.opacity(0.22)), lineWidth: 1.4 * s)
+                        context.stroke(bond, with: .color(.white.opacity(0.55)), lineWidth: 1.4 * s)
                     }
                     for (index, atom) in molecule.atoms.enumerated() {
                         let r = atom.2 * s
@@ -251,13 +255,13 @@ struct MoleculeBackground: View {
                         context.fill(
                             Path(ellipseIn: rect),
                             with: .radialGradient(
-                                Gradient(colors: [.white, Theme.aqua.opacity(0.30)]),
+                                Gradient(colors: [.white.opacity(0.95), Theme.aqua.opacity(0.35)]),
                                 center: CGPoint(x: rect.minX + r * 0.7, y: rect.minY + r * 0.6),
                                 startRadius: 0,
                                 endRadius: r * 1.3
                             )
                         )
-                        context.stroke(Path(ellipseIn: rect), with: .color(Theme.aqua.opacity(0.28)), lineWidth: 0.8 * s)
+                        context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.7)), lineWidth: 0.8 * s)
                     }
                 }
             }
