@@ -240,6 +240,18 @@ actor APIClient {
     }
 
     /// Builds a request the streaming assistant endpoint can consume.
+    /// James' voice as it is being made, for `VoiceStreamPlayer`.
+    func voiceStreamRequest(text: String, speaker: String) -> URLRequest? {
+        guard let accessToken else { return nil }
+        var request = URLRequest(url: baseURL.appendingPathComponent("voice/stream"))
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "content-type")
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "authorization")
+        request.timeoutInterval = 60
+        request.httpBody = try? JSONSerialization.data(withJSONObject: ["text": text, "speaker": speaker])
+        return request
+    }
+
     func assistantRequest(message: String, threadId: String?, opening: String? = nil, mode: String? = nil, document: ChatDocument? = nil) -> URLRequest? {
         guard let accessToken else { return nil }
 

@@ -60,6 +60,52 @@ export function spokenText(text: string): string {
 const cache = new Map<string, ArrayBuffer>();
 const CACHE_SIZE = 150;
 
+/** The voice, model and settings each speaker uses, and the words as said. */
+function voiceFor(words: string, speaker: Speaker) {
+  const secretary = speaker === "secretary";
+  const voice = secretary
+    ? process.env.ELEVENLABS_SECRETARY_VOICE_ID || SECRETARY_VOICE
+    : process.env.ELEVENLABS_JAMES_VOICE_ID || JAMES_VOICE;
+  const model = secretary ? process.env.ELEVENLABS_MODEL || "eleven_multilingual_v2" : JAMES_MODEL;
+  const settings: Record<string, unknown> = secretary
+    ? { stability: 0.65, similarity_boost: 0.7, style: 0, use_speaker_boost: true }
+    : JAMES_SETTINGS;
+  return { voice, model, settings, said: secretary ? words : JAMES_TONE + words };
+}
+
+/**
+ * The same voice as `synthesize`, streamed while ElevenLabs makes it: raw
+ * 16 bit mono PCM at 24 kHz, so the app plays the first words after about a
+ * second instead of waiting for the whole recording (owner, 2026-12-13).
+ * Null when it cannot start; the app then fetches the whole recording.
+ */
+export async function synthesizeStream(text: string, speaker: Speaker = "powerai"): Promise<ReadableStream<Uint8Array> | null> {
+  if (!isVoiceConfigured()) return null;
+  const words = spokenText(text);
+  if (!words) return null;
+  const { voice, model, settings, said } = voiceFor(words, speaker);
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch(`${API}/${voice}/stream?output_format=pcm_24000`, {
+        method: "POST",
+        headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY!, "content-type": "application/json" },
+        body: JSON.stringify({ text: said, model_id: model, voice_settings: settings }),
+        signal: AbortSignal.timeout(40_000),
+      });
+      if (!response.ok || !response.body) {
+        console.error("[voice] ElevenLabs stream answered", response.status, (await response.text()).slice(0, 200));
+        if (response.status === 429 || response.status >= 500) continue;
+        return null;
+      }
+      return response.body;
+    } catch (error) {
+      console.error("[voice] ElevenLabs stream failed:", error);
+      if (attempt === 2) return null;
+    }
+  }
+  return null;
+}
+
 export async function synthesize(text: string, speaker: Speaker = "powerai"): Promise<ArrayBuffer | null> {
   if (!isVoiceConfigured()) return null;
   const words = spokenText(text);
