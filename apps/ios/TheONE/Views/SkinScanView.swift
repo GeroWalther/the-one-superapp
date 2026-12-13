@@ -26,7 +26,7 @@ struct SkinScanView: View {
         NavigationStack {
             ZStack {
                 if step == .capture || step == .analysing {
-                    MoleculeBackground()
+                    ScanBackground()
                 } else {
                     HomeBackground()
                 }

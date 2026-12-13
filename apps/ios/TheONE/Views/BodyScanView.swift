@@ -35,9 +35,8 @@ struct BodyScanView: View {
         NavigationStack {
             ZStack {
                 if scanning {
-                    // While the photo is taken and read: deep petrol with
-                    // large molecules (owner, 2026-12-13).
-                    MoleculeBackground()
+                    // While the photo is taken and read: TheONE petrol.
+                    ScanBackground()
                 } else {
                     HomeBackground()
                 }
@@ -244,7 +243,7 @@ struct BodyScanView: View {
             .padding(.bottom, 8)
             .background(
                 LinearGradient(
-                    colors: [Color(red: 0.039, green: 0.212, blue: 0.231).opacity(0), Color(red: 0.039, green: 0.212, blue: 0.231).opacity(0.92)],
+                    colors: [Theme.petrolDeep.opacity(0), Theme.petrolDeep.opacity(0.92)],
                     startPoint: .top,
                     endPoint: .center
                 )

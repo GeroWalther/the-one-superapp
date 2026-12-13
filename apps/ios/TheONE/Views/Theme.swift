@@ -211,27 +211,19 @@ struct PetrolFill: View {
     }
 }
 
-/// The scans' ground while the photo is taken and read (owner, 2026-12-13):
-/// deep, rich petrol with large glass molecules, like the molecule picture in
-/// the NATURA VERVAE brochure. White and light petrol were tried and set aside.
-struct MoleculeBackground: View {
+/// The scans' ground while the photo is taken and read: TheONE petrol, light
+/// to deep, top to bottom (owner, 2026-12-13). White, light petrol, a darker
+/// green petrol and molecules were all tried and set aside.
+struct ScanBackground: View {
     var body: some View {
-        // The colour sets the size; the picture only fills it, so it never
-        // widens the screen around the scan.
-        Color(red: 0.039, green: 0.212, blue: 0.231)
-            .overlay {
-                Image("ScanMolecules")
-                    .resizable()
-                    .scaledToFill()
-            }
-            .clipped()
+        LinearGradient(colors: [Theme.petrolLight, Theme.petrolDeep], startPoint: .top, endPoint: .bottom)
             .ignoresSafeArea()
             .accessibilityHidden(true)
     }
 }
 
 /// The box that tells the member how to take the photo: light aqua with dark
-/// petrol text, so it stands out on the deep petrol scan ground (owner,
+/// petrol text, so it stands out on the petrol scan ground (owner,
 /// 2026-12-13: a colour other than white).
 struct ScanHintBox<Content: View>: View {
     @ViewBuilder var content: Content
