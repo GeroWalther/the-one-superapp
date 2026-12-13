@@ -160,8 +160,8 @@ struct BodyScanView: View {
     private var capture: some View {
         ScrollView {
             VStack(spacing: 22) {
-                // The frame the body fills: the full width and taller, 2 : 3
-                // (owner, 2026-12-13: larger).
+                // The frame the body fills: 2 : 3, as large as fits above the
+                // hints and the buttons (owner, 2026-12-13: larger).
                 ZStack {
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .fill(.white.opacity(0.08))
@@ -177,6 +177,9 @@ struct BodyScanView: View {
                         .stroke(.white, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                 }
                 .aspectRatio(2 / 3, contentMode: .fit)
+                // Tall, but never so tall that the hints slide under the
+                // buttons: about half of the screen's height.
+                .containerRelativeFrame(.vertical) { height, _ in height * 0.5 }
                 .padding(.horizontal, 8)
                 .padding(.top, 8)
                 .accessibilityHidden(true)
