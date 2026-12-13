@@ -210,3 +210,75 @@ struct PetrolFill: View {
             .shadow(color: Theme.petrolShadow.opacity(0.4), radius: 10, y: 6)
     }
 }
+
+/// The scans' ground (owner, 2026-12-13): bright, almost white, with a soft
+/// aqua light from the top and fine molecules drawn across it, so SKIN SCAN
+/// and BODY SCAN feel like a clean laboratory rather than a dark room.
+struct MoleculeBackground: View {
+    /// Molecules in a 260 × 540 frame, stretched to the screen: atoms
+    /// (x, y, radius) and the bonds between them by index.
+    private static let molecules: [(atoms: [(CGFloat, CGFloat, CGFloat)], bonds: [(Int, Int)])] = [
+        ([(30, 40, 7), (58, 26, 5), (80, 48, 8), (62, 74, 5), (34, 70, 4)], [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]),
+        ([(200, 70, 9), (228, 92, 5), (214, 124, 6), (182, 104, 4), (246, 64, 4)], [(0, 1), (1, 2), (2, 3), (3, 0), (1, 4)]),
+        ([(18, 230, 5), (44, 252, 8), (36, 286, 5), (72, 240, 4)], [(0, 1), (1, 2), (1, 3)]),
+        ([(222, 300, 6), (246, 326, 9), (226, 356, 5), (198, 340, 4), (252, 372, 4)], [(0, 1), (1, 2), (2, 3), (3, 0), (2, 4)]),
+        ([(56, 430, 8), (86, 450, 5), (80, 486, 7), (46, 494, 4), (24, 462, 5), (112, 430, 4)], [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (1, 5)]),
+        ([(190, 470, 5), (214, 492, 7), (240, 476, 4), (206, 522, 5)], [(0, 1), (1, 2), (1, 3)]),
+        ([(130, 170, 4), (150, 186, 6), (140, 210, 4)], [(0, 1), (1, 2)]),
+    ]
+
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [Color(red: 0.925, green: 0.965, blue: 0.969), .white, Color(red: 0.957, green: 0.976, blue: 0.976)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            Canvas { context, size in
+                let sx = size.width / 260, sy = size.height / 540
+                let s = min(sx, sy)
+                for molecule in Self.molecules {
+                    let points = molecule.atoms.map { CGPoint(x: $0.0 * sx, y: $0.1 * sy) }
+                    for (a, b) in molecule.bonds {
+                        var bond = Path()
+                        bond.move(to: points[a])
+                        bond.addLine(to: points[b])
+                        context.stroke(bond, with: .color(Theme.aqua.opacity(0.22)), lineWidth: 1.4 * s)
+                    }
+                    for (index, atom) in molecule.atoms.enumerated() {
+                        let r = atom.2 * s
+                        let rect = CGRect(x: points[index].x - r, y: points[index].y - r, width: 2 * r, height: 2 * r)
+                        context.fill(
+                            Path(ellipseIn: rect),
+                            with: .radialGradient(
+                                Gradient(colors: [.white, Theme.aqua.opacity(0.30)]),
+                                center: CGPoint(x: rect.minX + r * 0.7, y: rect.minY + r * 0.6),
+                                startRadius: 0,
+                                endRadius: r * 1.3
+                            )
+                        )
+                        context.stroke(Path(ellipseIn: rect), with: .color(Theme.aqua.opacity(0.28)), lineWidth: 0.8 * s)
+                    }
+                }
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+/// The box that tells the member how to take the photo: petrol, so it stands
+/// out on the bright scan ground (owner, 2026-12-13).
+struct ScanHintBox<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        content
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(LinearGradient(colors: [Theme.petrolLight, Theme.petrolDeep], startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .shadow(color: Theme.petrolShadow.opacity(0.3), radius: 10, y: 5)
+            )
+    }
+}

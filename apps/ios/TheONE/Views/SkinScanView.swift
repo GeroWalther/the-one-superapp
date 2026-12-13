@@ -25,7 +25,7 @@ struct SkinScanView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                HomeBackground()
+                MoleculeBackground()
                 switch step {
                 case .consent:
                     consent
@@ -139,11 +139,19 @@ struct SkinScanView: View {
             .padding(.top, 6)
             .layoutPriority(1)
 
-            Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
-                .font(.theone(14))
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Theme.inkSoft)
-                .padding(.horizontal, 34)
+            ScanHintBox {
+                HStack(alignment: .top, spacing: 12) {
+                    Image(systemName: "sun.max")
+                        .font(.system(size: 17, weight: .light))
+                        .foregroundStyle(.white)
+                        .frame(width: 22)
+                    Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
+                        .font(.theone(14))
+                        .foregroundStyle(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.horizontal, 22)
 
             if camera.isAvailable {
                 Button {
