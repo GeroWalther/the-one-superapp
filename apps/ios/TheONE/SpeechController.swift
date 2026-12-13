@@ -1,4 +1,5 @@
 import AVFoundation
+import CryptoKit
 import Observation
 import Speech
 
@@ -164,8 +165,34 @@ final class SpeechController: NSObject {
     private var currentTurn: UUID?
     private var player: AVAudioPlayer?
 
+    /// Short sentences said again and again (Joana's hello in TheONE OFFICE)
+    /// are kept on the phone, so they play the moment they are needed
+    /// instead of waiting for the server (owner, 2026-12-13).
+    private static func cacheURL(for text: String, speaker: String) -> URL? {
+        guard text.count <= 160 else { return nil }
+        let digest = SHA256.hash(data: Data("\(speaker)|\(text)".utf8)).map { String(format: "%02x", $0) }.joined()
+        let folder = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("voice", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder.appendingPathComponent(digest + ".mp3")
+    }
+
+    /// Fetches a short sentence ahead of time, so it is ready to play at once.
+    static func prefetch(_ text: String, speaker: String) async {
+        guard let url = cacheURL(for: text, speaker: speaker),
+              !FileManager.default.fileExists(atPath: url.path) else { return }
+        _ = await cloudVoice(for: text, speaker: speaker)
+    }
+
     /// James' voice from the server, or nil when it does not come within 45 s.
     private static func cloudVoice(for text: String, speaker: String) async -> Data? {
+        let cached = cacheURL(for: text, speaker: speaker)
+        if let cached, let data = try? Data(contentsOf: cached), !data.isEmpty { return data }
+        let audio = await fetchVoice(for: text, speaker: speaker)
+        if let cached, let audio { try? audio.write(to: cached, options: .atomic) }
+        return audio
+    }
+
+    private static func fetchVoice(for text: String, speaker: String) async -> Data? {
         guard await APIClient.shared.hasSession else { return nil }
         return await withTaskGroup(of: Data?.self) { group in
             group.addTask { try? await APIClient.shared.sendRaw("/voice/speak", method: "POST", body: ["text": text, "speaker": speaker]) }
