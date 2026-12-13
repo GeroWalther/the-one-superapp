@@ -466,9 +466,10 @@ struct SkinResultView: View {
         VStack(alignment: .leading, spacing: 14) {
             // Capitals for the heading, but the name keeps its own spelling.
             Text(title.uppercased().replacingOccurrences(of: "THEONE", with: "TheONE"))
-                .font(.theone(11, weight: .medium))
-                .tracking(MemberLanguage.spacing(2.2))
-                .foregroundStyle(Theme.accentText)
+                // Larger and darker, easy to read (owner, 2026-12-13).
+                .font(.theone(15, weight: .semibold))
+                .tracking(MemberLanguage.spacing(1.6))
+                .foregroundStyle(Theme.petrolDeep)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

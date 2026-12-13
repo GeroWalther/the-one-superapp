@@ -686,9 +686,10 @@ struct BodyResultView: View {
     private func card<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(title.uppercased().replacingOccurrences(of: "THEONE", with: "TheONE"))
-                .font(.theone(11, weight: .medium))
-                .tracking(MemberLanguage.spacing(2.2))
-                .foregroundStyle(Theme.accentText)
+                // Larger and darker, easy to read (owner, 2026-12-13).
+                .font(.theone(15, weight: .semibold))
+                .tracking(MemberLanguage.spacing(1.6))
+                .foregroundStyle(Theme.petrolDeep)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
