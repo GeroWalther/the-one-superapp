@@ -42,8 +42,11 @@ struct OfficeView: View {
 
 
     /// What Joana says when the member comes into the office.
-    private var joanaHello: String {
-        let name = session.account?.firstName.trimmingCharacters(in: .whitespaces) ?? ""
+    private var joanaHello: String { Self.joanaHello(firstName: session.account?.firstName) }
+
+    /// Also used at app start to have her voice ready before the office opens.
+    static func joanaHello(firstName: String?) -> String {
+        let name = firstName?.trimmingCharacters(in: .whitespaces) ?? ""
         return name.isEmpty ? tr("What can I do for you?") : tr("Hello %@, what can I do for you?", name)
     }
 

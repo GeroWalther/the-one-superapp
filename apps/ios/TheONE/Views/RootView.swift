@@ -15,6 +15,9 @@ struct RootView: View {
         // again for whoever signs in next, after a sign-out.
         .task(id: session.account?.id) {
             if let account = session.account {
+                // Joana's hello is fetched while James greets, so she speaks
+                // the moment TheONE OFFICE opens.
+                Task { await SpeechController.prefetch(OfficeView.joanaHello(firstName: account.firstName), speaker: "secretary") }
                 await greeter.greet(account)
             } else if session.state == .signedOut {
                 greeter.reset()
