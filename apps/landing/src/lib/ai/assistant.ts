@@ -312,6 +312,11 @@ export async function* runAssistant(input: {
   office?: boolean;
   /** The phone's time zone, for the times the member speaks in. */
   timeZone?: string;
+  /**
+   * What was said in the member's last conversations, when this one is new,
+   * so James knows what has already been talked about (owner, 2026-12-13).
+   */
+  earlier?: string;
 }): AsyncGenerator<StreamEvent> {
   const client = anthropic();
   if (!client) {
@@ -394,6 +399,14 @@ export async function* runAssistant(input: {
           // After the cached block, so a greeting that changes every day does
           // not throw the cache away.
           { type: "text" as const, text: memoryBlock(memories) },
+          ...(input.earlier
+            ? [
+                {
+                  type: "text" as const,
+                  text: `What you and the member talked about in your last conversations (oldest first):\n${input.earlier}\n\nThis is the same relationship carried on: you remember all of it. Pick up naturally where it fits, refer to it when it helps ("Wie war der Termin?"), never ask again what they already told you, never repeat an answer or a suggestion you already gave, and never reopen a topic they closed or did not take up.`,
+                },
+              ]
+            : []),
           ...(!scanned && !recommendedScan && !input.wish
             ? [
                 {
