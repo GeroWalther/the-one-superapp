@@ -406,11 +406,13 @@ struct BodyScanView: View {
     }
 
     private func point(_ symbol: String, _ text: String, inHintBox: Bool = false) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        // In the hint box the symbols are much larger (owner, 2026-12-13);
+        // the text stays as it was.
+        HStack(alignment: inHintBox ? .center : .top, spacing: inHintBox ? 16 : 14) {
             Image(systemName: symbol)
-                .font(.system(size: 17, weight: .light))
+                .font(.system(size: inHintBox ? 30 : 17, weight: inHintBox ? .regular : .light))
                 .foregroundStyle(Theme.aqua)
-                .frame(width: 24)
+                .frame(width: inHintBox ? 40 : 24)
             Text(text)
                 .font(.theone(14.5))
                 .foregroundStyle(inHintBox ? Theme.petrolDeep : Theme.inkSoft)

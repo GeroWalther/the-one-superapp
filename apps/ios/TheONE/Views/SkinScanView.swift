@@ -169,11 +169,12 @@ struct SkinScanView: View {
             .accessibilityIdentifier("skin.pick")
 
             ScanHintBox {
-                HStack(alignment: .top, spacing: 12) {
+                // The symbol much larger (owner, 2026-12-13); text as before.
+                HStack(alignment: .center, spacing: 16) {
                     Image(systemName: "sun.max")
-                        .font(.system(size: 17, weight: .light))
+                        .font(.system(size: 30, weight: .regular))
                         .foregroundStyle(Theme.aqua)
-                        .frame(width: 22)
+                        .frame(width: 40)
                     Text(tr("Face the camera in soft daylight, without make-up if you can, hair away from your face."))
                         .font(.theone(14))
                         .foregroundStyle(Theme.petrolDeep)
