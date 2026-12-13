@@ -172,12 +172,13 @@ struct BodyScanView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .fill(.white.opacity(0.08))
-                    Image(systemName: takingSide ? "person.fill.turn.right" : "figure.stand")
+                    // A fine white outline from head to feet, the same for
+                    // women and men (owner, 2026-12-13).
+                    Image(takingSide ? "BodyOutlineSide" : "BodyOutlineFront")
                         .resizable()
                         .scaledToFit()
-                        .fontWeight(.ultraLight)
-                        .foregroundStyle(.white.opacity(0.85))
-                        .padding(.vertical, 40)
+                        .padding(.vertical, 28)
+                        .padding(.horizontal, 20)
                     RoundedRectangle(cornerRadius: 30, style: .continuous)
                         .stroke(.white.opacity(0.9), style: StrokeStyle(lineWidth: 2, dash: [8, 7]))
                     ScanCorners()
