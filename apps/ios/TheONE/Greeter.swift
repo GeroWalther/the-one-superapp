@@ -42,10 +42,35 @@ final class Greeter {
     private var greetedAccountId: String?
     private let speech = SpeechController()
 
-    /// Greets `account` unless this launch has already greeted them.
+    /// How long after the member last used the app James stays quiet when
+    /// it opens again: hearing the same hello each time feels like being
+    /// disturbed (owner, 2026-12-13).
+    static let quietMinutes: Double = 30
+
+    private func lastSeenKey(_ accountId: String) -> String { "greeter.lastSeen.\(accountId)" }
+
+    /// Called whenever the app goes to the background or the member was
+    /// just greeted: the moment from which the quiet time runs.
+    func noteSeen(_ accountId: String) {
+        UserDefaults.standard.set(Date(), forKey: lastSeenKey(accountId))
+    }
+
+    /// Greets `account` unless this launch has already greeted them, or they
+    /// were in the app less than half an hour ago.
     func greet(_ account: Account) async {
         guard greetedAccountId != account.id else { return }
         greetedAccountId = account.id
+
+        if let seen = UserDefaults.standard.object(forKey: lastSeenKey(account.id)) as? Date,
+           Date().timeIntervalSince(seen) < Self.quietMinutes * 60 {
+            // Back after a short while: James is simply there, without a word,
+            // until the member speaks to him. A new match still gets said.
+            let matches = await unannouncedMatches(for: account.id)
+            guard greetedAccountId == account.id, !matches.isEmpty else { return }
+            speech.speak(Self.matchNews(matches), respectSilentSwitch: true)
+            markAnnounced(matches.map(\.id), for: account.id)
+            return
+        }
 
         let hour = Calendar.current.component(.hour, from: Date())
         // Someone said yes back while the member was away: the voice tells
@@ -70,6 +95,7 @@ final class Greeter {
         text = words
         speech.speak(words, respectSilentSwitch: true)
         markAnnounced(matches.map(\.id), for: account.id)
+        noteSeen(account.id)
     }
 
     /// Says it the moment both have said yes inside MATCH.

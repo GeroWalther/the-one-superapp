@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @State private var session = SessionStore()
     @State private var greeter = Greeter()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         // The start screen is the first thing anyone sees, while the stored
@@ -23,6 +24,10 @@ struct RootView: View {
         // Pinned rather than adaptive: the palette is a single light set, so a
         // system dark mode would recolour the chrome and leave the content light.
         .preferredColorScheme(.light)
+        // Leaving the app starts James' quiet time for the next opening.
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background, let id = session.account?.id { greeter.noteSeen(id) }
+        }
         .task { await session.restore() }
         .animation(.easeInOut(duration: 0.25), value: session.state)
     }
