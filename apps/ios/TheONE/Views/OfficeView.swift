@@ -33,9 +33,19 @@ struct OfficeView: View {
     @State private var newName = ""
     @State private var attached: MailAttachment?
     @State private var talking = false
+    /// Joana's own voice: she speaks as soon as TheONE OFFICE opens
+    /// (owner, 2026-12-13).
+    @State private var voice = SpeechController()
+    @Environment(SessionStore.self) private var session
     private var store = OfficeStore.shared
     private var documents = OfficeDocuments.shared
 
+
+    /// What Joana says when the member comes into the office.
+    private var joanaHello: String {
+        let name = session.account?.firstName.trimmingCharacters(in: .whitespaces) ?? ""
+        return name.isEmpty ? tr("What can I do for you?") : tr("Hello %@, what can I do for you?", name)
+    }
 
     var body: some View {
         NavigationStack {
@@ -123,9 +133,13 @@ struct OfficeView: View {
             }
         }
         .task {
+            voice.speaker = "secretary"
+            voice.speak(joanaHello, respectSilentSwitch: true)
             documents.load()
             await store.load()
         }
+        .onDisappear { voice.stopSpeaking() }
+        .onChange(of: talking) { _, now in if now { voice.stopSpeaking() } }
         .fullScreenCover(isPresented: $talking) {
             AssistantView(secretary: true)
         }
