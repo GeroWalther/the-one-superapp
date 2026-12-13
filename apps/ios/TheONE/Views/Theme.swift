@@ -212,68 +212,21 @@ struct PetrolFill: View {
 }
 
 /// The scans' ground while the photo is taken and read (owner, 2026-12-13):
-/// deep, rich petrol with large white molecules. White and light petrol were
-/// tried and set aside.
+/// deep, rich petrol with large glass molecules, like the molecule picture in
+/// the NATURA VERVAE brochure. White and light petrol were tried and set aside.
 struct MoleculeBackground: View {
-    /// Molecules in a 260 × 540 frame, stretched to the screen: atoms
-    /// (x, y, radius) and the bonds between them by index.
-    private static let molecules: [(atoms: [(CGFloat, CGFloat, CGFloat)], bonds: [(Int, Int)])] = [
-        ([(30, 40, 7), (58, 26, 5), (80, 48, 8), (62, 74, 5), (34, 70, 4)], [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]),
-        ([(200, 70, 9), (228, 92, 5), (214, 124, 6), (182, 104, 4), (246, 64, 4)], [(0, 1), (1, 2), (2, 3), (3, 0), (1, 4)]),
-        ([(18, 230, 5), (44, 252, 8), (36, 286, 5), (72, 240, 4)], [(0, 1), (1, 2), (1, 3)]),
-        ([(222, 300, 6), (246, 326, 9), (226, 356, 5), (198, 340, 4), (252, 372, 4)], [(0, 1), (1, 2), (2, 3), (3, 0), (2, 4)]),
-        ([(56, 430, 8), (86, 450, 5), (80, 486, 7), (46, 494, 4), (24, 462, 5), (112, 430, 4)], [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (1, 5)]),
-        ([(190, 470, 5), (214, 492, 7), (240, 476, 4), (206, 522, 5)], [(0, 1), (1, 2), (1, 3)]),
-        ([(130, 170, 4), (150, 186, 6), (140, 210, 4)], [(0, 1), (1, 2)]),
-    ]
-
     var body: some View {
-        ZStack {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.047, green: 0.243, blue: 0.267),
-                    Color(red: 0.067, green: 0.306, blue: 0.333),
-                    Color(red: 0.031, green: 0.196, blue: 0.216),
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            Canvas { context, size in
-                let sx = size.width / 260, sy = size.height / 540
-                let s = min(sx, sy)
-                // Large molecules (owner, 2026-12-13: they were far too small):
-                // each spread from its centre and every atom drawn bigger.
-                let spread: CGFloat = 1.9, grow: CGFloat = 2.3
-                for molecule in Self.molecules {
-                    let cx = molecule.atoms.map(\.0).reduce(0, +) / CGFloat(molecule.atoms.count)
-                    let cy = molecule.atoms.map(\.1).reduce(0, +) / CGFloat(molecule.atoms.count)
-                    let points = molecule.atoms.map {
-                        CGPoint(x: (cx + ($0.0 - cx) * spread) * sx, y: (cy + ($0.1 - cy) * spread) * sy)
-                    }
-                    for (a, b) in molecule.bonds {
-                        var bond = Path()
-                        bond.move(to: points[a])
-                        bond.addLine(to: points[b])
-                        context.stroke(bond, with: .color(.white.opacity(0.18)), lineWidth: 2.6 * s)
-                    }
-                    for (index, atom) in molecule.atoms.enumerated() {
-                        let r = atom.2 * grow * s
-                        let rect = CGRect(x: points[index].x - r, y: points[index].y - r, width: 2 * r, height: 2 * r)
-                        context.fill(
-                            Path(ellipseIn: rect),
-                            with: .radialGradient(
-                                Gradient(colors: [.white.opacity(0.45), Theme.aqua.opacity(0.18)]),
-                                center: CGPoint(x: rect.minX + r * 0.7, y: rect.minY + r * 0.6),
-                                startRadius: 0,
-                                endRadius: r * 1.3
-                            )
-                        )
-                        context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.3)), lineWidth: 1.2 * s)
-                    }
-                }
+        // The colour sets the size; the picture only fills it, so it never
+        // widens the screen around the scan.
+        Color(red: 0.039, green: 0.212, blue: 0.231)
+            .overlay {
+                Image("ScanMolecules")
+                    .resizable()
+                    .scaledToFill()
             }
-        }
-        .ignoresSafeArea()
+            .clipped()
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
     }
 }
 
