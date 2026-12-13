@@ -200,6 +200,14 @@ struct BodyScanView: View {
                 }
                 .padding(.horizontal, 22)
 
+            }
+            .padding(.bottom, 12)
+        }
+        // The buttons stay at the bottom of the screen, always in reach,
+        // however tall the frame and the hints are (owner, 2026-12-13: the
+        // take photo button had slid out of sight).
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 12) {
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { showCamera = true } label: {
                         Label(tr("Take photo"), systemImage: "camera")
@@ -211,27 +219,37 @@ struct BodyScanView: View {
                             .shadow(color: .black.opacity(0.3), radius: 10, y: 6)
                     }
                     .accessibilityIdentifier("body.camera")
-                    .padding(.horizontal, 22)
                 }
 
-                PhotosPicker(selection: $picked, matching: .images) {
-                    Label(tr("Choose a photo"), systemImage: "photo.on.rectangle")
-                        .font(.theone(15, weight: .medium))
-                        .foregroundStyle(.white)
-                }
-                .accessibilityIdentifier("body.pick")
-                .padding(.bottom, takingSide ? 0 : 30)
-
-                if takingSide {
-                    Button(tr("Without side view")) {
-                        takingSide = false
-                        step = .details
+                HStack(spacing: 24) {
+                    PhotosPicker(selection: $picked, matching: .images) {
+                        Label(tr("Choose a photo"), systemImage: "photo.on.rectangle")
+                            .font(.theone(15, weight: .medium))
+                            .foregroundStyle(.white)
                     }
-                    .font(.theone(14))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .padding(.bottom, 30)
+                    .accessibilityIdentifier("body.pick")
+
+                    if takingSide {
+                        Button(tr("Without side view")) {
+                            takingSide = false
+                            step = .details
+                        }
+                        .font(.theone(14))
+                        .foregroundStyle(.white.opacity(0.85))
+                    }
                 }
             }
+            .padding(.horizontal, 22)
+            .padding(.top, 14)
+            .padding(.bottom, 8)
+            .background(
+                LinearGradient(
+                    colors: [Color(red: 0.039, green: 0.212, blue: 0.231).opacity(0), Color(red: 0.039, green: 0.212, blue: 0.231).opacity(0.92)],
+                    startPoint: .top,
+                    endPoint: .center
+                )
+                .ignoresSafeArea()
+            )
         }
     }
 
