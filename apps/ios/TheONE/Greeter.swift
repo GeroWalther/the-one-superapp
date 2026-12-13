@@ -45,7 +45,7 @@ final class Greeter {
     /// How long after the member last used the app James stays quiet when
     /// it opens again: hearing the same hello each time feels like being
     /// disturbed (owner, 2026-12-13).
-    static let quietMinutes: Double = 30
+    static let quietMinutes: Double = 20
 
     private func lastSeenKey(_ accountId: String) -> String { "greeter.lastSeen.\(accountId)" }
 
@@ -56,7 +56,7 @@ final class Greeter {
     }
 
     /// Greets `account` unless this launch has already greeted them, or they
-    /// were in the app less than half an hour ago.
+    /// were in the app less than twenty minutes ago.
     func greet(_ account: Account) async {
         guard greetedAccountId != account.id else { return }
         greetedAccountId = account.id
