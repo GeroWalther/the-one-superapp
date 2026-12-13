@@ -557,7 +557,7 @@ struct BodyResultView: View {
                                         .font(.theone(14.5, weight: .medium))
                                         .foregroundStyle(Theme.ink)
                                     Spacer()
-                                    Text("\(score.score)")
+                                    Text(scorePercent(score.score))
                                         .font(.theone(14.5, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                 }

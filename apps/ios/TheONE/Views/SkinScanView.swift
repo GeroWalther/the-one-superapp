@@ -318,7 +318,7 @@ struct SkinResultView: View {
                                         .font(.theone(14.5, weight: .medium))
                                         .foregroundStyle(Theme.ink)
                                     Spacer()
-                                    Text("\(score.score)")
+                                    Text(scorePercent(score.score))
                                         .font(.theone(14.5, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                 }
@@ -534,23 +534,19 @@ struct ScoreRing: View {
                 )
                 .rotationEffect(.degrees(-90))
             VStack(spacing: 2) {
-                Text("\(score)")
-                    .font(.theone(size * 0.3, weight: .light))
+                Text(scorePercent(score))
+                    .font(.theone(size * 0.27, weight: .light))
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
                     .foregroundStyle(Theme.heading)
                 Text(label)
                     .font(.theone(size * 0.09))
                     .foregroundStyle(Theme.inkFaint)
-                // A score, not a percentage or an age (owner, 2026-12-13).
-                if !label.isEmpty {
-                    Text(tr("of 100 points"))
-                        .font(.theone(size * 0.075))
-                        .foregroundStyle(Theme.inkFaint)
-                }
             }
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(score) \(tr("of 100 points"))")
+        .accessibilityLabel("\(label): \(scorePercent(score))")
     }
 }
 

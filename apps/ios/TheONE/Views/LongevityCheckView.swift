@@ -284,7 +284,7 @@ struct LongevityResultView: View {
                                         .font(.theone(14.5, weight: .medium))
                                         .foregroundStyle(Theme.ink)
                                     Spacer()
-                                    Text("\(pillar.score)")
+                                    Text(scorePercent(pillar.score))
                                         .font(.theone(14.5, weight: .semibold))
                                         .foregroundStyle(Theme.accentText)
                                 }
