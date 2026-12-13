@@ -231,11 +231,12 @@ struct SkinScanView: View {
     }
 
     private func point(_ symbol: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
+        // Symbols larger and clearer throughout the scan (owner, 2026-12-13).
+        HStack(alignment: .center, spacing: 16) {
             Image(systemName: symbol)
-                .font(.system(size: 17, weight: .light))
+                .font(.system(size: 24, weight: .regular))
                 .foregroundStyle(Theme.aqua)
-                .frame(width: 24)
+                .frame(width: 32)
             Text(text)
                 .font(.theone(14.5))
                 .foregroundStyle(Theme.inkSoft)
@@ -384,9 +385,9 @@ struct SkinResultView: View {
                                 } label: {
                                     HStack(alignment: .top, spacing: 12) {
                                         Image(systemName: icon(for: partner.category))
-                                            .font(.system(size: 18, weight: .light))
+                                            .font(.system(size: 24, weight: .regular))
                                             .foregroundStyle(Theme.aqua)
-                                            .frame(width: 26)
+                                            .frame(width: 32)
                                         VStack(alignment: .leading, spacing: 3) {
                                             Text(partner.name)
                                                 .font(.theone(15.5, weight: .medium))
@@ -415,6 +416,7 @@ struct SkinResultView: View {
                 if scan.seeDoctor, !scan.doctorNote.isEmpty {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "stethoscope")
+                            .font(.system(size: 22, weight: .regular))
                             .foregroundStyle(Theme.aqua)
                         Text(scan.doctorNote)
                             .font(.theone(14))
@@ -484,15 +486,15 @@ struct SkinResultView: View {
                 HStack(alignment: .top, spacing: 10) {
                     if numbered {
                         Text("\(index + 1)")
-                            .font(.theone(12, weight: .semibold))
+                            .font(.theone(15, weight: .semibold))
                             .foregroundStyle(Theme.accentText)
-                            .frame(width: 18)
+                            .frame(width: 24)
                     } else if let symbol {
                         Image(systemName: symbol)
-                            .font(.system(size: 11))
+                            .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(Theme.aqua)
-                            .frame(width: 18)
-                            .padding(.top, 3)
+                            .frame(width: 24)
+                            .padding(.top, 1)
                     }
                     Text(item)
                         .font(.theone(14))
@@ -537,11 +539,17 @@ struct ScoreRing: View {
                 Text(label)
                     .font(.theone(size * 0.09))
                     .foregroundStyle(Theme.inkFaint)
+                // A score, not a percentage or an age (owner, 2026-12-13).
+                if !label.isEmpty {
+                    Text(tr("of 100 points"))
+                        .font(.theone(size * 0.075))
+                        .foregroundStyle(Theme.inkFaint)
+                }
             }
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(score)")
+        .accessibilityLabel("\(label): \(score) \(tr("of 100 points"))")
     }
 }
 
