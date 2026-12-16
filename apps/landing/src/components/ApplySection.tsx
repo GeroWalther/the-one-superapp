@@ -22,7 +22,7 @@ export function ApplySection({ inviteCode }: { inviteCode?: string }) {
             once the visitor has seen what TheONE does. English in every
             language, like all of TheONE's claims. */}
         <div data-reveal className="relative z-[1] mb-14 text-center sm:mb-16">
-          <p className="text-balance font-display text-[clamp(30px,8.4vw,48px)] font-bold leading-[1.12] tracking-[0.05em] text-[#0a2f34]">
+          <p className="text-balance font-display text-[clamp(30px,8.4vw,48px)] font-medium leading-[1.12] tracking-[0.05em] text-[#0a2f34]">
             {tBrand("closingSlogan")}
           </p>
           <div
@@ -32,10 +32,10 @@ export function ApplySection({ inviteCode }: { inviteCode?: string }) {
         </div>
 
         <div data-reveal className="relative z-[1] text-center">
-          {/* The claim is set the way the page's other claims are — caps,
-              tracked out, in black, with a hairline stroke because the face stops at 700 — so it reads as the brand
-              speaking rather than as a subtitle to the wordmark. */}
-          <p className="font-display text-[clamp(21px,5.73vw,30.9px)] font-bold tracking-[0.05em] text-[#000f11] [-webkit-text-stroke:0.6px_currentColor]">
+          {/* The claim in caps, tracked out, in black, at medium weight 500
+              like TheONE CHANGES EVERYTHING (owner, 2026-12-16), so it reads
+              as the brand speaking rather than as a subtitle to the wordmark. */}
+          <p className="font-display text-[clamp(21px,5.73vw,30.9px)] font-medium tracking-[0.05em] text-[#000f11]">
             {tBrand("brandClaim")}
           </p>
           <p className="mx-auto mt-3 max-w-xl text-pretty text-[15.75px] font-medium leading-[1.7] text-[#052226] sm:text-[17.85px]">

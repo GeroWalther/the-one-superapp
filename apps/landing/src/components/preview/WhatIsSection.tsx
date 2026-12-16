@@ -195,7 +195,7 @@ export function WhatIsSection() {
             className="mx-auto block aspect-[397/146] h-[64px] bg-[#1a626b] [mask-image:url(/images/theone-wordmark.png)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] sm:h-[84px]"
           />
           <p
-            className="mt-4 font-display text-[22px] font-bold tracking-[0.14em] sm:text-[30px]"
+            className="mt-4 font-display text-[22px] font-medium tracking-[0.14em] sm:text-[30px]"
             style={{ color: GOLD }}
           >
             {t("brandClaim")}
