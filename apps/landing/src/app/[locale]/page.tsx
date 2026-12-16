@@ -2,7 +2,6 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { PreviewLanding } from "@/components/preview/PreviewLanding";
 import { PositioningSection } from "@/components/PositioningSection";
 import { ApplySection } from "@/components/ApplySection";
-import { GiveawaySection } from "@/components/GiveawaySection";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
@@ -35,7 +34,6 @@ export default function HomePage() {
         <PreviewLanding />
         <PositioningSection />
         <ApplySection />
-        <GiveawaySection />
       </main>
       <Footer />
     </>
